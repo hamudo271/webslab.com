@@ -15,6 +15,7 @@ import {
 } from '@/lib/jsonld';
 import { columnPosts, type ColumnPost } from '@/data/columnPosts';
 import { getAuthor, representative } from '@/data/authors';
+import { isSafeImageUrl, sanitizePostHtml } from '@/lib/sanitize-post';
 import { applyColumnList, isoDay, renderArticle, renderArticleNotFound } from './column';
 import { shellHtml, sitePageHtml } from './render';
 
@@ -93,6 +94,8 @@ export function staticArticleHtml(post: ColumnPost): string {
 /** 관리자(CMS)에서 발행한 글 */
 export function dbArticleHtml(post: Post): string {
   const author = representative;
+  // 저장된 값이라도 공개 전에 한 번 더 거른다(sanitize-post.ts)
+  const cover = post.thumbnailUrl && isSafeImageUrl(post.thumbnailUrl) ? post.thumbnailUrl : null;
   const excerpt = makeExcerpt(post.excerpt, post.content);
   const publishedAt = isoDay((post.publishedAt ?? post.createdAt).toISOString());
   const modifiedAt = isoDay(post.updatedAt.toISOString());
@@ -100,7 +103,7 @@ export function dbArticleHtml(post: Post): string {
     path: `/column/${post.slug}`,
     title: `${post.title} | ${brand.nameKo}`,
     description: excerpt,
-    ogImage: post.thumbnailUrl ?? undefined,
+    ogImage: cover ?? undefined,
     ogType: 'article',
     publishedTime: publishedAt,
     modifiedTime: modifiedAt,
@@ -113,9 +116,9 @@ export function dbArticleHtml(post: Post): string {
       publishedAt,
       modifiedAt,
       readMinutes: estimateReadMinutes(post.content),
-      cover: post.thumbnailUrl,
+      cover,
       author,
-      bodyHtml: post.content,
+      bodyHtml: sanitizePostHtml(post.content),
       cta: {
         title: '홈페이지 제작·리뉴얼, 전문가와 상의해 보세요',
         description:

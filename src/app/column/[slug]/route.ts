@@ -7,8 +7,8 @@ import { articleNotFoundHtml, dbArticleHtml, staticArticleHtml } from '@/site/co
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(_req: Request, { params }: { params: { slug: string } }) {
-  const slug = decodeURIComponent(params.slug);
+export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const slug = decodeURIComponent((await params).slug);
   const post = columnPosts.find((p) => p.slug === slug);
   if (post) return htmlResponse(staticArticleHtml(post));
 

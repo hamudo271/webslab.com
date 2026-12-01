@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { POST_CATEGORIES } from '@/data/postCategories';
+import { isSafeImageUrl } from '@/lib/sanitize-post';
 
 const CATEGORY_SET = new Set<string>(POST_CATEGORIES);
 
@@ -9,7 +10,9 @@ export const postInputSchema = z.object({
   slug: z.string().trim().max(120).default(''),
   content: z.string().default(''),
   excerpt: z.string().trim().max(300, '요약은 300자 이내로 입력해 주세요.').default(''),
-  thumbnailUrl: z.union([z.literal(''), z.string().url()]).default(''),
+  thumbnailUrl: z
+    .union([z.literal(''), z.string().url().refine(isSafeImageUrl, '썸네일 주소는 https로 시작해야 합니다.')])
+    .default(''),
   // 목록 필터·분류가 이 이름으로 묶이므로 정해진 이름만 받는다(GET /api/admin/categories).
   category: z
     .string()

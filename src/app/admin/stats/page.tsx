@@ -55,11 +55,11 @@ const TRACKERS: { name: string; enabled: boolean; note: string; href: string }[]
 export default async function AdminStatsPage({
   searchParams,
 }: {
-  searchParams?: { refresh?: string };
+  searchParams?: Promise<{ refresh?: string }>;
 }) {
   // GA4 방문 현황 (서버 캐시 1시간 — 무료 할당량의 1% 미만 사용).
   // ?refresh=1 이면 캐시를 건너뛰고 즉시 재조회 (관리자 수동 새로고침).
-  const force = searchParams?.refresh === '1';
+  const force = (await searchParams)?.refresh === '1';
   const [ga4Stats, realtimeUsers] = ga4Configured()
     ? await Promise.all([getGa4Stats({ force }), getRealtimeUsers({ force })])
     : [null, null];

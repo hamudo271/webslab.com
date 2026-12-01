@@ -10,7 +10,8 @@ export function generateStaticParams() {
   return CASE_SLUGS.map((slug) => ({ slug }));
 }
 
-export function GET(_req: Request, { params }: { params: { slug: string } }) {
-  if (!CASE_SLUGS.includes(params.slug)) return htmlResponse(notFoundHtml(), 404);
-  return htmlResponse(sitePageHtml(`/portfolio/${params.slug}`));
+export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!CASE_SLUGS.includes(slug)) return htmlResponse(notFoundHtml(), 404);
+  return htmlResponse(sitePageHtml(`/portfolio/${slug}`));
 }

@@ -7,7 +7,7 @@ import { postInputSchema } from '@/lib/validators/post';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-type Params = { params: { id: string } };
+type Params = { params: Promise<{ id: string }> };
 
 function parseId(raw: string): number | null {
   const id = Number.parseInt(raw, 10);
@@ -16,7 +16,7 @@ function parseId(raw: string): number | null {
 
 // 단건 (수정 폼용 전체 필드)
 export async function GET(_req: Request, { params }: Params) {
-  const id = parseId(params.id);
+  const id = parseId((await params).id);
   if (!id) return NextResponse.json({ error: '잘못된 요청입니다.' }, { status: 400 });
   try {
     const post = await prisma.post.findUnique({ where: { id } });
@@ -30,7 +30,7 @@ export async function GET(_req: Request, { params }: Params) {
 
 // 수정 (발행/임시저장 토글 포함)
 export async function PUT(req: Request, { params }: Params) {
-  const id = parseId(params.id);
+  const id = parseId((await params).id);
   if (!id) return NextResponse.json({ error: '잘못된 요청입니다.' }, { status: 400 });
   try {
     const existing = await prisma.post.findUnique({ where: { id } });
@@ -71,7 +71,7 @@ export async function PUT(req: Request, { params }: Params) {
 
 // 삭제
 export async function DELETE(_req: Request, { params }: Params) {
-  const id = parseId(params.id);
+  const id = parseId((await params).id);
   if (!id) return NextResponse.json({ error: '잘못된 요청입니다.' }, { status: 400 });
   try {
     await prisma.post.delete({ where: { id } });

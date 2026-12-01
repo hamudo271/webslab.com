@@ -2,6 +2,7 @@ import type { Post } from '@prisma/client';
 import { prisma } from '@/lib/db';
 import { makeExcerpt, stripHtml } from '@/lib/posts';
 import { columnPosts, type ColumnPost } from '@/data/columnPosts';
+import { isSafeImageUrl } from '@/lib/sanitize-post';
 
 // 공개 칼럼 통합 피드 — 정적 12편(리치 AEO 데이터) + DB 발행글을 최신순으로 병합.
 // DB 장애 시에도 정적 글은 항상 서빙된다.
@@ -43,7 +44,7 @@ function fromDb(p: Post): ColumnListItem {
     category: p.category,
     publishedAt: (p.publishedAt ?? p.createdAt).toISOString(),
     readMinutes: estimateReadMinutes(p.content),
-    cover: p.thumbnailUrl,
+    cover: p.thumbnailUrl && isSafeImageUrl(p.thumbnailUrl) ? p.thumbnailUrl : null,
     source: 'db',
   };
 }

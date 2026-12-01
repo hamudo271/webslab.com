@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { sanitizePostHtml } from '@/lib/sanitize-post';
 import { brand } from '@/config/brand';
 import { siteConfig } from '@/config/site';
 import { getColumnFeed } from '@/lib/column-feed';
@@ -24,7 +25,7 @@ async function dbBodies(slugs: string[]): Promise<Map<string, string>> {
   if (!slugs.length) return new Map();
   try {
     const rows = await prisma.post.findMany({ where: { slug: { in: slugs }, status: 'PUBLISHED' }, select: { slug: true, content: true } });
-    return new Map(rows.map((r) => [r.slug, r.content]));
+    return new Map(rows.map((r) => [r.slug, sanitizePostHtml(r.content)]));
   } catch (err) {
     console.error('[rss] DB 본문 조회 실패 — 요약만 싣는다', err);
     return new Map();

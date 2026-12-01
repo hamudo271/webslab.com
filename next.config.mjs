@@ -6,6 +6,9 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
+    // 이미지 최적화 서버(/_next/image)를 끈다 — 공개 페이지는 정적 HTML이라 쓰지 않고(관리자 썸네일 미리보기만 next/image),
+    // Next.js 이미지 최적화 API 취약점(원격 코드 실행·DoS·SSRF, 2026)이 반복돼 표면 자체를 없앤다. middleware도 404로 막는다.
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     // 최적화 이미지 Cache-Control 수명(31일). 소스 교체 시 파일 해시가 바뀌므로 길게 잡아도 안전.
     minimumCacheTTL: 2678400,
@@ -30,7 +33,9 @@ const nextConfig = {
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
-      ],
+        // 스크립트·이미지·사례 뷰어 iframe에는 손대지 않는 지시어만: 남의 사이트가 우리를 iframe으로 못 덮고(frame-ancestors),
+        // 주입된 <base>로 상대 경로를 가로채지 못하고, 플러그인 객체(<object>·<embed>)를 못 띄운다.
+        { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },      ],
     };
     return [security, ...cache];
   },

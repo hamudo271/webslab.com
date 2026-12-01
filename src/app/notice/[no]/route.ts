@@ -11,8 +11,8 @@ export function generateStaticParams() {
   return notices.map((n) => ({ no: String(n.no) }));
 }
 
-export function GET(_req: Request, { params }: { params: { no: string } }) {
-  const notice = findNotice(params.no);
+export async function GET(_req: Request, { params }: { params: Promise<{ no: string }> }) {
+  const notice = findNotice((await params).no);
   if (!notice) return htmlResponse(notFoundHtml(), 404);
   return htmlResponse(noticePostHtml(notice));
 }
