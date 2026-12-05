@@ -8,7 +8,7 @@ const SITE_ALT_NAMES = [brand.name, brand.domain];
 
 /** 같은 대상을 가리키는 스키마를 하나로 잇는 식별자 — 검색·AI가 회사와 대표(글쓴이)를 같은 엔티티로 묶는다. */
 const ORG_ID = `${brand.url}/#organization`;
-const REPRESENTATIVE_ID = `${brand.url}/about#representative`;
+const REPRESENTATIVE_ID = `${brand.url}/#representative`;
 const orgRef = { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: brand.url };
 
 /** 회사가 실제로 제공하는 일(서비스·프로그램·유지보수 페이지에 있는 범위만). */

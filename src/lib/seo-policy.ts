@@ -75,13 +75,6 @@ export const COMMERCIAL_METADATA = {
     description:
       '악기 브랜드, 의원·한의원, 식품·제조 기업, 협회, 마케팅·영상·디자인 회사까지 웹스랩이 만든 홈페이지·웹사이트 제작·리뉴얼 사례를 모았습니다. 사례마다 작업 범위와 화면 구성, 지금 운영 중인 실제 사이트를 확인할 수 있습니다.',
   },
-  '/about': {
-    path: '/about',
-    keyword: '기업 홈페이지 전문 에이전시',
-    title: '회사소개 — 기업 홈페이지·웹사이트 전문 에이전시',
-    description:
-      '기획부터 디자인, 개발, 데이터 이전, CMS 운영까지 직접 수행하는 기업 홈페이지·웹사이트 전문 에이전시 웹스랩(websLAB)을 소개합니다. 신규 제작과 리뉴얼을 한 팀에서 책임지고 마무리합니다.',
-  },
 } as const;
 
 export type GuideLink = { href: string; label: string };
@@ -101,10 +94,6 @@ export const CORE_GUIDE_LINKS: Record<string, GuideLink[]> = {
     { href: '/column/b2b-website-structure', label: 'B2B 홈페이지 필수 구성' },
     { href: '/column/manufacturing-website-pages', label: '제조업 홈페이지 제작 가이드' },
     { href: '/column/logistics-multilingual-website', label: '물류·무역 홈페이지 제작 가이드' },
-  ],
-  '/about': [
-    { href: '/column/website-agency-selection', label: '기업 홈페이지 제작 업체 선정 기준' },
-    { href: '/column/website-production-timeline', label: '홈페이지 제작 단계별 일정' },
   ],
 };
 
@@ -133,7 +122,6 @@ export const CASE_PAGE_DATES: Record<string, string> = Object.fromEntries(
 // 위 STATIC_PAGE_DATES(의미 있는 갱신일 = dateModified)와 짝을 이룬다.
 export const STATIC_PAGE_PUBLISHED: Record<string, string> = {
   '/': '2026-05-16',
-  '/about': '2026-05-16',
   '/service': '2026-05-16',
   '/portfolio': '2026-05-16',
   '/column': '2026-05-16',

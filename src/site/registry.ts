@@ -3,13 +3,11 @@
 
 import { COMMERCIAL_METADATA } from '@/lib/seo-policy';
 import { extractFaqs } from '@/lib/site-html';
-import { caseStudyJsonLd, faqPageJsonLd, itemListJsonLd, organizationJsonLd, personJsonLd, serviceJsonLd } from '@/lib/jsonld';
-import { representative } from '@/data/authors';
+import { caseStudyJsonLd, faqPageJsonLd, itemListJsonLd, serviceJsonLd } from '@/lib/jsonld';
 import { portfolios } from '@/data/portfolios';
 import { notices } from '@/data/notices';
 
 import home from './pages/home.html';
-import about from './pages/about.html';
 import service from './pages/service.html';
 import serviceRenewal from './pages/service--website-renewal.html';
 import program from './pages/program.html';
@@ -100,16 +98,6 @@ export const SITE_PAGES: SitePage[] = [
     // 브랜드명 + 본문 h1(홈페이지·웹사이트 제작·리뉴얼·유지보수)과 같은 말 — '웹사이트'로 찾는 사람도 있어 두 말을 함께 쓴다
     title: '웹스랩 | 기업 홈페이지·웹사이트 제작·리뉴얼·유지보수',
     description: COMMERCIAL_METADATA['/'].description,
-  },
-  {
-    path: '/about',
-    html: about,
-    name: '회사소개',
-    title: `${COMMERCIAL_METADATA['/about'].title} | 웹스랩`,
-    description: COMMERCIAL_METADATA['/about'].description,
-    pageType: 'AboutPage',
-    // 회사와 대표(칼럼 글쓴이)를 같은 식별자로 잇는다
-    extraJsonLd: () => [organizationJsonLd(), personJsonLd(representative)],
   },
   {
     path: '/service',

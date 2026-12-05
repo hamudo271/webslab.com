@@ -12,6 +12,8 @@ export const LEGACY_REDIRECTS = [
   // 내린 사례 → 포트폴리오 목록 (실제 사례만 남긴 뒤 빠진 주소)
   { source: '/portfolio/oecd-tax', destination: '/portfolio' },
   { source: '/portfolio/novado', destination: '/portfolio' },
+  // 내린 회사소개 페이지(2026-12-05 사용자 지시) → 홈 (회사 정보·사업자 정보는 홈 본문과 푸터에 있다)
+  { source: '/about', destination: '/' },
   // 예전 자료 받기 페이지·회사소개서 → 지금 회사소개서
   { source: '/whitepaper', destination: '/assets/webslab/files/webslab-company-profile.pdf' },
   { source: '/files/websLAB-brochure.pdf', destination: '/assets/webslab/files/webslab-company-profile.pdf' },

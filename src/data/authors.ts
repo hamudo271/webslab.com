@@ -14,7 +14,7 @@ export const representative: Author = {
   nameKo: '조현도',
   role: 'websLAB 대표',
   bio: '기업 홈페이지 신규 제작과 리뉴얼 프로젝트를 기획부터 운영까지 담당합니다. UI/UX, 데이터 이전, SEO 보존, CMS 운영 구조를 함께 설계합니다.',
-  profileUrl: 'https://webslab.co.kr/about',
+  profileUrl: 'https://webslab.co.kr/',
   sameAs: [],
 };
 
