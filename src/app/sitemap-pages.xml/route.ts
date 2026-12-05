@@ -10,7 +10,8 @@ export async function GET() {
   return new NextResponse(xml, {
     headers: {
       'content-type': 'application/xml; charset=utf-8',
-      'cache-control': 'public, max-age=3600, s-maxage=3600',
+      // 다른 사이트맵처럼 10분 — 1시간이면 새 페이지 배포 뒤 Cloudflare가 옛 목록을 오래 내준다(2026-12-05)
+      'cache-control': 'public, max-age=600, s-maxage=600',
     },
   });
 }
