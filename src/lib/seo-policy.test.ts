@@ -51,7 +51,9 @@ describe('commercial page metadata', () => {
     expect(COMMERCIAL_METADATA['/service'].keyword).toBe('기업 홈페이지 제작');
     expect(COMMERCIAL_METADATA['/portfolio'].keyword).toBe('홈페이지 제작 사례');
     expect(COMMERCIAL_METADATA['/about'].keyword).toBe('기업 홈페이지 전문 에이전시');
-    expect(new Set(Object.values(COMMERCIAL_METADATA).map((item) => item.keyword)).size).toBe(4);
+    expect(COMMERCIAL_METADATA['/service/website-renewal'].keyword).toBe('기업 홈페이지 리뉴얼');
+    // 페이지마다 다른 검색어 — 같은 검색어를 두 페이지가 다투지 않게
+    expect(new Set(Object.values(COMMERCIAL_METADATA).map((item) => item.keyword)).size).toBe(Object.keys(COMMERCIAL_METADATA).length);
   });
 });
 
@@ -59,7 +61,7 @@ describe('sitemap freshness', () => {
   it('리뉴얼 페이지 수정일은 동기화가 관리하는 page-dates.json에서 오고, 모든 공개 페이지에 있다', () => {
     const synced = Object.keys(pageDates).filter((p) => !p.startsWith('/portfolio/'));
     for (const path of synced) expect(STATIC_PAGE_DATES[path], path).toBe((pageDates as Record<string, { modified: string }>)[path].modified);
-    for (const path of ['/', '/about', '/service', '/program', '/portfolio', '/column', '/contact', '/faq', '/notice', '/maintenance', '/maintenance/pricing', '/careers', '/privacy-policy', '/terms']) {
+    for (const path of ['/', '/about', '/service', '/program', '/portfolio', '/column', '/contact', '/faq', '/notice', '/maintenance', '/maintenance/pricing', '/service/website-renewal', '/careers', '/privacy-policy', '/terms']) {
       expect(STATIC_PAGE_DATES[path], path).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
     // 사례 상세는 sitemap-cases가 따로 다룬다

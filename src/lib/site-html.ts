@@ -382,6 +382,22 @@ export function rewriteFooter(html: string): string {
     .replace(/<div class="cm-footer-copyright">[\s\S]*?<\/div>/, copyright);
 }
 
+/**
+ * '홈페이지 리뉴얼' 전용 페이지(/service/website-renewal, 2026-12-05)로 가는 길 — 원본 31개 페이지의 메뉴·푸터를 한곳에서 고친다.
+ * PC 메뉴 '홈페이지 제작' 아래에 항목을 더하고, 모바일 메뉴에도 같은 줄을, 푸터의 '홈페이지 리뉴얼'은 /service 대신 새 페이지로.
+ */
+export const RENEWAL_PATH = '/service/website-renewal';
+const RENEWAL_GNB_ITEM = `<li class="cm-gnb-sub-item"><a href="${RENEWAL_PATH}/" class="cm-gnb-sub-link ws-sub"><span class="ws-sub__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="ws-sub__tx"><b>홈페이지 리뉴얼</b><small>기존 검색 자산은 살리고 다시 설계</small></span><svg class="ws-sub__go" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 4.5 5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`;
+const RENEWAL_MOBILE_ITEM = `<li><a href="${RENEWAL_PATH}/" class="cm-mobile-nav-sub-link">홈페이지 리뉴얼</a></li>`;
+
+export function addRenewalNav(html: string): string {
+  if (html.includes(`href="${RENEWAL_PATH}/" class="cm-gnb-sub-link`)) return html;
+  return html
+    .replace(/(<a href="\/service\/" class="cm-gnb-sub-link ws-sub">[\s\S]*?<\/a>\s*<\/li>)/, `$1${RENEWAL_GNB_ITEM}`)
+    .replace(/(<a href="\/service\/" class="cm-mobile-nav-sub-link">\s*서비스 안내\s*<\/a>\s*<\/li>)/, `$1${RENEWAL_MOBILE_ITEM}`)
+    .replace('<li><a href="/service/">홈페이지 리뉴얼</a></li>', `<li><a href="${RENEWAL_PATH}/">홈페이지 리뉴얼</a></li>`);
+}
+
 /** <main>…</main> 통째 교체 (칼럼 상세·약관 등 리뉴얼 셸을 빌려 쓰는 페이지) */
 export function replaceMain(html: string, inner: string, mainClass: string): string {
   const start = html.search(/<main\b/i);
@@ -540,6 +556,7 @@ export function toProductionHtml(raw: string, opts: ProductionOptions): string {
   html = prepareForms(html);
   html = removeForeignCaseImages(html);
   html = rewriteFooter(html);
+  html = addRenewalNav(html);
   html = normalizeLinks(html);
   html = optimizeAssets(html);
   html = injectHead(html, opts.headStart, opts.headEnd);

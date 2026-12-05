@@ -59,6 +59,14 @@ export const COMMERCIAL_METADATA = {
     description:
       '신규 제작과 리뉴얼 중 무엇이 맞는지부터 정리해 드립니다. 기업 홈페이지·웹사이트 제작, SEO 보존 마이그레이션, CMS 구축과 유지보수까지 한 팀이 맡습니다. 예산 구간만 알려주시면 가능한 범위를 1영업일 안에 회신드립니다.',
   },
+  // 리뉴얼 전용 페이지(2026-12-05) — 업체를 비교하고 문의하는 사람용. 정보 조사용은 리뉴얼 비용·SEO 칼럼이 맡는다.
+  '/service/website-renewal': {
+    path: '/service/website-renewal',
+    keyword: '기업 홈페이지 리뉴얼',
+    title: '기업 홈페이지 리뉴얼 — SEO 이전·CMS 구축',
+    description:
+      '오래된 기업 홈페이지(웹사이트)를 리뉴얼합니다. 기존 주소와 게시물을 점검해 검색 자산을 지키고, 모바일 화면·관리자 기능·문의 동선을 개선합니다. 계약 전 메인 시안은 무료입니다.',
+  },
   '/portfolio': {
     path: '/portfolio',
     keyword: '홈페이지 제작 사례',

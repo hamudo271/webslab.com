@@ -11,6 +11,7 @@ import { notices } from '@/data/notices';
 import home from './pages/home.html';
 import about from './pages/about.html';
 import service from './pages/service.html';
+import serviceRenewal from './pages/service--website-renewal.html';
 import program from './pages/program.html';
 import portfolio from './pages/portfolio.html';
 import portfolioRoland from './pages/portfolio--roland-korea.html';
@@ -124,6 +125,29 @@ export const SITE_PAGES: SitePage[] = [
         areaServed: AREA,
       }),
     ],
+  },
+  {
+    path: '/service/website-renewal',
+    html: serviceRenewal,
+    name: '홈페이지 리뉴얼',
+    parents: [{ name: '서비스', path: '/service' }],
+    title: `${COMMERCIAL_METADATA['/service/website-renewal'].title} | 웹스랩`,
+    description: COMMERCIAL_METADATA['/service/website-renewal'].description,
+    // 본문과 같은 내용만: 서비스(리뉴얼) + 화면에 보이는 질문·답(FAQPage)
+    extraJsonLd: (raw) => {
+      const faqs = extractFaqs(raw);
+      return [
+        serviceJsonLd({
+          name: '기업 홈페이지 리뉴얼',
+          alternateName: '기업 웹사이트 리뉴얼',
+          description:
+            '이미 운영 중인 기업 홈페이지(웹사이트)의 디자인, 정보 구조, 관리자 기능을 다시 설계합니다. 유지할 주소와 옮길 콘텐츠를 먼저 정리하고, 바뀌는 주소는 새 주소로 301 이동되게 합니다.',
+          serviceType: '홈페이지 리뉴얼',
+          areaServed: AREA,
+        }),
+        ...(faqs.length ? [faqPageJsonLd(faqs)] : []),
+      ];
+    },
   },
   {
     path: '/program',
