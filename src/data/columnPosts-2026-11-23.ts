@@ -521,7 +521,7 @@ export const columnPostsGuide: ColumnPost[] = [
       '회사 도메인 메일은 도메인, 메일 서비스, DNS 설정 세 가지가 있으면 만들 수 있습니다. 준비 순서와 메일이 스팸함으로 가지 않게 하는 발송 인증의 기초를 정리했습니다.',
     category: '기술·플랫폼',
     publishedAt,
-    modifiedAt: publishedAt,
+    modifiedAt: '2026-12-07',
     readMinutes: 8,
     cover: cover('company-domain-email'),
     authorId: 'representative',
@@ -566,6 +566,7 @@ export const columnPostsGuide: ColumnPost[] = [
         <li>관리자 계정은 2단계 인증을 켜고, 누가 관리자인지 기록해 둡니다.</li>
         <li>도메인이 만료되면 메일도 함께 멈춥니다. 자동 연장을 켜 둡니다.</li>
       </ul>
+      <p>홈페이지 서버나 DNS 관리 회사를 옮길 때 메일이 끊기지 않게 하는 점검은 <a href="/column/website-server-move-email">서버 이전과 회사 메일 체크리스트</a>에 따로 정리했습니다.</p>
       <p>웹스랩은 홈페이지를 납품할 때 호스팅·도메인·SSL·메일까지 운영 환경을 직접 세팅합니다. 이미 쓰는 도메인과 메일이 있다면 오픈 전에 계정 정보만 공유해 주시면 됩니다.</p>
     `,
     faqs: [

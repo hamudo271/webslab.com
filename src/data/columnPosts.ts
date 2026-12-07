@@ -3,6 +3,7 @@ import { columnPostsNov2026b } from './columnPosts-2026-11-22';
 import { columnPostsIndustry } from './columnPosts-2026-11-industry';
 import { columnPostsGuide } from './columnPosts-2026-11-23';
 import { columnPostsWebsite } from './columnPosts-2026-11-23-website';
+import { columnPostsDec2026 } from './columnPosts-2026-12-07';
 
 export type FaqEntry = { question: string; answer: string };
 export type HowToStep = { name: string; text: string };
@@ -37,6 +38,7 @@ const publishedAt = '2026-06-22';
 
 export const columnPosts: ColumnPost[] = [
   // 2026-11 추가분(최신 글이 앞)
+  ...columnPostsDec2026,
   ...columnPostsWebsite,
   ...columnPostsGuide,
   ...columnPostsIndustry,
@@ -364,7 +366,18 @@ export const columnPosts: ColumnPost[] = [
       <p>Search Console과 분석 도구에서 유입 URL, 검색어, 클릭, 노출과 전환 데이터를 내려받습니다. sitemap, 크롤링 가능한 내부 링크와 외부 링크가 있는 URL도 수집합니다. 이 자료가 없으면 리뉴얼 후 하락이 계절 변화인지 이전 오류인지 판단하기 어렵습니다.</p>
       <h2>모든 기존 URL에 처리 방식을 지정하세요</h2>
       <p>기존 URL을 유지할 수 있다면 그대로 보존하는 것이 가장 단순합니다. 주소가 바뀌면 내용이 가장 가까운 새 URL로 301 리다이렉트합니다. 여러 페이지를 무조건 홈으로 보내면 사용자와 검색엔진 모두 문맥을 잃습니다. 삭제 페이지는 대체 콘텐츠가 있는지 판단하고, 없는 경우 명확한 상태 코드를 반환해야 합니다.</p>
-      <p><b>실제 예.</b> 웹스랩이 리뉴얼한 <a href="/portfolio/samryoong">삼륭물산 홈페이지</a>는 화면을 새로 만들면서 회사정보·제품·임대사업·투자정보·공지사항 페이지 주소 5개를 리뉴얼 전과 같게 두었습니다. 2022년 인터넷 아카이브에 남아 있는 옛 주소가 지금도 같은 페이지로 열리기 때문에, 옛 검색 결과와 즐겨찾기가 그대로 이어지고 따로 301을 걸 필요도 없었습니다.</p>
+      <p><b>실제 예.</b> 웹스랩이 리뉴얼한 <a href="/portfolio/samryoong">삼륭물산 홈페이지</a>는 화면을 새로 만들면서 회사정보·제품·임대사업·투자정보·공지사항 페이지 주소 5개를 리뉴얼 전과 같게 두었습니다. 2022년 인터넷 아카이브에 남아 있는 옛 주소가 지금도 같은 페이지로 열리기 때문에, 옛 검색 결과와 즐겨찾기가 그대로 이어지고 따로 301을 걸 필요도 없었습니다. 유지한 주소 목록과 확인 방법은 <a href="/column/manufacturing-website-renewal-case">삼륭물산 리뉴얼 사례</a>에 정리했습니다.</p>
+      <h2>주소를 그대로 둘까, 301로 옮길까</h2>
+      <table>
+        <thead><tr><th>상황</th><th>처리</th><th>이유</th></tr></thead>
+        <tbody>
+          <tr><td>역할과 내용이 같은 페이지</td><td>주소 유지</td><td>검색 결과·외부 링크·즐겨찾기가 그대로 이어지고 관리할 연결 규칙이 없습니다</td></tr>
+          <tr><td>두 페이지를 하나로 합침</td><td>옛 주소 둘 다 새 페이지로 301</td><td>두 주소가 받던 방문과 링크를 한곳으로 모읍니다</td></tr>
+          <tr><td>한 페이지를 여러 개로 나눔</td><td>가장 가까운 새 페이지로 301, 나머지는 본문 링크로 연결</td><td>301 목적지는 하나만 정할 수 있습니다</td></tr>
+          <tr><td>플랫폼 변경으로 같은 주소를 쓸 수 없음</td><td>페이지마다 가장 가까운 새 주소로 301</td><td>주소별 문맥을 살립니다. 홈으로 일괄 연결하지 않습니다</td></tr>
+          <tr><td>없앤 페이지, 대신할 내용 없음</td><td>404 또는 410</td><td>관련 없는 페이지로 보내면 오히려 혼란을 줍니다</td></tr>
+        </tbody>
+      </table>
       <h2>메타데이터와 canonical을 새 구조에 맞추세요</h2>
       <p>이전 사이트의 title과 description을 그대로 복사하기보다 각 페이지의 실제 목적과 내용에 맞게 작성합니다. canonical은 현재 색인시키려는 자기 URL을 가리켜야 하며, 스테이징 주소나 이전 도메인을 남기면 안 됩니다. 구조화 데이터도 화면에 보이는 회사, 저자, 서비스와 콘텐츠 정보와 일치해야 합니다.</p>
       <h2>robots와 sitemap은 배포 체크리스트에 포함하세요</h2>
@@ -374,7 +387,7 @@ export const columnPosts: ColumnPost[] = [
       <h2>배포 직후 기술 검증을 수행하세요</h2>
       <ol><li>핵심 URL의 200 응답 확인</li><li>구 URL의 301 목적지 확인</li><li>canonical과 robots meta 확인</li><li>sitemap 제출과 읽기 오류 확인</li><li>폼과 전환 이벤트 확인</li><li>모바일 렌더링과 속도 확인</li></ol>
       <h2>최소 한 달간 변화 원인을 추적하세요</h2>
-      <p>Search Console의 페이지 색인, 크롤링 오류, 노출과 클릭을 이전 기준선과 비교합니다. 404, soft 404, 리디렉션 오류와 중복 canonical을 우선 수정합니다. 색인과 유입을 오픈 전 기준선과 같은 방식으로 재야 리뉴얼이 검색에 준 영향을 숫자로 확인할 수 있습니다.</p>
+      <p>Search Console의 페이지 색인, 크롤링 오류, 노출과 클릭을 이전 기준선과 비교합니다. 404, soft 404, 리디렉션 오류와 중복 canonical을 우선 수정합니다. 색인과 유입을 오픈 전 기준선과 같은 방식으로 재야 리뉴얼이 검색에 준 영향을 숫자로 확인할 수 있습니다. 유입이 줄었을 때 실제 하락과 측정 오류를 가르는 법은 <a href="/column/website-renewal-traffic-drop">리뉴얼 후 검색 유입 감소 진단</a>에 있습니다.</p>
       <p>리뉴얼 후 순위 변동을 완전히 없앨 수는 없지만, 이전 신호를 명확히 전달하고 오류를 빠르게 수정하면 불필요한 손실을 크게 줄일 수 있습니다. SEO는 오픈 전 마지막 점검이 아니라 정보 구조와 데이터 이전 단계부터 포함돼야 합니다.</p>
     `,
     howTo: {
@@ -469,7 +482,7 @@ export const columnPosts: ColumnPost[] = [
       '제조업 홈페이지(웹사이트)는 제품 분류, 사양, 인증, 적용 사례, 다운로드와 문의 흐름을 데이터 구조로 설계해야 합니다.',
     category: '제조업',
     publishedAt,
-    modifiedAt: '2026-11-11',
+    modifiedAt: '2026-12-07',
     readMinutes: 10,
     cover: cover('manufacturing-website-pages'),
     authorId: 'representative',
@@ -483,7 +496,7 @@ export const columnPosts: ColumnPost[] = [
       <h2>제품군과 상세 템플릿을 먼저 정의하세요</h2>
       <p>모든 제품에 공통인 필드와 제품군별로 다른 필드를 구분합니다. 제품명, 모델, 요약, 이미지, 사양, 도면, 인증, 다운로드, 관련 제품과 문의 정보가 기본이 될 수 있습니다. 제품군마다 제각각인 페이지를 만들면 운영자가 정보를 빠뜨리고 검색엔진도 구조를 이해하기 어렵습니다.</p>
       <h2>기술 자료는 제품과 직접 연결하세요</h2>
-      <p>카탈로그, 매뉴얼, CAD, 인증서와 시험 성적서를 하나의 자료실에만 모으면 사용자가 다시 제품을 찾아야 합니다. 제품 상세에서 관련 자료를 바로 내려받고, 자료실에서도 제품군과 문서 유형으로 찾을 수 있게 양방향으로 연결하세요. 파일명, 버전과 수정일도 관리 대상입니다.</p>
+      <p>카탈로그, 매뉴얼, CAD, 인증서와 시험 성적서를 하나의 자료실에만 모으면 사용자가 다시 제품을 찾아야 합니다. 제품 상세에서 관련 자료를 바로 내려받고, 자료실에서도 제품군과 문서 유형으로 찾을 수 있게 양방향으로 연결하세요. 파일명, 버전과 수정일도 관리 대상입니다. PDF 카탈로그의 내용을 웹 상세와 PDF에 나눠 담는 기준은 <a href="/column/manufacturing-pdf-catalog">제조업 PDF 카탈로그를 웹으로 옮기는 법</a>에 정리했습니다.</p>
       <h2>적용 사례는 사용 조건을 설명해야 합니다</h2>
       <p>설치 사진만 보여주기보다 고객의 문제, 적용 제품, 환경, 선택 이유와 결과를 설명합니다. 공개가 어려운 고객명은 익명화할 수 있지만 산업, 공정과 해결 조건은 구체적으로 남겨야 합니다. 사례는 제품 페이지와 관련 산업 페이지에서 함께 연결합니다.</p>
       <h2>검색 노출을 제품 데이터와 함께 설계하세요</h2>

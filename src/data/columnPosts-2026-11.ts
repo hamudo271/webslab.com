@@ -899,7 +899,7 @@ export const columnPostsNov2026: ColumnPost[] = [
       '홈페이지 관리 업체를 바꿀 때는 도메인·서버 계정, 소스코드와 데이터베이스, 관리자 계정, 분석 도구 권한, 라이선스를 빠짐없이 넘겨받아야 사이트가 멈추지 않습니다.',
     category: '업체 선정',
     publishedAt,
-    modifiedAt: publishedAt,
+    modifiedAt: '2026-12-07',
     readMinutes: 7,
     cover: cover('website-agency-handover'),
     authorId: 'representative',
@@ -925,6 +925,23 @@ export const columnPostsNov2026: ColumnPost[] = [
           <tr><td>외부 연동</td><td>메일 발송, 지도, 결제, 문자 서비스 계정</td><td>계정 소유자와 요금 결제 주체</td></tr>
         </tbody>
       </table>
+      <h2>권한 이전 확인표</h2>
+      <p>목록을 받았다고 끝이 아닙니다. 계정마다 지금 누가 소유자인지 확인하고, 회사 계정이 가장 높은 권한을 받은 것까지 확인해야 인수인계가 끝납니다. 아래 표를 이전 업체와 함께 채우세요.</p>
+      <div class="ws-table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>지금 소유자 확인 방법</th><th>회사가 받아야 할 것</th><th>넘겨받은 뒤 확인</th></tr></thead>
+        <tbody>
+          <tr><td>도메인</td><td>등록 업체의 도메인 정보에서 등록자(소유자) 이름 보기</td><td>회사 명의, 회사가 로그인하는 등록 업체 계정</td><td>만료일과 자동 연장, 연락 메일이 회사 주소인지</td></tr>
+          <tr><td>DNS</td><td>네임서버가 어느 회사를 가리키는지 보기</td><td>DNS 관리 계정 또는 관리 권한</td><td>메일(MX·SPF·DKIM) 기록까지 목록으로 받았는지</td></tr>
+          <tr><td>호스팅·서버</td><td>요금을 누가 내고 있는지, 계약자 이름 보기</td><td>회사 명의 계정과 접속 정보</td><td>백업 파일을 회사가 직접 내려받아 열어 봤는지</td></tr>
+          <tr><td>CMS 관리자</td><td>관리자 화면의 사용자 목록에서 최고 권한 계정 보기</td><td>회사 담당자의 최고 관리자 계정</td><td>이전 업체 계정 삭제 또는 권한 낮춤</td></tr>
+          <tr><td>GA4</td><td>관리 → 속성 액세스 관리에서 관리자 역할 보기</td><td>회사 구글 계정에 관리자 역할</td><td>회사 계정으로 보고서가 열리는지</td></tr>
+          <tr><td>구글 서치 콘솔</td><td>설정 → 사용자 및 권한에서 소유자 보기</td><td>회사 계정을 확인된 소유자로</td><td>업체 계정의 소유 확인 값(DNS·파일) 정리</td></tr>
+          <tr><td>네이버 서치어드바이저</td><td>업체 계정에만 사이트가 등록돼 있는지 묻기</td><td>회사 네이버 계정으로 사이트 등록과 소유 확인</td><td>사이트맵 제출 상태가 회사 계정에서 보이는지</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>이 표는 업체를 바꿀 때 넘겨받는 시점을 위한 것입니다. 처음부터 회사 명의로 만들게 하려면 계약 단계에서 정해야 하며, 그 방법은 <a href="/column/website-contract-checklist">홈페이지 제작 계약서 체크리스트</a>에 있습니다. 서버를 옮기면서 회사 메일이 끊기지 않게 하는 점검은 <a href="/column/website-server-move-email">서버 이전과 회사 메일</a>에 정리했습니다.</p>
       <h2>자주 막히는 지점</h2>
       <p><strong>도메인 명의가 이전 업체로 돼 있는 경우.</strong> 명의 변경이나 기관 이전 절차가 필요하고 이전 업체의 협조가 있어야 합니다. 시간이 걸리므로 가장 먼저 확인하세요. 도메인의 소유 관계는 <a href="/column/domain-hosting-ssl-basics">도메인·호스팅·SSL 기초</a> 글에 설명했습니다.</p>
       <p><strong>업체의 자체 솔루션으로 만든 사이트인 경우.</strong> 코드를 넘겨받을 수 없거나, 받아도 다른 서버에서 돌릴 수 없는 경우가 있습니다. 이때는 콘텐츠와 데이터만 옮겨 새로 만드는 것을 전제로 계획해야 합니다.</p>
@@ -973,7 +990,7 @@ export const columnPostsNov2026: ColumnPost[] = [
       'GA4를 설치만 해서는 방문 수밖에 알 수 없습니다. 문의 전송을 이벤트로 기록하고 키 이벤트로 지정해야 어떤 유입 경로와 페이지가 문의를 만드는지 확인할 수 있습니다.',
     category: 'SEO',
     publishedAt,
-    modifiedAt: publishedAt,
+    modifiedAt: '2026-12-07',
     readMinutes: 7,
     cover: cover('ga4-inquiry-tracking'),
     authorId: 'representative',
@@ -1013,7 +1030,7 @@ export const columnPostsNov2026: ColumnPost[] = [
       <h2>개인정보와 동의</h2>
       <p>분석 도구는 쿠키를 사용합니다. 사이트의 개인정보 처리방침에 분석 도구 사용 사실을 적어야 하고, 문의 내용이나 이름, 연락처 같은 개인정보를 이벤트 값으로 GA4에 보내서는 안 됩니다. 구글도 개인을 식별할 수 있는 정보의 전송을 금지하고 있습니다.</p>
       <h2>측정은 고치기 위한 것입니다</h2>
-      <p>숫자를 모으는 것으로 끝나면 의미가 없습니다. 문의가 많은 경로에는 더 투자하고, 방문은 많은데 문의가 없는 페이지는 내용과 <a href="/column/inquiry-form-conversion">문의 흐름</a>을 고칩니다.</p>
+      <p>숫자를 모으는 것으로 끝나면 의미가 없습니다. 문의가 많은 경로에는 더 투자하고, 방문은 많은데 문의가 없는 페이지는 내용과 <a href="/column/inquiry-form-conversion">문의 흐름</a>을 고칩니다. 리뉴얼 전후로 문의가 늘었는지 비교하는 방법은 <a href="/column/website-renewal-inquiry-measurement">리뉴얼 후 문의 확인법</a>에 있습니다.</p>
     `,
     faqs: [
       {

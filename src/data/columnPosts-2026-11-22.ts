@@ -899,7 +899,7 @@ export const columnPostsNov2026b: ColumnPost[] = [
       '홈페이지를 공개하기 전에 내용, 기능, 모바일, 검색 설정, 보안, 측정, 전환 작업을 순서대로 점검합니다. 오픈 직전에 확인할 25가지와 오픈 뒤 일주일 동안 볼 것을 정리했습니다.',
     category: '일정·프로세스',
     publishedAt,
-    modifiedAt: publishedAt,
+    modifiedAt: '2026-12-07',
     readMinutes: 8,
     cover: cover('website-launch-checklist'),
     authorId: 'representative',
@@ -956,6 +956,28 @@ export const columnPostsNov2026b: ColumnPost[] = [
         <li>오픈 직전 상태를 백업하고, 리뉴얼이라면 옛 사이트의 백업도 따로 보관합니다.</li>
         <li>도메인 연결을 바꾸는 시간과 담당자를 정합니다. 문의가 적은 시간대에 진행하고, 메일을 같은 도메인으로 쓰고 있다면 메일 설정이 함께 바뀌지 않는지 확인합니다.</li>
       </ol>
+      <h2>오픈 승인 회의에서 쓰는 검수표 12가지</h2>
+      <p>리뉴얼을 오픈해도 되는지 승인할 때는 위 25가지 가운데 사고가 잦은 12가지를 따로 뽑아, 누가 어떻게 확인했고 무엇이 통과 기준인지를 표로 남기는 것이 좋습니다. 회의 전에 이 표를 제작사와 나눠 채우고, 모든 줄이 통과일 때 오픈을 승인합니다.</p>
+      <div class="ws-table-scroll">
+      <table>
+        <thead><tr><th>#</th><th>항목</th><th>테스트 방법</th><th>통과 기준</th><th>담당</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>옛 주소 연결</td><td>오픈 전 검색 클릭이 많던 주소 20개를 브라우저에 직접 넣기</td><td>같은 주소로 열리거나 가장 가까운 새 페이지로 301</td><td>제작사</td></tr>
+          <tr><td>2</td><td>찾을 수 없는 페이지</td><td>없는 주소 넣기</td><td>404 안내와 홈으로 가는 길이 보임</td><td>제작사</td></tr>
+          <tr><td>3</td><td>검색 차단 해제</td><td>주요 페이지 소스에서 noindex, robots.txt 확인</td><td>운영 사이트에 차단 없음</td><td>제작사</td></tr>
+          <tr><td>4</td><td>사이트맵</td><td>사이트맵 주소 열기</td><td>운영 도메인 주소만 있고 모두 열림</td><td>제작사</td></tr>
+          <tr><td>5</td><td>PC 문의 폼</td><td>시험 문의 보내기</td><td>담당자 메일 받은편지함 도착</td><td>의뢰사</td></tr>
+          <tr><td>6</td><td>모바일 문의 폼</td><td>실제 휴대폰으로 끝까지 작성해 보내기</td><td>도착, 입력 오류 안내가 보임</td><td>의뢰사</td></tr>
+          <tr><td>7</td><td>관리자 수정</td><td>담당자가 직접 글 하나 쓰고 고치고 지우기</td><td>설명 없이 혼자 할 수 있음</td><td>의뢰사</td></tr>
+          <tr><td>8</td><td>다국어</td><td>언어 버튼으로 각 언어판 오가기</td><td>모든 언어판이 열리고 다른 언어 문구가 섞이지 않음</td><td>함께</td></tr>
+          <tr><td>9</td><td>회사 정보</td><td>푸터·문의 페이지의 주소·전화·사업자 정보 읽기</td><td>실제 정보와 같음</td><td>의뢰사</td></tr>
+          <tr><td>10</td><td>보안 연결</td><td>http로 접속해 보기</td><td>https로 넘어가고 경고 없음</td><td>제작사</td></tr>
+          <tr><td>11</td><td>측정</td><td>분석 도구 실시간 화면을 켜고 방문·시험 문의</td><td>방문과 문의 완료가 기록됨</td><td>제작사</td></tr>
+          <tr><td>12</td><td>되돌릴 준비</td><td>옛 사이트 백업 위치 확인</td><td>문제가 생기면 되돌릴 수 있음</td><td>제작사</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>1번의 옛 주소 목록을 뽑고 유지·연결을 정하는 방법은 <a href="/column/website-renewal-seo">리뉴얼 SEO 유지 방법</a>에, 실제로 주소를 유지한 예는 <a href="/column/manufacturing-website-renewal-case">삼륭물산 리뉴얼 사례</a>에 있습니다.</p>
       <h2>오픈 뒤 일주일 동안 볼 것</h2>
       <table>
         <thead><tr><th>시점</th><th>확인할 것</th></tr></thead>
@@ -964,7 +986,7 @@ export const columnPostsNov2026b: ColumnPost[] = [
           <tr><td>당일</td><td>서치 콘솔과 네이버 서치어드바이저에 사이트맵 제출</td></tr>
           <tr><td>2–3일</td><td>분석 도구에 방문과 문의가 기록되는지 확인</td></tr>
           <tr><td>일주일</td><td>서치 콘솔에서 찾을 수 없는 페이지(404)와 색인 상태 확인</td></tr>
-          <tr><td>한 달</td><td>오픈 전과 검색 유입·문의 수 비교</td></tr>
+          <tr><td>한 달</td><td>오픈 전과 검색 유입·문의 수 비교(<a href="/column/website-renewal-traffic-drop">유입 감소 진단</a>, <a href="/column/website-renewal-inquiry-measurement">문의 비교표</a>)</td></tr>
         </tbody>
       </table>
       <p>검색 등록 방법은 <a href="/column/naver-google-search-registration">네이버·구글 검색 등록 방법</a>에 정리했습니다. 이 목록을 제작사에 그대로 보내 “오픈 전에 이 항목들을 함께 확인하자”고 요청하는 것도 좋은 방법입니다.</p>
