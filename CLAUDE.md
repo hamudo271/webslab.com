@@ -80,5 +80,6 @@ public/        images(column/ = 칼럼 썸네일), fonts, og, site/(운영 레�
 - **Resend** — 문의 메일 발송 (`api/contact`). `RESEND_API_KEY` 필요.
 - **Railway Postgres + Prisma 6** — 칼럼 CMS 저장소. **Cloudinary** — 칼럼 이미지/썸네일 업로드(`CLOUDINARY_URL`). **Tiptap 3** — 관리자 에디터. **@tailwindcss/typography** — 칼럼 본문 `prose` 스타일.
 - **lucide-react** — 관리자 아이콘, **zod** — 입력 검증, **tailwind-merge + clsx** — `cn()`. 공개 페이지 애니메이션은 리뉴얼 레이어의 바닐라 JS(`assets/webslab/*.js`, 히어로 오로라는 WebGL `aurora-v1.js`).
+- **네이버 애널리틱스**(2026-12-07 hamudo271 계정에 '웹스랩' 등록, 사이트 ID는 `config/analytics.ts` 기본값 — 공개값) — 네이버 애널리틱스는 데이터를 꺼내는 공개 API가 없어서 관리자 통계의 '네이버 유입'은 **GA4 세션 소스**를 `lib/naver-inflow.ts`가 검색·블로그·검색광고로 묶어 보여 준다(구글 자연 검색 비교·네이버 첫 방문 페이지 포함). 네이버 검색은 리퍼러에 검색어를 넘기지 않아 검색어는 네이버 애널리틱스 '유입검색어'에서만 보인다.
 - **analytics** — 공개 페이지는 `lib/site-analytics.ts`(GA4·GTM·Naver·Clarity·Meta·Kakao, env 게이팅; 스텁·큐는 head에서 바로, 외부 스크립트는 **load 뒤 한가할 때** 받는다 — 첫 화면과 경쟁하지 않게. 큐에 쌓인 이벤트는 스크립트가 오면 전송됨), 관리자 React 화면은 `components/analytics/*`. 설정은 `config/analytics.ts`, 키는 env.
 - **Railway**(호스팅) + **Cloudflare**(DNS·엣지·AI봇 차단). `www`는 Cloudflare Redirect Rule로 apex에 301.

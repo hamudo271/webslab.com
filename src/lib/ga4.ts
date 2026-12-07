@@ -10,6 +10,7 @@
 // 없으면 Admin API로 접근 가능한 첫 속성을 자동 탐색).
 
 import { SignJWT, importPKCS8 } from 'jose';
+import { summarizeNaverInflow, type NaverInflow } from '@/lib/naver-inflow';
 
 type ServiceKey = {
   client_email: string;
@@ -27,6 +28,8 @@ export type Ga4Stats = {
   channels: { channel: string; sessions: number }[];
   daily: { date: string; users: number }[];
   leads30d: number;
+  /** 네이버 유입(30일 세션) — 네이버 애널리틱스는 공개 API가 없어 GA4 소스로 집계 */
+  naver: NaverInflow & { landingPages: { path: string; sessions: number }[] };
 };
 
 const SCOPE = 'https://www.googleapis.com/auth/analytics.readonly';
@@ -118,7 +121,11 @@ export async function getGa4Stats(opts?: { force?: boolean }): Promise<Ga4Stats 
     const token = await getToken(key);
     const propertyId = await getPropertyId(token);
 
-    const [summaryRows, pageRows, channelRows, dailyRows, leadRows] = await Promise.all([
+    // 네이버에서 온 세션만 — 소스 이름에 naver가 들어간 것(검색·블로그·검색광고)
+    const naverFilter = {
+      filter: { fieldName: 'sessionSource', stringFilter: { matchType: 'CONTAINS', value: 'naver' } },
+    };
+    const [summaryRows, pageRows, channelRows, dailyRows, leadRows, sourceRows, naverLandingRows] = await Promise.all([
       // 오늘/7일/30일 — 날짜범위 3개를 한 요청으로
       runReport(token, propertyId, {
         dateRanges: [
@@ -164,6 +171,30 @@ export async function getGa4Stats(opts?: { force?: boolean }): Promise<Ga4Stats 
           filter: { fieldName: 'eventName', stringFilter: { value: 'contact_form_submit' } },
         },
       }),
+      // 네이버 묶음 + 구글 자연 검색 비교 — 소스·매체별 세션(30일)
+      runReport(token, propertyId, {
+        dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
+        dimensions: [{ name: 'sessionSource' }, { name: 'sessionMedium' }],
+        metrics: [{ name: 'sessions' }],
+        dimensionFilter: {
+          orGroup: {
+            expressions: [
+              naverFilter,
+              { filter: { fieldName: 'sessionSource', stringFilter: { matchType: 'EXACT', value: 'google' } } },
+            ],
+          },
+        },
+        limit: 50,
+      }),
+      // 네이버로 들어와 처음 본 페이지(30일)
+      runReport(token, propertyId, {
+        dateRanges: [{ startDate: '30daysAgo', endDate: 'today' }],
+        dimensions: [{ name: 'landingPage' }],
+        metrics: [{ name: 'sessions' }],
+        dimensionFilter: naverFilter,
+        orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+        limit: 12,
+      }),
     ]);
 
     const byRange = (name: string) =>
@@ -195,6 +226,19 @@ export async function getGa4Stats(opts?: { force?: boolean }): Promise<Ga4Stats 
       })),
       daily,
       leads30d: num(leadRows[0], 0),
+      naver: {
+        ...summarizeNaverInflow(
+          sourceRows.map((r) => ({
+            source: r.dimensionValues?.[0]?.value ?? '',
+            medium: r.dimensionValues?.[1]?.value ?? '',
+            sessions: num(r, 0),
+          })),
+        ),
+        landingPages: naverLandingRows
+          .map((r) => ({ path: r.dimensionValues?.[0]?.value ?? '', sessions: num(r, 0) }))
+          .filter((r) => r.path && r.path !== '(not set)' && !r.path.startsWith('/admin'))
+          .slice(0, 8),
+      },
     };
     statsCache = { data, expires: Date.now() + STATS_TTL_MS };
     return data;

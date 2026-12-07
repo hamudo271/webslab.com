@@ -284,6 +284,77 @@ export default async function AdminStatsPage({
               </div>
             </div>
           </div>
+          {/* 네이버 유입 — 네이버 애널리틱스는 공개 API가 없어 GA4 소스로 집계 */}
+          <div className="mt-4 rounded-lg border border-[#03c75a]/30 bg-white p-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="flex items-center gap-2 text-xs font-bold text-text-primary">
+                <span aria-hidden className="h-2 w-2 rounded-full bg-[#03c75a]" />
+                네이버 유입 (30일 세션)
+              </p>
+              <a
+                href="https://analytics.naver.com/inflow/keywords.html"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-text-muted hover:text-primary"
+              >
+                검색어는 네이버 애널리틱스에서 보기
+                <ExternalLink size={11} />
+              </a>
+            </div>
+            <div className="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+              <div>
+                <p className="text-2xl font-extrabold tabular-nums tracking-tightest">
+                  {ga4Stats.naver.total.toLocaleString()}
+                  <span className="ml-1 text-sm font-semibold text-text-muted">회</span>
+                </p>
+                <ul className="mt-3 grid grid-cols-2 gap-2">
+                  {ga4Stats.naver.groups.map((g) => (
+                    <li key={g.group} className="rounded-md bg-[#03c75a]/[0.07] px-3 py-2">
+                      <p className="text-[11px] font-medium text-text-muted">{g.label}</p>
+                      <p className="mt-0.5 text-sm font-bold tabular-nums">{g.sessions.toLocaleString()}</p>
+                    </li>
+                  ))}
+                  <li className="rounded-md bg-black/[0.04] px-3 py-2">
+                    <p className="text-[11px] font-medium text-text-muted">비교 · 구글 검색</p>
+                    <p className="mt-0.5 text-sm font-bold tabular-nums">
+                      {ga4Stats.naver.googleOrganic.toLocaleString()}
+                    </p>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p className="text-[11px] font-medium text-text-muted">네이버로 들어와 처음 본 페이지</p>
+                {ga4Stats.naver.landingPages.length === 0 ? (
+                  <p className="mt-3 text-sm text-text-muted">아직 집계된 데이터가 없습니다.</p>
+                ) : (
+                  <ul className="mt-1 divide-y divide-black/5">
+                    {ga4Stats.naver.landingPages.map((lp) => {
+                      const max = Math.max(...ga4Stats.naver.landingPages.map((x) => x.sessions), 1);
+                      return (
+                        <li key={lp.path} className="relative flex items-center justify-between gap-3 py-1.5">
+                          <span
+                            aria-hidden
+                            className="absolute inset-y-1 left-0 rounded-sm bg-[#03c75a]/[0.1]"
+                            style={{ width: `${(lp.sessions / max) * 100}%` }}
+                          />
+                          <span className="relative truncate text-sm">{lp.path}</span>
+                          <span className="relative shrink-0 text-sm font-semibold tabular-nums">
+                            {lp.sessions.toLocaleString()}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            </div>
+            <p className="mt-3 text-[11px] leading-relaxed text-text-muted">
+              Google Analytics에 잡힌 네이버 출처(검색·블로그·검색광고)를 묶은 수치입니다. 네이버 검색은
+              검색어를 넘겨주지 않아 어떤 검색어로 들어왔는지는 네이버 애널리틱스 &lsquo;유입검색어&rsquo;에서
+              확인합니다.
+            </p>
+          </div>
+
           <p className="mt-2 text-right text-[11px] text-text-muted">
             1시간 캐시 · 마지막 갱신{' '}
             {new Date(ga4Stats.fetchedAt).toLocaleTimeString('ko-KR', {
