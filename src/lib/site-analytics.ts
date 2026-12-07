@@ -31,7 +31,7 @@ export function analyticsHead(): string {
 
   if (analytics.naver.enabled) {
     parts.push(`<script>window.wcs_add=window.wcs_add||{};wcs_add["wa"]=${js(analytics.naver.id)};</script>`);
-    deferred.push(loadScript('https://wcs.naver.net/wcslog.js', 'window.wcs&&window.wcs_do&&wcs_do()'));
+    deferred.push(loadScript('https://wcs.pstatic.net/wcslog.js', 'window.wcs&&window.wcs_do&&wcs_do()'));
   }
 
   if (analytics.clarity.enabled) {

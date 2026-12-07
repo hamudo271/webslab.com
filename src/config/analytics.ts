@@ -24,8 +24,10 @@ export const analytics = {
     enabled: isReal(process.env.NEXT_PUBLIC_GA4_ID ?? 'G-3F8G2GDF23'),
   },
   naver: {
-    id: process.env.NEXT_PUBLIC_NAVER_ANALYTICS_ID ?? '',
-    enabled: isReal(process.env.NEXT_PUBLIC_NAVER_ANALYTICS_ID),
+    // 네이버 애널리틱스 사이트 ID(2026-12-07 hamudo271 계정에 '웹스랩'으로 등록) — 페이지 소스에 노출되는 공개값이라 GA4처럼 기본값 폴백
+    // env가 비었거나 자리표시자(xxxxxxxxxx 등)여도 등록된 ID로 켠다
+    id: isReal(process.env.NEXT_PUBLIC_NAVER_ANALYTICS_ID) ? (process.env.NEXT_PUBLIC_NAVER_ANALYTICS_ID as string) : '8ec51dc0a9c0f8',
+    enabled: true,
   },
   clarity: {
     id: process.env.NEXT_PUBLIC_CLARITY_ID ?? '',

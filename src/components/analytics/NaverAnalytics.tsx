@@ -11,7 +11,7 @@ export function NaverAnalytics() {
       <Script
         id="naver-wcs-loader"
         strategy="afterInteractive"
-        src="//wcs.naver.net/wcslog.js"
+        src="https://wcs.pstatic.net/wcslog.js"
       />
       <Script id="naver-wcs-init" strategy="afterInteractive">
         {`if(!wcs_add) var wcs_add = {};
