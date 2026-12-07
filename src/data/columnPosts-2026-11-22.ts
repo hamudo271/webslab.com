@@ -248,7 +248,7 @@ export const columnPostsNov2026b: ColumnPost[] = [
       '리뉴얼할 때 기존 게시글과 이미지, 첨부파일, 회원 정보를 새 사이트로 옮기는 순서와 자주 깨지는 부분, 이전 뒤 확인 방법을 정리했습니다.',
     category: 'SEO·마이그레이션',
     publishedAt,
-    modifiedAt: publishedAt,
+    modifiedAt: '2026-12-07',
     readMinutes: 8,
     cover: cover('website-content-migration'),
     authorId: 'representative',
@@ -283,6 +283,7 @@ export const columnPostsNov2026b: ColumnPost[] = [
       </ul>
       <h2>4. 옛 주소를 새 주소로 연결합니다</h2>
       <p>글이 옮겨졌어도 주소가 바뀌었다면 검색 결과와 외부 링크는 여전히 옛 주소로 들어옵니다. 옛 주소마다 새 주소를 지정하는 영구 리다이렉트를 설정합니다. 구글은 사이트 이전 안내에서 <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" rel="noopener">리다이렉트를 가능한 한 오래, 일반적으로 1년 이상 유지하라고 권장</a>합니다. 옮기지 않기로 한 글의 주소는 가장 가까운 상위 페이지로 연결합니다.</p>
+      <p>주소 체계를 그대로 쓸 수 있다면 연결할 일 자체가 줄어듭니다. 웹스랩이 리뉴얼한 <a href="/portfolio/samryoong">삼륭물산 홈페이지</a>는 회사정보·제품·임대사업·투자정보·공지사항 주소를 리뉴얼 전과 같게 두어, 화면은 바뀌었지만 옛 주소로 들어와도 같은 페이지가 열립니다.</p>
       <h2>5. 개수와 표본을 대조합니다</h2>
       <p>이전이 끝났다는 말만 듣고 넘어가지 말고 직접 확인합니다.</p>
       <ol>

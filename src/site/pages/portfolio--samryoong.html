@@ -78,7 +78,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/xpressengine/XEIcon@2.3.3/xeicon.min.css?ver=2.3.3" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/xpressengine/XEIcon@2.3.3/xeicon.min.css?ver=2.3.3"></noscript>
 <link rel="stylesheet" href="/assets/bundle/4a93875c1f8f.css">
-<link rel="stylesheet" href="/assets/bundle/9cb9d3177174.css">
+<link rel="stylesheet" href="/assets/bundle/9a0c26e327ca.css">
 <script id="jquery-core-js" src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
 <script id="jquery-migrate-js" src="/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
 
@@ -409,17 +409,38 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <div class="port-single-meta"><span class="port-single-meta-lbl">Range</span><span class="port-single-meta-div"></span><span class="port-single-meta-val">UI/UX · 기업 사이트 · 반응형 웹 · 다국어</span></div>
             <div class="port-single-meta"><span class="port-single-meta-lbl">Keywords</span><span class="port-single-meta-div"></span><span class="port-single-meta-val">제조 · 리뉴얼 · 반응형</span></div>
           </div>
-          <!-- 리뉴얼 이전 근거(2026-12-05) — 인터넷 아카이브의 2022~2025년 주소가 지금도 같은 페이지로 열리는 것을 확인 -->
+          <!-- 리뉴얼에서 정리한 세 가지(2026-12-07) — 주소 유지는 인터넷 아카이브의 2022~2025년 주소가 지금도 같은 페이지로 열리는 것을 확인.
+               다국어·제품은 srpack.com에 지금 보이는 구조만 적는다(영어·일본어 옛 주소는 아카이브 기록이 없어 '유지'라고 쓰지 않는다) -->
           <div class="port-single-migrate">
-            <h3 class="port-single-migrate-tit">리뉴얼하면서 기존 주소를 유지했습니다</h3>
-            <p class="port-single-migrate-desc">화면은 새로 만들고, 리뉴얼 전에 쓰던 회사정보·제품·임대사업·투자정보·공지사항 페이지 주소는 바꾸지 않았습니다. 이전 검색 결과와 즐겨찾기가 그대로 같은 페이지로 이어집니다.</p>
-            <ul class="port-single-migrate-list">
-              <li><code>/lmth/01_info/info01.php</code><span>회사정보</span></li>
-              <li><code>/lmth/02_prod/prod01.php</code><span>제품</span></li>
-              <li><code>/lmth/03_busi/busi01.php</code><span>임대사업</span></li>
-              <li><code>/lmth/04_inve/inve01.php</code><span>투자정보</span></li>
-              <li><code>/bbs/board.php?bo_table=notice</code><span>공지사항</span></li>
-            </ul>
+            <h3 class="port-single-migrate-tit">리뉴얼에서 정리한 세 가지</h3>
+            <div class="port-single-migrate-row">
+              <p class="port-single-migrate-k"><b>01</b>기존 주소 5개 유지</p>
+              <p class="port-single-migrate-desc">화면은 새로 만들고, 리뉴얼 전에 쓰던 회사정보·제품·임대사업·투자정보·공지사항 페이지 주소는 바꾸지 않았습니다. 주소가 바뀌면 검색엔진이 새 주소를 다시 찾아 색인하는 동안 검색 노출이 흔들리고, 다른 사이트에 걸린 링크와 즐겨찾기는 '페이지 없음'으로 끝납니다. 주소를 그대로 두면 이전 검색 결과와 즐겨찾기가 같은 페이지로 이어지고, 옛 주소를 새 주소로 넘기는 연결(301)도 필요 없습니다.</p>
+              <ul class="port-single-migrate-list">
+                <li><code>/lmth/01_info/info01.php</code><span>회사정보</span></li>
+                <li><code>/lmth/02_prod/prod01.php</code><span>제품</span></li>
+                <li><code>/lmth/03_busi/busi01.php</code><span>임대사업</span></li>
+                <li><code>/lmth/04_inve/inve01.php</code><span>투자정보</span></li>
+                <li><code>/bbs/board.php?bo_table=notice</code><span>공지사항</span></li>
+              </ul>
+            </div>
+            <div class="port-single-migrate-row">
+              <p class="port-single-migrate-k"><b>02</b>한국어·영어·일본어를 같은 구조로</p>
+              <p class="port-single-migrate-desc">언어마다 같은 짜임의 주소를 씁니다. 같은 페이지는 언어 폴더만 다르고 나머지 주소가 같아서, 어느 언어판에서든 메뉴와 페이지 위치가 똑같습니다. 언어는 머리글의 KOR·ENG·JPN으로 바꿉니다. 영어·일본어판에는 회사소개(인사말·연혁·조직 및 연락처)·제품·임대사업·문의를 담고, 기업개황·공시 같은 투자정보와 공지사항은 한국어판에 둡니다.</p>
+              <ul class="port-single-migrate-list">
+                <li><code>/lmth/02_prod/prod01.php</code><span>한국어</span></li>
+                <li><code>/lmth_en/02_prod/prod01.php</code><span>영어</span></li>
+                <li><code>/lmth_jp/02_prod/prod01.php</code><span>일본어</span></li>
+              </ul>
+            </div>
+            <div class="port-single-migrate-row">
+              <p class="port-single-migrate-k"><b>03</b>제품 정보는 세 페이지로</p>
+              <p class="port-single-migrate-desc">제품소개를 카톤팩·공정도·공장소개로 나눴습니다. 카톤팩 페이지 한 곳에서 용도와 소재, 보유 인증(ISO 9001·FSSC 22000·FSC·할랄), 생산품목 표(용량별 규격·인쇄방식·가로×세로×높이)를 함께 볼 수 있게 했습니다.</p>
+              <ul class="port-single-migrate-list port-single-migrate-list--chips">
+                <li><span>Economic Size</span><code>200ml · 250ml</code></li>
+                <li><span>Standard Size</span><code>Half Pint · 340ml · 500ml · 1000ml</code></li>
+              </ul>
+            </div>
             <a class="port-single-migrate-link" href="/service/website-renewal/">웹스랩의 리뉴얼 진행 방식 보기 <i class="xi-arrow-right" aria-hidden="true"></i></a>
           </div>
         </div>

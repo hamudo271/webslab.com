@@ -599,7 +599,7 @@ export const columnPostsGuide: ColumnPost[] = [
       '다국어 홈페이지(웹사이트)는 번역 버튼을 다는 것이 아니라 언어별 페이지를 따로 만드는 일입니다. 주소 구조, 번역 방식, hreflang 설정, 운영 부담을 줄이는 방법을 정리했습니다.',
     category: '기술·플랫폼',
     publishedAt,
-    modifiedAt: publishedAt,
+    modifiedAt: '2026-12-07',
     readMinutes: 9,
     cover: cover('multilingual-website'),
     authorId: 'representative',
@@ -620,6 +620,7 @@ export const columnPostsGuide: ColumnPost[] = [
         </tbody>
       </table>
       <p>기업 소개 사이트는 대부분 하위 폴더 방식으로 충분합니다. 주소 뒤에 <code>?lang=en</code>처럼 매개변수를 붙이는 방식은 구글이 권하지 않습니다. 어떤 방식이든 한 번 정하면 바꾸기 어려우므로 제작 초기에 결정해야 합니다.</p>
+      <p>웹스랩이 리뉴얼한 <a href="/portfolio/samryoong">삼륭물산 홈페이지</a>도 하위 폴더 방식입니다. 한국어 <code>/lmth/</code>, 영어 <code>/lmth_en/</code>, 일본어 <code>/lmth_jp/</code> 아래에 같은 짜임으로 페이지를 두어, 제품 페이지는 <code>/lmth/02_prod/prod01.php</code>와 <code>/lmth_en/02_prod/prod01.php</code>처럼 언어 폴더만 다릅니다. 언어판마다 메뉴와 페이지 위치가 같아 번역본끼리 짝을 맞추기 쉽습니다.</p>
       <h2>번역은 누가, 어떻게 할까요</h2>
       <ul>
         <li><b>자동 번역</b> — 빠르고 비용이 적지만 제품명, 전문 용어, 업계에서 쓰는 표현이 어색해지기 쉽습니다.</li>
