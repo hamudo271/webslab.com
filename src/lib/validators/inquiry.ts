@@ -1,10 +1,11 @@
 import { z } from 'zod';
 
-// 리뉴얼 사이트 폼 4종 — public/site/ws-forms.js가 폼 값을 이 이름으로 맞춰 보낸다.
+// 리뉴얼 사이트 폼 5종 — public/site/ws-forms.js가 폼 값을 이 이름으로 맞춰 보낸다.
 //  project     견적 문의 (메인 하단 · /contact)  — 첨부파일 가능
 //  quick       간편 상담 (메인 우측 도크)
 //  maintenance 유지보수 신청 (/maintenance 3단계 신청서)
 //  career      채용 지원 (/careers 지원서)  — 첨부파일 가능
+//  diagnosis   무료 진단 신청 (/diagnosis — 홈페이지 주소 + 회신 연락처, 1영업일 안에 개선점 3가지 회신)
 
 const phone = z
   .string({ message: '연락처를 입력해 주세요' })
@@ -68,11 +69,24 @@ export const careerInquirySchema = z.object({
   privacyConsent: consent,
 });
 
+export const diagnosisInquirySchema = z.object({
+  kind: z.literal('diagnosis'),
+  url: required(300, '진단받을 홈페이지 주소를 입력해 주세요'),
+  name: optional(100),
+  reach: z
+    .string({ message: '회신받을 연락처를 입력해 주세요' })
+    .trim()
+    .min(5, '회신받을 이메일이나 휴대폰 번호를 입력해 주세요')
+    .max(120),
+  privacyConsent: consent,
+});
+
 export const inquirySchema = z.discriminatedUnion('kind', [
   projectInquirySchema,
   quickInquirySchema,
   maintenanceInquirySchema,
   careerInquirySchema,
+  diagnosisInquirySchema,
 ]);
 
 /** 첨부파일을 받는 폼 */

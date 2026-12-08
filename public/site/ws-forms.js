@@ -3,6 +3,7 @@
      간편 상담   #uwQiForm          (메인 우측 도크)
      유지보수    #mxForm            (/maintenance 3단계 신청서 — 마지막 단계에서만)
      채용 지원   #crForm            (/careers 지원서)  — 첨부파일 포함, 리드 집계(contact_form_submit)에서 뺀다
+     무료 진단   #dxForm            (/diagnosis — 주소 → 회신 연락처 2단계, 화면 동작은 diagnosis-v1.js)
    <head>에서 동기 로드한다. window 캡처 단계 submit 리스너를 테마·시안 스크립트보다 먼저 등록해
    시안 동작(공식 문의 페이지로 이동, mailto, WordPress admin-ajax 전송)이 실행되지 않게 막는다.
    (원본 시안 파일은 그대로 두고 src/lib/site-html.ts + 이 파일로만 운영 동작을 얹는다) */
@@ -21,6 +22,7 @@
     if (form.id === 'uwQiForm') return 'quick';
     if (form.id === 'mxForm') return 'maintenance';
     if (form.id === 'crForm') return 'career';
+    if (form.id === 'dxForm') return 'diagnosis';
     return null;
   }
 
@@ -36,6 +38,7 @@
       if (kind === 'project') submitProject(form);
       else if (kind === 'quick') submitQuick(form);
       else if (kind === 'career') submitCareer(form);
+      else if (kind === 'diagnosis') submitDiagnosis(form);
       else submitMaintenance(form);
     },
     true
@@ -514,4 +517,89 @@
         if (labelNode) labelNode.nodeValue = label;
       });
   }
+
+  /* ---------- 무료 진단 ---------- */
+
+  function submitDiagnosis(form) {
+    // 주소 단계에서 Enter — 2단계가 아직 닫혀 있으면 여는 것만(diagnosis-v1.js)
+    if (form.classList.contains('dx-js') && !form.classList.contains('is-open')) {
+      form.dispatchEvent(new CustomEvent('dx:next'));
+      return;
+    }
+    var msg = form.querySelector('[data-dx-msg]');
+    var say = function (type, text) {
+      if (!msg) return;
+      msg.textContent = text;
+      msg.className = 'dx-msg' + (type ? ' is-' + type : '');
+    };
+    var url = value(form, 'url');
+    var reach = value(form, 'reach');
+    var bad = null;
+    var urlEl = form.elements.url;
+    var urlOk = /\S+\.\S{2,}/.test(url) && !/\s/.test(url);
+    form.classList.toggle('has-url-error', !urlOk);
+    urlEl.setAttribute('aria-invalid', urlOk ? 'false' : 'true');
+    var urlErr = document.getElementById('dxUrlErr');
+    if (urlErr) urlErr.hidden = urlOk;
+    if (!urlOk) bad = urlEl;
+    var reachOk = EMAIL_RE.test(reach) || reach.replace(/\D/g, '').length >= 9;
+    if (!fieldOk(form, 'reach', reachOk) && !bad) bad = form.elements.reach;
+    var consent = consentOk(form);
+    if (!consent.ok && !bad) bad = consent.el;
+    if (bad) {
+      bad.focus();
+      return;
+    }
+
+    var fd = new FormData();
+    fd.append('kind', 'diagnosis');
+    fd.append('url', url);
+    fd.append('reach', reach);
+    fd.append('name', value(form, 'name'));
+    fd.append('privacyConsent', 'true');
+    fd.append('website', value(form, 'dx_hp'));
+    fd.append('page', location.pathname);
+
+    var submit = form.querySelector('[data-submit]');
+    var labelNode = submit && submit.firstChild && submit.firstChild.nodeType === 3 ? submit.firstChild : null;
+    var label = labelNode ? labelNode.nodeValue : '';
+    busy(form, submit, true);
+    if (labelNode) labelNode.nodeValue = '보내는 중…';
+    say('', '');
+    post(fd)
+      .then(function (res) {
+        if (res.ok) {
+          form.classList.add('is-done');
+          var done = form.querySelector('[data-dx-done]');
+          if (done) {
+            done.hidden = false;
+            done.setAttribute('tabindex', '-1');
+            done.focus({ preventScroll: true });
+            done.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
+          track('diagnosis', '');
+        } else {
+          say('err', (res.data.error || '신청을 보내지 못했어요.') + ' ' + FALLBACK);
+        }
+      })
+      .catch(function () {
+        say('err', '네트워크 오류로 보내지 못했어요. ' + FALLBACK);
+      })
+      .then(function () {
+        busy(form, submit, false);
+        if (labelNode) labelNode.nodeValue = label;
+      });
+  }
+
+  // 화면 오른쪽 아래 '무료 진단받기'(site-html.ts addDiagnosisFab) — 어느 페이지에서 눌렀는지 센다(리드 아님)
+  document.addEventListener('click', function (e) {
+    var fab = e.target && e.target.closest && e.target.closest('[data-ws-dx-fab]');
+    if (!fab) return;
+    try {
+      if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'diagnosis_cta_click', page_path: location.pathname });
+      if (typeof window.gtag === 'function') window.gtag('event', 'diagnosis_cta_click', { page_path: location.pathname });
+    } catch (err) {
+      /* 분석 도구 오류는 이동과 무관 */
+    }
+  });
 })();

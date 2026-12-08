@@ -38,6 +38,7 @@ import notice from './pages/notice.html';
 import maintenance from './pages/maintenance.html';
 import maintenancePricing from './pages/maintenance--pricing.html';
 import careers from './pages/careers.html';
+import diagnosis from './pages/diagnosis.html';
 
 export type Crumb = { name: string; path: string };
 
@@ -253,6 +254,20 @@ export const SITE_PAGES: SitePage[] = [
     parents: [{ name: '유지보수 신청', path: '/maintenance' }],
   },
   { path: '/careers', html: careers, name: '채용', title: '채용 — 웹 디자이너·퍼블리셔·개발자·기획 | 웹스랩' },
+  {
+    // 무료 진단(2026-12-08) — 신청 폼만 받고 웹스랩이 직접 살펴본 뒤 1영업일 안에 개선점 3가지를 회신한다.
+    // 자동 점검이 아니므로 구조화 데이터도 화면의 질문·답(FAQPage)만 낸다.
+    path: '/diagnosis',
+    html: diagnosis,
+    name: '홈페이지 무료 진단',
+    title: '홈페이지 무료 진단 — 개선점 3가지 회신 | 웹스랩',
+    description:
+      '홈페이지(웹사이트) 주소만 남기면 웹스랩이 직접 살펴보고 검색 노출·AI 검색·모바일·속도·문의 동선 중 바로 고칠 수 있는 개선점 3가지를 1영업일 안에 무료로 보내 드립니다.',
+    extraJsonLd: (raw) => {
+      const faqs = extractFaqs(raw);
+      return faqs.length ? [faqPageJsonLd(faqs)] : [];
+    },
+  },
 ];
 
 export function getSitePage(path: string): SitePage {

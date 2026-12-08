@@ -277,3 +277,27 @@ describe('운영 head 메타', () => {
     expect(renderHeadMeta({ ...base, noindex: true })).toContain('content="noindex, follow"');
   });
 });
+
+describe('무료 진단 떠 있는 버튼', () => {
+  it('진단 페이지를 뺀 모든 리뉴얼 페이지에 한 번씩 들어가고, 진단 페이지에는 신청 폼이 있다', () => {
+    for (const { name, raw } of pages) {
+      const html = produce(raw);
+      const count = (html.match(/data-ws-dx-fab/g) ?? []).length;
+      if (name === 'diagnosis.html') {
+        expect(count, name).toBe(0);
+        expect(html).toContain('id="dxForm"');
+        expect(html).toContain('name="privacy_agree" value="1" class="ws-agree__input" required');
+      } else {
+        expect(count, name).toBe(1);
+        expect(html).toContain('href="/diagnosis" data-ws-dx-fab');
+      }
+    }
+  });
+
+  it('진단 페이지는 자동 점검을 한다고 쓰지 않는다(사람이 직접 보고 1영업일 안에 회신)', () => {
+    const raw = pages.find((p) => p.name === 'diagnosis.html')!.raw;
+    const main = raw.slice(raw.indexOf('<main'), raw.indexOf('</main>')).replace(/<!--[\s\S]*?-->/g, '');
+    expect(main).toContain('1영업일 안에');
+    expect(main).not.toMatch(/자동 (점검|진단|분석)|AI 답변|실시간 점검/);
+  });
+});

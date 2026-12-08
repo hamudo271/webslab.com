@@ -398,6 +398,20 @@ export function addRenewalNav(html: string): string {
     .replace('<li><a href="/service/">홈페이지 리뉴얼</a></li>', `<li><a href="${RENEWAL_PATH}/">홈페이지 리뉴얼</a></li>`);
 }
 
+/**
+ * 화면 오른쪽 아래 '무료 진단받기' 버튼(2026-12-08) — 진단 페이지(/diagnosis)를 뺀 모든 리뉴얼 페이지·셸(칼럼·공지·약관·404).
+ * 원본 31개 페이지는 그대로 두고 여기서 일괄로 넣는다. 모양은 ws-site.css(.ws-dx-fab), 눌림 집계는 ws-forms.js.
+ * 진단 페이지는 신청 폼(id="dxForm")이 있으면 알아본다.
+ */
+export const DIAGNOSIS_PATH = '/diagnosis';
+const DIAGNOSIS_FAB = `<a class="ws-dx-fab" href="${DIAGNOSIS_PATH}" data-ws-dx-fab><span class="ws-dx-fab__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m19.5 19.5-4.6-4.6"/><path d="m8 10.7 1.8 1.8 3-3.3"/></svg></span><span class="ws-dx-fab__tx">무료 진단받기</span></a>`;
+
+export function addDiagnosisFab(html: string): string {
+  if (html.includes('id="dxForm"') || html.includes('data-ws-dx-fab')) return html;
+  const i = html.lastIndexOf('</body>');
+  return i < 0 ? html : `${html.slice(0, i)}${DIAGNOSIS_FAB}\n${html.slice(i)}`;
+}
+
 /** <main>…</main> 통째 교체 (칼럼 상세·약관 등 리뉴얼 셸을 빌려 쓰는 페이지) */
 export function replaceMain(html: string, inner: string, mainClass: string): string {
   const start = html.search(/<main\b/i);
@@ -557,6 +571,7 @@ export function toProductionHtml(raw: string, opts: ProductionOptions): string {
   html = removeForeignCaseImages(html);
   html = rewriteFooter(html);
   html = addRenewalNav(html);
+  html = addDiagnosisFab(html);
   html = normalizeLinks(html);
   html = optimizeAssets(html);
   html = injectHead(html, opts.headStart, opts.headEnd);

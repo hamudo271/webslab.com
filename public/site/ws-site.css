@@ -217,3 +217,29 @@ main > div:first-of-type [data-animate], main > section:first-of-type [data-anim
 @font-face{font-family:xeicon;src:url(/site/xeicon-sub.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
 [class^=xi-],[class*=" xi-"]{font-family:xeicon!important;display:inline-block;speak:none;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .xi-angle-down-min:before{content:"\e942"}.xi-angle-left:before{content:"\e93b"}.xi-angle-left-min:before{content:"\e93c"}.xi-angle-right:before{content:"\e93e"}.xi-angle-right-min:before{content:"\e93f"}.xi-arrow-left:before{content:"\e906"}.xi-arrow-right:before{content:"\e907"}.xi-check:before{content:"\e928"}.xi-check-circle-o:before{content:"\e92c"}.xi-close:before{content:"\e921"}.xi-comment:before{content:"\e9d7"}.xi-desktop:before{content:"\eada"}.xi-external-link:before{content:"\e980"}.xi-flash:before{content:"\eb09"}.xi-heart-o:before{content:"\ea11"}.xi-home-o:before{content:"\e902"}.xi-laptop:before{content:"\eae9"}.xi-lock:before{content:"\e964"}.xi-long-arrow-right:before{content:"\e90b"}.xi-message-o:before{content:"\ea15"}.xi-mobile:before{content:"\eaed"}.xi-pause:before{content:"\ea3b"}.xi-pen:before{content:"\e9c3"}.xi-play:before{content:"\ea3e"}.xi-plus:before{content:"\e913"}.xi-puzzle:before{content:"\eb93"}.xi-tablet:before{content:"\eaf9"}
+
+/* ───────── 무료 진단 떠 있는 버튼 ─────────
+   site-html.ts(addDiagnosisFab)가 /diagnosis를 뺀 모든 페이지에 넣는다. 오른쪽 아래 고정.
+   AI 입력창(가운데 아래, z 9996)·간편 상담 도크(오른쪽 가운데, z 9995)·모바일 메뉴(z 9999~)보다 아래 층이라 그것들이 열리면 덮인다.
+   항상 떠 있는 요소라 무한 애니메이션 금지 — hover 때만 움직인다. */
+.ws-dx-fab {
+  position: fixed; right: 28px; bottom: max(24px, env(safe-area-inset-bottom, 0px)); z-index: 9990;
+  display: inline-flex; align-items: center; gap: 9px; height: 54px; padding: 0 22px 0 9px;
+  border-radius: 999px; background: var(--ws-blue); color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 14px 32px -12px rgba(27, 100, 218, .7), 0 2px 6px rgba(15, 23, 42, .12);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1; text-decoration: none !important;
+  transition: background-color .2s ease, transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s ease;
+}
+.ws-dx-fab:hover { background: #1b64da; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 18px 38px -12px rgba(27, 100, 218, .75), 0 2px 6px rgba(15, 23, 42, .12); }
+.ws-dx-fab:focus-visible { outline: 2px solid var(--ws-blue); outline-offset: 3px; }
+.ws-dx-fab__ic { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ws-blue); }
+.ws-dx-fab__ic svg { width: 19px; height: 19px; }
+/* 모바일 — 화면 폭 전체를 쓰는 AI 입력창(높이 54px) 바로 위 */
+@media (max-width: 768px) {
+  .ws-dx-fab { right: 12px; bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 66px); height: 46px; padding: 0 16px 0 6px; gap: 7px; font-size: 14px; }
+  .ws-dx-fab__ic { width: 34px; height: 34px; }
+  .ws-dx-fab__ic svg { width: 17px; height: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .ws-dx-fab, .ws-dx-fab:hover { transition: none; transform: none; } }
+@media print { .ws-dx-fab { display: none !important; } }

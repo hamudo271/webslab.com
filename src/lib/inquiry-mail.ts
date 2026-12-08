@@ -1,4 +1,4 @@
-// 리뉴얼 폼 4종(문의 3종 + 채용 지원) → 알림 메일(제목·본문). 순수 함수 — api/contact가 Resend로 보낸다.
+// 리뉴얼 폼 5종(문의 3종 + 무료 진단 + 채용 지원) → 알림 메일(제목·본문). 순수 함수 — api/contact가 Resend로 보낸다.
 
 import { brand } from '@/config/brand';
 import type { InquiryInput } from '@/lib/validators/inquiry';
@@ -17,6 +17,7 @@ const KIND_LABEL: Record<InquiryInput['kind'], string> = {
   quick: '간편 상담',
   maintenance: '유지보수 신청',
   career: '채용 지원',
+  diagnosis: '무료 진단 신청',
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -69,6 +70,16 @@ export function renderInquiryMail(
       ];
       message = d.message;
       subject = `[${brand.name} ${KIND_LABEL.maintenance}] ${d.name} — ${d.url}`;
+      replyTo = EMAIL_RE.test(d.reach) ? d.reach : undefined;
+      break;
+    case 'diagnosis':
+      rows = [
+        ['진단할 홈페이지', d.url],
+        ['회사명', d.name],
+        ['회신 연락처', d.reach],
+        ['회신 기한', '1영업일 안에 개선점 3가지'],
+      ];
+      subject = `[${brand.name} ${KIND_LABEL.diagnosis}] ${d.url} — ${d.name || d.reach}`;
       replyTo = EMAIL_RE.test(d.reach) ? d.reach : undefined;
       break;
     case 'career':

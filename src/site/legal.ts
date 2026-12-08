@@ -1,10 +1,10 @@
 // 개인정보 처리방침 · 이용약관 본문 (리뉴얼 셸 안에 들어가는 HTML)
-// TODO: 표준 템플릿 기반 초안 — 법무 검토 후 확정. 수집 항목은 리뉴얼 폼 4종(견적·간편·유지보수·채용 지원)과 일치시킬 것.
+// TODO: 표준 템플릿 기반 초안 — 법무 검토 후 확정. 수집 항목은 리뉴얼 폼 5종(견적·간편·유지보수·무료 진단·채용 지원)과 일치시킬 것.
 
 import { brand } from '@/config/brand';
 import { escapeHtml as e } from '@/lib/site-html';
 
-export const PRIVACY_EFFECTIVE_DATE = '2026-11-05';
+export const PRIVACY_EFFECTIVE_DATE = '2026-12-08';
 export const TERMS_EFFECTIVE_DATE = '2025-01-01';
 
 function doc(label: string, title: string, date: string, body: string): string {
@@ -30,6 +30,7 @@ export function privacyPolicyMain(): string {
 <li>견적 문의 — 필수: 회사명, 담당자 성함·직책, 연락처, 이메일, 문의 내용 / 선택: 기존 홈페이지 주소, 참고 사이트, 예산, 일정, 첨부파일</li>
 <li>간편 상담 — 필수: 이름, 연락처, 상담 분야</li>
 <li>유지보수 신청 — 필수: 사이트 주소, 이름 또는 회사명, 연락처(전화번호 또는 이메일) / 선택: 맡기실 방식, 필요한 작업, 요청 내용</li>
+<li>무료 진단 신청 — 필수: 진단할 홈페이지 주소, 연락처(전화번호 또는 이메일) / 선택: 회사명</li>
 <li>채용 지원 — 필수: 지원 분야, 이름, 연락처, 이메일 / 선택: 포트폴리오·작업물 링크, 자기소개, 첨부파일(이력서·포트폴리오)</li>
 <li>자동 수집: 접속 IP, 쿠키, 접속 일시, 이용 기록</li>
 </ul>
@@ -37,6 +38,7 @@ export function privacyPolicyMain(): string {
 <h2>2. 개인정보 수집 및 이용 목적</h2>
 <ul>
 <li>문의·상담 응대 및 견적 회신</li>
+<li>홈페이지 무료 진단 결과 회신</li>
 <li>서비스 제공 및 계약 이행</li>
 <li>채용 전형 진행 및 결과 안내</li>
 <li>방문 통계 분석을 통한 사이트 개선</li>

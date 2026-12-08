@@ -102,7 +102,7 @@ export const CORE_GUIDE_LINKS: Record<string, GuideLink[]> = {
 // 본문이 바뀐 동기화 날만 올라가고 스타일만 바꾼 날은 그대로). 손으로 적는 건 리뉴얼 밖 문서 페이지뿐.
 // /column·/portfolio는 sitemap-data에서 하위 글·케이스 최신일과 비교해 늦은 쪽을 쓴다.
 const MANUAL_PAGE_DATES: Record<string, string> = {
-  '/privacy-policy': '2026-11-05', // 채용 지원 수집 항목·보유 기간 추가
+  '/privacy-policy': '2026-12-08', // 무료 진단 신청 수집 항목·이용 목적 추가
   '/terms': '2026-06-25',
 };
 const SYNCED_PAGE_DATES: Record<string, string> = Object.fromEntries(
@@ -134,6 +134,7 @@ export const STATIC_PAGE_PUBLISHED: Record<string, string> = {
   '/maintenance': '2026-11-04',
   '/maintenance/pricing': '2026-11-04',
   '/careers': '2026-11-05',
+  '/diagnosis': '2026-12-08',
 };
 
 export function buildCaseSitemapEntries(cases: Array<{ slug: string; modifiedAt: string }>) {

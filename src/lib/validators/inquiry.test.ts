@@ -121,6 +121,36 @@ describe('문의 스키마', () => {
     expect(badEmail.success).toBe(false);
   });
 
+  it('무료 진단 — 주소·회신 연락처·동의만 필수, 회사명은 선택이고 메일 연락처면 회신 주소로 쓴다', () => {
+    const parsed = inquirySchema.safeParse(
+      inquiryFromFormData(
+        form([
+          ['kind', 'diagnosis'],
+          ['url', 'yourcompany.co.kr'],
+          ['reach', 'kim@example.com'],
+          ['privacyConsent', 'true'],
+        ]),
+      ),
+    );
+    expect(parsed.success).toBe(true);
+    if (!parsed.success) return;
+    expect(parsed.data.kind === 'diagnosis' && parsed.data.name).toBe('');
+    const mail = renderInquiryMail(parsed.data, [], { page: '/diagnosis' });
+    expect(mail.subject).toContain('무료 진단 신청');
+    expect(mail.subject).toContain('yourcompany.co.kr');
+    expect(mail.replyTo).toBe('kim@example.com');
+    expect(mail.html).toContain('1영업일 안에 개선점 3가지');
+
+    const noUrl = inquirySchema.safeParse(
+      inquiryFromFormData(form([['kind', 'diagnosis'], ['reach', '010-1234-5678'], ['privacyConsent', 'true']])),
+    );
+    expect(noUrl.success).toBe(false);
+    const noConsent = inquirySchema.safeParse(
+      inquiryFromFormData(form([['kind', 'diagnosis'], ['url', 'a.co.kr'], ['reach', '010-1234-5678']])),
+    );
+    expect(noConsent.success).toBe(false);
+  });
+
   it('알 수 없는 kind는 거부한다', () => {
     expect(inquirySchema.safeParse({ kind: 'other', privacyConsent: true }).success).toBe(false);
   });
