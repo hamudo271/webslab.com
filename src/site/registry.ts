@@ -262,7 +262,7 @@ export const SITE_PAGES: SitePage[] = [
     name: '홈페이지 무료 진단',
     title: '홈페이지 무료 진단 — 개선점 3가지 회신 | 웹스랩',
     description:
-      '홈페이지(웹사이트) 주소만 남기면 웹스랩이 직접 살펴보고 검색 노출·AI 검색·모바일·속도·문의 동선 중 바로 고칠 수 있는 개선점 3가지를 1영업일 안에 무료로 보내 드립니다.',
+      '홈페이지(웹사이트) 주소만 남기면 웹스랩이 직접 살펴보고 바로 고칠 수 있는 개선점 3가지를 고치는 방법과 함께 1영업일 안에 무료로 보내 드립니다.',
     extraJsonLd: (raw) => {
       const faqs = extractFaqs(raw);
       return faqs.length ? [faqPageJsonLd(faqs)] : [];
