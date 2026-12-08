@@ -71,6 +71,7 @@ export function staticArticleHtml(post: ColumnPost): string {
         description: post.ctaDescription,
         serviceHref: post.serviceHref,
         serviceLabel: post.serviceLabel,
+        buttonLabel: post.ctaButtonLabel,
       },
     }),
     jsonLd: [

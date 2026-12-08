@@ -95,7 +95,7 @@ export type ArticleView = {
   directAnswer?: string;
   faqs?: { question: string; answer: string }[];
   related?: Pick<ColumnPost, 'slug' | 'title' | 'category' | 'excerpt'>[];
-  cta: { title: string; description: string; serviceHref: string; serviceLabel: string };
+  cta: { title: string; description: string; serviceHref: string; serviceLabel: string; buttonLabel?: string };
 };
 
 /** 본문 표지 — 사이트가 만든 칼럼 표지(/images/column/*.png)는 옆에 같은 이름의 webp가 있어(build_column_og.py)
@@ -165,7 +165,7 @@ ${related}
 <aside class="ws-article__cta">
 <h2>${e(a.cta.title)}</h2>
 <p>${e(a.cta.description)}</p>
-<div class="ws-article__cta-actions"><a class="ws-btn ws-btn--primary" href="/contact">무료 상담 신청하기</a><a class="ws-btn" href="${e(a.cta.serviceHref)}">${e(a.cta.serviceLabel)}</a></div>
+<div class="ws-article__cta-actions"><a class="ws-btn ws-btn--primary" href="/contact">${e(a.cta.buttonLabel ?? '무료 상담 신청하기')}</a><a class="ws-btn" href="${e(a.cta.serviceHref)}">${e(a.cta.serviceLabel)}</a></div>
 </aside>
 <p class="ws-article__back"><a href="/column">← 칼럼 목록으로</a></p>
 </div>

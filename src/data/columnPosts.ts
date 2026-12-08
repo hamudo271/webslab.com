@@ -30,6 +30,8 @@ export type ColumnPost = {
   serviceLabel: string;
   ctaTitle: string;
   ctaDescription: string;
+  // 글 끝 상담 버튼 문구(없으면 '무료 상담 신청하기') — 글의 상황에 맞춘 문구가 필요할 때만
+  ctaButtonLabel?: string;
 };
 
 // 회사소개서 표지 스타일 썸네일 — scripts/build_column_og.py 로 생성

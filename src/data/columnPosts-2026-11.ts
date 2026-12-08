@@ -990,7 +990,7 @@ export const columnPostsNov2026: ColumnPost[] = [
       'GA4를 설치만 해서는 방문 수밖에 알 수 없습니다. 문의 전송을 이벤트로 기록하고 키 이벤트로 지정해야 어떤 유입 경로와 페이지가 문의를 만드는지 확인할 수 있습니다.',
     category: 'SEO',
     publishedAt,
-    modifiedAt: '2026-12-07',
+    modifiedAt: '2026-12-08',
     readMinutes: 7,
     cover: cover('ga4-inquiry-tracking'),
     authorId: 'representative',
@@ -1030,7 +1030,7 @@ export const columnPostsNov2026: ColumnPost[] = [
       <h2>개인정보와 동의</h2>
       <p>분석 도구는 쿠키를 사용합니다. 사이트의 개인정보 처리방침에 분석 도구 사용 사실을 적어야 하고, 문의 내용이나 이름, 연락처 같은 개인정보를 이벤트 값으로 GA4에 보내서는 안 됩니다. 구글도 개인을 식별할 수 있는 정보의 전송을 금지하고 있습니다.</p>
       <h2>측정은 고치기 위한 것입니다</h2>
-      <p>숫자를 모으는 것으로 끝나면 의미가 없습니다. 문의가 많은 경로에는 더 투자하고, 방문은 많은데 문의가 없는 페이지는 내용과 <a href="/column/inquiry-form-conversion">문의 흐름</a>을 고칩니다. 리뉴얼 전후로 문의가 늘었는지 비교하는 방법은 <a href="/column/website-renewal-inquiry-measurement">리뉴얼 후 문의 확인법</a>에 있습니다.</p>
+      <p>숫자를 모으는 것으로 끝나면 의미가 없습니다. 문의가 많은 경로에는 더 투자하고, 방문은 많은데 문의가 없는 페이지는 내용과 <a href="/column/inquiry-form-conversion">문의 흐름</a>을 고칩니다. 리뉴얼 전후로 문의가 늘었는지 비교하는 방법은 <a href="/column/website-renewal-inquiry-measurement">리뉴얼 후 문의 확인법</a>에 있습니다. <a href="/column/website-renewal-traffic-drop">리뉴얼 후 GA4 방문만 줄었다면</a> 실제 하락인지 측정 문제인지부터 가려 보세요.</p>
     `,
     faqs: [
       {
