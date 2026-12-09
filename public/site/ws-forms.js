@@ -590,16 +590,4 @@
         if (labelNode) labelNode.nodeValue = label;
       });
   }
-
-  // 화면 오른쪽 아래 '무료 진단받기'(site-html.ts addDiagnosisFab) — 어느 페이지에서 눌렀는지 센다(리드 아님)
-  document.addEventListener('click', function (e) {
-    var fab = e.target && e.target.closest && e.target.closest('[data-ws-dx-fab]');
-    if (!fab) return;
-    try {
-      if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'diagnosis_cta_click', page_path: location.pathname });
-      if (typeof window.gtag === 'function') window.gtag('event', 'diagnosis_cta_click', { page_path: location.pathname });
-    } catch (err) {
-      /* 분석 도구 오류는 이동과 무관 */
-    }
-  });
 })();

@@ -278,12 +278,11 @@ describe('운영 head 메타', () => {
   });
 });
 
-describe('무료 진단 떠 있는 버튼', () => {
-  it('모든 리뉴얼 페이지에 한 번씩 들어가 홈의 신청 칸(#diagnosis)으로 가고, 신청 폼은 홈에만 있다', () => {
+describe('무료 진단 칸(홈 맨 위)', () => {
+  it('신청 폼은 홈에만 있고, 떠 있는 버튼은 어느 페이지에도 없다(2026-12-09 사용자 지시로 뺌)', () => {
     for (const { name, raw } of pages) {
       const html = produce(raw);
-      expect((html.match(/data-ws-dx-fab/g) ?? []).length, name).toBe(1);
-      expect(html, name).toContain('href="/#diagnosis" data-ws-dx-fab');
+      expect(html, name).not.toContain('ws-dx-fab');
       expect(html.includes('id="dxForm"'), name).toBe(name === 'home.html');
     }
     const home = produce(pages.find((p) => p.name === 'home.html')!.raw);
