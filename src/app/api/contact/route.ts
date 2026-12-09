@@ -74,10 +74,11 @@ async function handleInquiry(req: Request, ip: string): Promise<NextResponse> {
 
   const parsed = inquirySchema.safeParse(inquiryFromFormData(form));
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? '입력값을 다시 확인해 주세요.' },
-      { status: 400 },
-    );
+    // 한글 문구가 없는 검사(zod 기본 영어 문구)가 방문자에게 그대로 나가지 않게 한다. 어느 칸인지는 로그에 남긴다.
+    const issue = parsed.error.issues[0];
+    const message = issue?.message && /[가-힣]/.test(issue.message) ? issue.message : '입력값을 다시 확인해 주세요.';
+    console.warn('[contact:invalid]', JSON.stringify({ kind: form.get('kind'), field: issue?.path?.join('.'), code: issue?.code }));
+    return NextResponse.json({ error: message }, { status: 400 });
   }
   const data = parsed.data;
 

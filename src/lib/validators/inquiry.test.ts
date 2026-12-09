@@ -203,3 +203,61 @@ describe('첨부파일 제한', () => {
     ).toContain('25MB');
   });
 });
+
+describe('문의 스키마 — 방문자가 실제로 적는 값(2026-12-09 점검)', () => {
+  const base: [string, string][] = [
+    ['kind', 'project'],
+    ['company', '웹스랩'],
+    ['name', '홍길동 팀장'],
+    ['phone', '010-1234-5678'],
+    ['email', 'hong@example.com'],
+    ['message', '리뉴얼 견적 부탁드립니다'],
+    ['privacyConsent', 'true'],
+  ];
+  const parse = (over: [string, string][]) => {
+    const keys = new Set(over.map(([k]) => k));
+    return inquirySchema.safeParse(inquiryFromFormData(form([...base.filter(([k]) => !keys.has(k)), ...over])));
+  };
+
+  it('연락처는 점·설명이 섞여도 숫자가 7자리 이상이면 받는다', () => {
+    for (const phone of ['010.1234.5678', '010 1234 5678', '02)123-4567', '010-1234-5678 (오후 통화 가능)', '+82 10 1234 5678']) {
+      expect(parse([['phone', phone]]).success, phone).toBe(true);
+    }
+    expect(parse([['phone', '전화 주세요']]).success).toBe(false);
+  });
+
+  it('메일 앞뒤 공백은 잘라 내고 받는다', () => {
+    const r = parse([['email', '  hong@example.com ']]);
+    expect(r.success).toBe(true);
+    if (r.success && r.data.kind === 'project') expect(r.data.email).toBe('hong@example.com');
+  });
+
+  it('긴 주소·긴 예산 설명도 받는다(예전 한도 300자·100자에 걸려 거절되던 값)', () => {
+    const longUrl = `https://example.com/page?${'utm_source=naver&'.repeat(40)}`;
+    expect(longUrl.length).toBeGreaterThan(300);
+    expect(parse([['currentSite', longUrl], ['refUrls', longUrl], ['budget', '가'.repeat(250)], ['deadline', '나'.repeat(250)]]).success).toBe(true);
+  });
+
+  it('어떤 칸이 한도를 넘어도 오류 문구는 한국어다(zod 기본 영어 문구가 방문자에게 나가지 않게)', () => {
+    const huge = '가'.repeat(5000);
+    const cases: [string, string][][] = [
+      [['company', huge]], [['name', huge]], [['phone', '0'.repeat(100)]], [['currentSite', huge]], [['refUrls', huge]],
+      [['budget', huge]], [['deadline', huge]], [['message', huge]], [['projectType', huge]],
+      [['kind', 'quick'], ['inquiryType', huge]],
+      [['kind', 'maintenance'], ['url', huge], ['reach', '010-1234-5678']],
+      [['kind', 'maintenance'], ['url', 'a.com'], ['reach', huge]],
+      [['kind', 'maintenance'], ['url', 'a.com'], ['reach', '010-1234-5678'], ['mode', huge]],
+      [['kind', 'career'], ['position', '디자이너'], ['portfolioUrl', huge]],
+      [['kind', 'diagnosis'], ['url', huge], ['reach', '010-1234-5678']],
+      [['kind', 'diagnosis'], ['url', 'a.com'], ['reach', '010-1234-5678'], ['name', huge]],
+    ];
+    for (const over of cases) {
+      const r = parse(over);
+      expect(r.success, JSON.stringify(over[0][0])).toBe(false);
+      if (!r.success) expect(r.error.issues[0].message, over.map(([k]) => k).join(',')).toMatch(/[가-힣]/);
+    }
+    const six = parse([1, 2, 3, 4, 5, 6].map((n) => ['refUrls', `https://a${n}.com`] as [string, string]));
+    expect(six.success).toBe(false);
+    if (!six.success) expect(six.error.issues[0].message).toMatch(/5개/);
+  });
+});

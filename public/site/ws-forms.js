@@ -58,6 +58,47 @@
     }
   });
 
+  /* ---------- 입력 칸 보강 ----------
+     길이 제한(maxlength)은 서버 검사(lib/validators/inquiry.ts)와 같은 값 — 넘는 값은 아예 못 넣게 해서
+     '보냈는데 서버가 거절'하는 일을 없앤다. 견적 폼(테마 시안 마크업)에는 자동완성·키보드 종류도 붙인다.
+     칸이 나중에 늘어나는 것(참고 사이트 URL 추가)도 있어 포커스가 들어올 때 한 번 더 본다. */
+  var URL_MAX = 2000;
+  var FIELD_MAX = {
+    project: { field_company: 200, field_name: 100, field_phone: 60, field_email: 254, field_current_site: URL_MAX, 'field_ref_urls[]': URL_MAX, field_budget: 300, field_deadline: 300, field_message: 3000 },
+    quick: { field_name: 100, field_phone: 60 },
+    maintenance: { url: URL_MAX, message: 3000, name: 100, reach: 200 },
+    career: { name: 100, phone: 60, email: 254, portfolioUrl: URL_MAX, message: 3000 },
+    diagnosis: { url: URL_MAX, reach: 200, name: 200 },
+  };
+  var PROJECT_HINTS = {
+    field_company: { autocomplete: 'organization' },
+    field_name: { autocomplete: 'name' },
+    field_phone: { autocomplete: 'tel', inputmode: 'tel' },
+    field_email: { autocomplete: 'email', inputmode: 'email', autocapitalize: 'off', spellcheck: 'false' },
+    field_current_site: { inputmode: 'url', autocapitalize: 'off', spellcheck: 'false' },
+    'field_ref_urls[]': { inputmode: 'url', autocapitalize: 'off', spellcheck: 'false' },
+  };
+  function enhanceField(el) {
+    if (!el || !el.name || el.__wsEnhanced || !el.form) return;
+    var kind = kindOf(el.form);
+    if (!kind) return;
+    el.__wsEnhanced = true;
+    var max = FIELD_MAX[kind] && FIELD_MAX[kind][el.name];
+    if (max && !(el.maxLength > 0 && el.maxLength <= max)) el.maxLength = max;
+    var hints = kind === 'project' && PROJECT_HINTS[el.name];
+    if (hints) {
+      Object.keys(hints).forEach(function (k) {
+        if (!el.hasAttribute(k)) el.setAttribute(k, hints[k]);
+      });
+    }
+  }
+  function enhanceAll() {
+    Array.prototype.forEach.call(document.querySelectorAll('form input[name], form textarea[name]'), enhanceField);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhanceAll);
+  else enhanceAll();
+  document.addEventListener('focusin', function (e) { enhanceField(e.target); });
+
   /* ---------- 공통 ---------- */
 
   function value(form, name) {
@@ -171,7 +212,7 @@
       if (!el) return;
       var v = el.value.trim();
       var msg = '';
-      if (!v) msg = rule[1];
+      if (!v || (rule[0] === 'field_message' && v.length < 2)) msg = rule[1];
       else if (rule[0] === 'field_email' && !EMAIL_RE.test(v)) msg = '이메일 형식이 올바르지 않아요. (예: name@company.com)';
       else if (rule[0] === 'field_phone' && v.replace(/\D/g, '').length < 9) msg = '연락처를 확인해 주세요.';
       setFieldError(el, msg);
@@ -244,6 +285,8 @@
       var list = wrap && wrap.querySelector('.uw-urlrepeat-list');
       var first = list && list.querySelector('.uw-urlrepeat-input');
       if (!list) return;
+      // 서버가 참고 사이트를 5개까지 받는다 — 다 찼으면 더 늘리지 않는다
+      if (list.querySelectorAll('.uw-urlrepeat-input').length >= 5) { add.disabled = true; return; }
       var row = document.createElement('div');
       row.className = 'uw-urlrepeat-row';
       var input = document.createElement('input');
@@ -262,7 +305,9 @@
       input.focus();
     } else if (rm) {
       var r = rm.closest('.uw-urlrepeat-row');
+      var addBtn = r && r.closest('[data-urlrepeat]') && r.closest('[data-urlrepeat]').querySelector('.uw-urlrepeat-add');
       if (r) r.remove();
+      if (addBtn) addBtn.disabled = false;
     }
   });
 

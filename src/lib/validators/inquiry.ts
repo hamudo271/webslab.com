@@ -7,26 +7,43 @@ import { z } from 'zod';
 //  career      채용 지원 (/careers 지원서)  — 첨부파일 가능
 //  diagnosis   무료 진단 신청 (홈 #diagnosis 섹션 — 홈페이지 주소 + 회신 연락처, 1영업일 안에 개선점 3가지 회신)
 
+// 연락처 — 숫자가 7자리 이상이면 받는다. 예전에는 숫자·하이픈·괄호만 허용해서 '010.1234.5678'이나
+// '010-1234-5678 (오후 통화)'처럼 적으면 화면 검사는 통과하고 서버에서만 거절됐다(2026-12-09 점검).
 const phone = z
   .string({ message: '연락처를 입력해 주세요' })
   .trim()
-  .regex(/^[0-9-+\s()]{7,20}$/, '연락처 형식이 올바르지 않습니다');
+  .min(1, '연락처를 입력해 주세요')
+  .max(60, '연락처는 60자 이내로 입력해 주세요')
+  .refine((v) => v.replace(/\D/g, '').length >= 7, '연락처 형식이 올바르지 않습니다');
+// 메일 — 붙여 넣을 때 딸려 오는 앞뒤 공백은 잘라 낸 뒤 검사한다
+const email = z
+  .string({ message: '이메일을 입력해 주세요' })
+  .trim()
+  .pipe(z.email({ message: '올바른 이메일 형식이 아닙니다' }));
 const consent = z.literal(true, { message: '개인정보 수집·이용에 동의해 주세요' });
-const optional = (max: number) => z.string().trim().max(max).default('');
+// 길이를 넘기면 어느 칸인지 한국어로 알려 준다(문구를 안 주면 zod 기본 영어 문구가 방문자에게 그대로 나간다 —
+// 2026-12-09 방문자가 긴 값을 넣고 'Too big: expected string…'을 받아 3번 연달아 실패한 원인).
+const optional = (max: number, label: string) =>
+  z.string().trim().max(max, `${label}: ${max}자 이내로 입력해 주세요`).default('');
+/** 주소 칸 — 추적 꼬리표가 붙은 긴 주소도 받는다. 화면의 maxlength(ws-forms.js FIELD_MAX)와 같은 값 */
+const URL_MAX = 2000;
 const required = (max: number, message: string) =>
   z.string({ message }).trim().min(1, message).max(max, `${max}자 이내로 입력해 주세요`);
 
 export const projectInquirySchema = z.object({
   kind: z.literal('project'),
-  projectType: z.string().trim().max(30).default('아직 모르겠어요'),
-  company: required(100, '회사명을 입력해 주세요'),
-  name: required(50, '담당자 성함을 입력해 주세요'),
+  projectType: optional(30, '프로젝트 종류').transform((v) => v || '아직 모르겠어요'),
+  company: required(200, '회사명을 입력해 주세요'),
+  name: required(100, '담당자 성함을 입력해 주세요'),
   phone,
-  email: z.email({ message: '올바른 이메일 형식이 아닙니다' }),
-  currentSite: optional(300),
-  refUrls: z.array(z.string().trim().max(300)).max(5).default([]),
-  budget: optional(100),
-  deadline: optional(100),
+  email,
+  currentSite: optional(URL_MAX, '기존 홈페이지'),
+  refUrls: z
+    .array(z.string().trim().max(URL_MAX, `참고 사이트 주소: ${URL_MAX}자 이내로 입력해 주세요`))
+    .max(5, '참고 사이트는 5개까지 보낼 수 있어요')
+    .default([]),
+  budget: optional(300, '예산'),
+  deadline: optional(300, '마감 예정일'),
   message: z
     .string({ message: '문의 내용을 입력해 주세요' })
     .trim()
@@ -37,47 +54,47 @@ export const projectInquirySchema = z.object({
 
 export const quickInquirySchema = z.object({
   kind: z.literal('quick'),
-  name: required(50, '이름을 입력해 주세요'),
+  name: required(100, '이름을 입력해 주세요'),
   phone,
-  inquiryType: optional(30),
+  inquiryType: optional(30, '문의 종류'),
   privacyConsent: consent,
 });
 
 export const maintenanceInquirySchema = z.object({
   kind: z.literal('maintenance'),
-  url: required(300, '사이트 주소를 입력해 주세요'),
-  mode: optional(30),
-  work: z.array(z.string().trim().max(40)).max(10).default([]),
-  message: optional(3000),
+  url: required(URL_MAX, '사이트 주소를 입력해 주세요'),
+  mode: optional(30, '진행 방식'),
+  work: z.array(z.string().trim().max(40, '작업 종류를 다시 골라 주세요')).max(10, '작업 종류를 다시 골라 주세요').default([]),
+  message: optional(3000, '요청 내용'),
   name: required(100, '이름 또는 회사명을 입력해 주세요'),
   reach: z
     .string({ message: '회신받을 연락처를 입력해 주세요' })
     .trim()
     .min(5, '회신받을 전화번호나 메일을 입력해 주세요')
-    .max(120),
+    .max(200, '회신받을 연락처는 200자 이내로 입력해 주세요'),
   privacyConsent: consent,
 });
 
 export const careerInquirySchema = z.object({
   kind: z.literal('career'),
   position: required(40, '지원 분야를 골라 주세요'),
-  name: required(50, '이름을 입력해 주세요'),
+  name: required(100, '이름을 입력해 주세요'),
   phone,
-  email: z.email({ message: '올바른 이메일 형식이 아닙니다' }),
-  portfolioUrl: optional(500),
+  email,
+  portfolioUrl: optional(URL_MAX, '포트폴리오 주소'),
   message: z.string().trim().max(3000, '자기소개는 3000자 이내로 입력해 주세요').default(''),
   privacyConsent: consent,
 });
 
 export const diagnosisInquirySchema = z.object({
   kind: z.literal('diagnosis'),
-  url: required(300, '진단받을 홈페이지 주소를 입력해 주세요'),
-  name: optional(100),
+  url: required(URL_MAX, '진단받을 홈페이지 주소를 입력해 주세요'),
+  name: optional(200, '회사명'),
   reach: z
     .string({ message: '회신받을 연락처를 입력해 주세요' })
     .trim()
     .min(5, '회신받을 이메일이나 휴대폰 번호를 입력해 주세요')
-    .max(120),
+    .max(200, '회신받을 연락처는 200자 이내로 입력해 주세요'),
   privacyConsent: consent,
 });
 
