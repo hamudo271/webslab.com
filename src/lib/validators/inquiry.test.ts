@@ -135,7 +135,7 @@ describe('문의 스키마', () => {
     expect(parsed.success).toBe(true);
     if (!parsed.success) return;
     expect(parsed.data.kind === 'diagnosis' && parsed.data.name).toBe('');
-    const mail = renderInquiryMail(parsed.data, [], { page: '/diagnosis' });
+    const mail = renderInquiryMail(parsed.data, [], { page: '/' });
     expect(mail.subject).toContain('무료 진단 신청');
     expect(mail.subject).toContain('yourcompany.co.kr');
     expect(mail.replyTo).toBe('kim@example.com');

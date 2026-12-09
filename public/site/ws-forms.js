@@ -3,7 +3,7 @@
      간편 상담   #uwQiForm          (메인 우측 도크)
      유지보수    #mxForm            (/maintenance 3단계 신청서 — 마지막 단계에서만)
      채용 지원   #crForm            (/careers 지원서)  — 첨부파일 포함, 리드 집계(contact_form_submit)에서 뺀다
-     무료 진단   #dxForm            (/diagnosis — 주소 → 회신 연락처 2단계, 화면 동작은 diagnosis-v1.js)
+     무료 진단   #dxForm            (홈 #diagnosis 섹션 — 주소 → 회신 연락처 2단계, 화면 동작은 diagnosis-v1.js)
    <head>에서 동기 로드한다. window 캡처 단계 submit 리스너를 테마·시안 스크립트보다 먼저 등록해
    시안 동작(공식 문의 페이지로 이동, mailto, WordPress admin-ajax 전송)이 실행되지 않게 막는다.
    (원본 시안 파일은 그대로 두고 src/lib/site-html.ts + 이 파일로만 운영 동작을 얹는다) */

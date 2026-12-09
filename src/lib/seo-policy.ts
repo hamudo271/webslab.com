@@ -134,7 +134,6 @@ export const STATIC_PAGE_PUBLISHED: Record<string, string> = {
   '/maintenance': '2026-11-04',
   '/maintenance/pricing': '2026-11-04',
   '/careers': '2026-11-05',
-  '/diagnosis': '2026-12-08',
 };
 
 export function buildCaseSitemapEntries(cases: Array<{ slug: string; modifiedAt: string }>) {

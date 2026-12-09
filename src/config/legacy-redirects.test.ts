@@ -19,7 +19,8 @@ describe('예전 주소 301', () => {
     if (destination.startsWith('/assets/')) {
       expect(fs.existsSync(path.join(process.cwd(), 'public', destination))).toBe(true);
     } else {
-      expect(pagePaths.has(destination)).toBe(true);
+      // '/#diagnosis'처럼 페이지 안 위치(#)가 붙은 대상은 페이지 경로만 본다
+      expect(pagePaths.has(destination.split('#')[0])).toBe(true);
     }
   });
 });

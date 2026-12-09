@@ -5,7 +5,7 @@ import { z } from 'zod';
 //  quick       간편 상담 (메인 우측 도크)
 //  maintenance 유지보수 신청 (/maintenance 3단계 신청서)
 //  career      채용 지원 (/careers 지원서)  — 첨부파일 가능
-//  diagnosis   무료 진단 신청 (/diagnosis — 홈페이지 주소 + 회신 연락처, 1영업일 안에 개선점 3가지 회신)
+//  diagnosis   무료 진단 신청 (홈 #diagnosis 섹션 — 홈페이지 주소 + 회신 연락처, 1영업일 안에 개선점 3가지 회신)
 
 const phone = z
   .string({ message: '연락처를 입력해 주세요' })

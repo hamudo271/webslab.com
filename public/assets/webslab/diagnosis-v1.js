@@ -1,7 +1,7 @@
-/* WEBSLAB_DIAGNOSIS_V1_20261208 — 홈페이지 무료 진단(/diagnosis) 화면 동작
+/* WEBSLAB_DIAGNOSIS_V1_20261209 — 홈페이지 무료 진단 섹션(홈 /#diagnosis) 화면 동작
    1단계: 주소 알약에 주소를 넣고 → (또는 Enter) → 2단계(회신 연락처·회사명·동의)를 연다.
    전송·검사는 운영 레이어 public/site/ws-forms.js(#dxForm)가 맡는다 — 주소 단계에서 Enter로 제출되면 ws-forms.js가
-   'dx:next' 이벤트를 보내 여기서 2단계를 연다. 맨 아래 '무료 진단 신청하기'는 위 입력칸으로 올려 준다. */
+   'dx:next' 이벤트를 보내 여기서 2단계를 연다. */
 (function () {
   'use strict';
   var form = document.getElementById('dxForm');
@@ -51,14 +51,12 @@
     url.focus();
   });
 
-  // 맨 아래 버튼 — 위 입력칸으로 올라가 바로 입력할 수 있게
-  var top = document.querySelector('[data-dx-top]');
-  if (top) {
-    top.addEventListener('click', function (e) {
-      e.preventDefault();
-      var hero = document.getElementById('apply');
-      if (hero) hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.setTimeout(function () { (form.classList.contains('is-open') ? reach : url).focus({ preventScroll: true }); }, 450);
-    });
+  // 이 섹션이 화면에 보이는 동안에는 오른쪽 아래 '무료 진단받기' 버튼을 숨긴다(같은 곳을 가리키므로)
+  var fab = document.querySelector('[data-ws-dx-fab]');
+  var sec = document.getElementById('diagnosis');
+  if (fab && sec && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      fab.classList.toggle('is-away', entries[0].isIntersecting);
+    }, { threshold: 0.35 }).observe(sec);
   }
 }());
