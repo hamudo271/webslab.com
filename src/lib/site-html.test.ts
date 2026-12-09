@@ -288,6 +288,8 @@ describe('무료 진단 떠 있는 버튼', () => {
     }
     const home = produce(pages.find((p) => p.name === 'home.html')!.raw);
     expect(home).toContain('<section class="ws-dx" id="diagnosis"');
+    // 홈 맨 위(히어로 앞)에 둔다 — 2026-12-09 사용자 지시
+    expect(home.indexOf('<section class="ws-dx"')).toBeLessThan(home.indexOf('<section class="ws-hero"'));
     expect(home).toContain('name="privacy_agree" value="1" class="ws-agree__input" required');
   });
 

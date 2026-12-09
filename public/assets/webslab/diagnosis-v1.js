@@ -51,12 +51,24 @@
     url.focus();
   });
 
-  // 이 섹션이 화면에 보이는 동안에는 오른쪽 아래 '무료 진단받기' 버튼을 숨긴다(같은 곳을 가리키므로)
+  // 이 섹션이 화면에 보이는 동안에는 오른쪽 아래 '무료 진단받기' 버튼을 숨긴다(같은 곳을 가리키므로).
+  // 섹션이 홈 맨 위라 첫 화면부터 숨어 있어야 한다 — 관찰자의 첫 알림에만 기대지 않고 위치를 직접 재서 맞춘다
   var fab = document.querySelector('[data-ws-dx-fab]');
   var sec = document.getElementById('diagnosis');
-  if (fab && sec && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      fab.classList.toggle('is-away', entries[0].isIntersecting);
-    }, { threshold: 0.35 }).observe(sec);
+  if (fab && sec) {
+    var sync = function () {
+      var r = sec.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      if (!vh || !r.height) return;
+      var shown = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      fab.classList.toggle('is-away', shown > Math.min(r.height, vh) * 0.35);
+    };
+    sync();
+    window.addEventListener('load', sync);
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('resize', sync, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(sync, { threshold: [0, 0.2, 0.35, 0.5, 0.8] }).observe(sec);
+    }
   }
 }());

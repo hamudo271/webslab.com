@@ -66,7 +66,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/xpressengine/XEIcon@2.3.3/xeicon.min.css?ver=2.3.3" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/xpressengine/XEIcon@2.3.3/xeicon.min.css?ver=2.3.3"></noscript>
 <link rel="stylesheet" href="/assets/bundle/4a93875c1f8f.css">
-<link rel="stylesheet" href="/assets/bundle/a1a298fda242.css">
+<link rel="stylesheet" href="/assets/bundle/64839155a3b6.css">
 <script id="jquery-core-js" src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
 <script id="jquery-migrate-js" src="/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
 <link rel="https://api.w.org/" href="https://webslab.co.kr/wp-json/" />
@@ -377,6 +377,65 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
 <main class="cm-main" id="main-content" role="main">
 
   <h1 class="blind">홈페이지·웹사이트 제작·리뉴얼·유지보수</h1>
+
+<!-- 홈페이지 무료 진단 (diagnosis-v1, 2026-12-09 사용자 지시로 /diagnosis 페이지를 내리고 이 섹션만 홈으로 옮김, 같은 날 사용자 지시로 홈 맨 위(히어로 앞)에 둠) —
+     신청 폼만 받고 웹스랩이 직접 살펴본 뒤 1영업일 안에 개선점 3가지를 회신한다. 자동 점검·AI 답변 분석은 하지 않는다 — 그런 문구를 쓰지 말 것.
+     전송은 public/site/ws-forms.js(#dxForm → /api/contact kind=diagnosis). 화면 오른쪽 아래 '무료 진단받기' 버튼(site-html.ts addDiagnosisFab)이 /#diagnosis로 온다. -->
+<section class="ws-dx" id="diagnosis" aria-labelledby="dxTitle">
+  <div class="ws-dx__glow" aria-hidden="true"></div>
+  <div class="ws-dx__inner">
+    <p class="dx-kicker"><span class="dx-kicker__dot" aria-hidden="true"></span>웹스랩 무료 진단</p>
+    <h2 class="dx-title" id="dxTitle" data-no-split>우리 홈페이지, <br><em>어디부터 고치면 될까요?</em></h2>
+    <p class="dx-lead">홈페이지(웹사이트) 주소만 남겨 주세요. 웹스랩이 직접 살펴보고 <br class="dx-br">바로 고칠 수 있는 개선점 3가지를 1영업일 안에 보내 드립니다.</p>
+
+    <form class="dx-form" id="dxForm" novalidate>
+      <div class="dx-pill">
+        <svg class="dx-pill__ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5S9.7 5.9 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <label class="dx-sr" for="dxUrl">진단받을 홈페이지 주소</label>
+        <input class="dx-pill__input" id="dxUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="홈페이지 주소를 입력하세요" aria-describedby="dxUrlErr" required>
+        <button class="dx-pill__go" type="button" data-dx-next aria-label="다음 단계로"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h10m0 0-4.25-4.25M14.5 10l-4.25 4.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="dx-err" id="dxUrlErr" hidden>홈페이지 주소를 확인해 주세요. (예: yourcompany.co.kr)</p>
+      <p class="dx-note">예: yourcompany.co.kr · 누구나 열어 볼 수 있는 주소면 됩니다. 관리자 계정은 받지 않습니다.</p>
+
+      <div class="dx-step2" data-dx-step2>
+        <div class="dx-fields">
+          <div class="dx-field">
+            <label for="dxReach">회신받을 연락처 <em>(필수)</em></label>
+            <input id="dxReach" name="reach" type="text" autocomplete="email" maxlength="120" placeholder="이메일 또는 휴대폰 번호" aria-describedby="dxReachErr" required>
+            <p class="dx-err" id="dxReachErr" hidden>회신받을 이메일이나 휴대폰 번호를 입력해 주세요.</p>
+          </div>
+          <div class="dx-field">
+            <label for="dxName">회사명 <span>(선택)</span></label>
+            <input id="dxName" name="name" type="text" autocomplete="organization" maxlength="100" placeholder="예: 웹스랩">
+          </div>
+        </div>
+        <div class="ws-consent dx-consent">
+          <label class="ws-agree"><input type="checkbox" name="privacy_agree" value="1" class="ws-agree__input" required><span class="ws-agree__box" aria-hidden="true"></span><span class="ws-agree__text"><em>[필수]</em> 개인정보 수집·이용에 동의합니다</span></label>
+          <a class="ws-consent__link" href="/privacy-policy" target="_blank" rel="noopener">내용 보기</a>
+          <p class="ws-consent__error" hidden>개인정보 수집·이용에 동의해 주세요.</p>
+        </div>
+        <p class="dx-consent__sum">홈페이지 주소·연락처·회사명(선택)을 진단 결과 회신에만 쓰고, 응대 종료 후 3년 뒤 파기합니다.</p>
+        <div class="dx-hp" aria-hidden="true"><label>웹사이트<input type="text" name="dx_hp" tabindex="-1" autocomplete="off"></label></div>
+        <button class="dx-submit" type="submit" data-submit>무료 진단 신청<span class="dx-submit__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10h10m0 0-4.25-4.25M14.5 10l-4.25 4.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <p class="dx-msg" data-dx-msg role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="dx-done" data-dx-done hidden>
+        <span class="dx-done__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 12.5 4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <strong>진단 신청이 접수되었어요</strong>
+        <p>1영업일 안에 남겨 주신 연락처로 개선점 3가지를 보내 드릴게요.</p>
+        <button type="button" class="dx-done__again" data-dx-again>다른 주소도 신청하기</button>
+      </div>
+    </form>
+
+    <ul class="dx-promise" aria-label="무료 진단 안내">
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10.4 3.2 3.2L15 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>사람이 직접 확인</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10.4 3.2 3.2L15 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>1영업일 안에 회신</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10.4 3.2 3.2L15 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>고칠 방법까지 정리</li>
+    </ul>
+  </div>
+</section>
 
   <!--
     THESIS: 히어로는 웹스랩 자체의 런칭 무대다. 키노트식 한 문장 + 실제 오픈한 사이트를 제품 샷처럼 보여준다. 어두운 풀블리드 사진 슬라이더와 메타 표를 거부한다.
@@ -852,65 +911,6 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
         </div>
         <span class="ws-number__label">보안 사고</span>
       </li>
-    </ul>
-  </div>
-</section>
-
-<!-- 홈페이지 무료 진단 (diagnosis-v1, 2026-12-09 사용자 지시로 /diagnosis 페이지를 내리고 이 섹션만 홈으로 옮김) —
-     신청 폼만 받고 웹스랩이 직접 살펴본 뒤 1영업일 안에 개선점 3가지를 회신한다. 자동 점검·AI 답변 분석은 하지 않는다 — 그런 문구를 쓰지 말 것.
-     전송은 public/site/ws-forms.js(#dxForm → /api/contact kind=diagnosis). 화면 오른쪽 아래 '무료 진단받기' 버튼(site-html.ts addDiagnosisFab)이 /#diagnosis로 온다. -->
-<section class="ws-dx" id="diagnosis" aria-labelledby="dxTitle">
-  <div class="ws-dx__glow" aria-hidden="true"></div>
-  <div class="ws-dx__inner">
-    <p class="dx-kicker"><span class="dx-kicker__dot" aria-hidden="true"></span>웹스랩 무료 진단</p>
-    <h2 class="dx-title" id="dxTitle" data-no-split>우리 홈페이지, <br><em>어디부터 고치면 될까요?</em></h2>
-    <p class="dx-lead">홈페이지(웹사이트) 주소만 남겨 주세요. 웹스랩이 직접 살펴보고 <br class="dx-br">바로 고칠 수 있는 개선점 3가지를 1영업일 안에 보내 드립니다.</p>
-
-    <form class="dx-form" id="dxForm" novalidate>
-      <div class="dx-pill">
-        <svg class="dx-pill__ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5S9.7 5.9 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        <label class="dx-sr" for="dxUrl">진단받을 홈페이지 주소</label>
-        <input class="dx-pill__input" id="dxUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="홈페이지 주소를 입력하세요" aria-describedby="dxUrlErr" required>
-        <button class="dx-pill__go" type="button" data-dx-next aria-label="다음 단계로"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h10m0 0-4.25-4.25M14.5 10l-4.25 4.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-      <p class="dx-err" id="dxUrlErr" hidden>홈페이지 주소를 확인해 주세요. (예: yourcompany.co.kr)</p>
-      <p class="dx-note">예: yourcompany.co.kr · 누구나 열어 볼 수 있는 주소면 됩니다. 관리자 계정은 받지 않습니다.</p>
-
-      <div class="dx-step2" data-dx-step2>
-        <div class="dx-fields">
-          <div class="dx-field">
-            <label for="dxReach">회신받을 연락처 <em>(필수)</em></label>
-            <input id="dxReach" name="reach" type="text" autocomplete="email" maxlength="120" placeholder="이메일 또는 휴대폰 번호" aria-describedby="dxReachErr" required>
-            <p class="dx-err" id="dxReachErr" hidden>회신받을 이메일이나 휴대폰 번호를 입력해 주세요.</p>
-          </div>
-          <div class="dx-field">
-            <label for="dxName">회사명 <span>(선택)</span></label>
-            <input id="dxName" name="name" type="text" autocomplete="organization" maxlength="100" placeholder="예: 웹스랩">
-          </div>
-        </div>
-        <div class="ws-consent dx-consent">
-          <label class="ws-agree"><input type="checkbox" name="privacy_agree" value="1" class="ws-agree__input" required><span class="ws-agree__box" aria-hidden="true"></span><span class="ws-agree__text"><em>[필수]</em> 개인정보 수집·이용에 동의합니다</span></label>
-          <a class="ws-consent__link" href="/privacy-policy" target="_blank" rel="noopener">내용 보기</a>
-          <p class="ws-consent__error" hidden>개인정보 수집·이용에 동의해 주세요.</p>
-        </div>
-        <p class="dx-consent__sum">홈페이지 주소·연락처·회사명(선택)을 진단 결과 회신에만 쓰고, 응대 종료 후 3년 뒤 파기합니다.</p>
-        <div class="dx-hp" aria-hidden="true"><label>웹사이트<input type="text" name="dx_hp" tabindex="-1" autocomplete="off"></label></div>
-        <button class="dx-submit" type="submit" data-submit>무료 진단 신청<span class="dx-submit__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10h10m0 0-4.25-4.25M14.5 10l-4.25 4.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        <p class="dx-msg" data-dx-msg role="status" aria-live="polite"></p>
-      </div>
-
-      <div class="dx-done" data-dx-done hidden>
-        <span class="dx-done__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 12.5 4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <strong>진단 신청이 접수되었어요</strong>
-        <p>1영업일 안에 남겨 주신 연락처로 개선점 3가지를 보내 드릴게요.</p>
-        <button type="button" class="dx-done__again" data-dx-again>다른 주소도 신청하기</button>
-      </div>
-    </form>
-
-    <ul class="dx-promise" aria-label="무료 진단 안내">
-      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10.4 3.2 3.2L15 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>사람이 직접 확인</li>
-      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10.4 3.2 3.2L15 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>1영업일 안에 회신</li>
-      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10.4 3.2 3.2L15 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>고칠 방법까지 정리</li>
     </ul>
   </div>
 </section>
@@ -1405,7 +1405,7 @@ var uwBoard = {"ajaxUrl":"/wp-admin/admin-ajax.php","nonce":"710d6da5cf"};
   document.addEventListener('submit',function(e){e.preventDefault();},true);
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('wp-admin/admin-ajax.php')>-1)e.preventDefault();},true);
   </script><script src="/assets/webslab/webslab.js?v=20261028-1"></script><script src="/assets/webslab/hero-v1.js?v=20261120-1" defer></script><script src="/assets/webslab/services-v1.js?v=20261105-1" defer></script><script src="/assets/webslab/sections-v1.js?v=20261105-1" defer></script>
-<script src="/assets/webslab/philosophy-v1.js?v=20261105-9" defer></script><script src="/assets/webslab/schedule-v1.js?v=20261126-1" defer></script><script src="/assets/webslab/diagnosis-v1.js?v=20261209-1" defer></script><div class="uw-qi-dock" id="uwQiDock">
+<script src="/assets/webslab/philosophy-v1.js?v=20261105-9" defer></script><script src="/assets/webslab/schedule-v1.js?v=20261126-1" defer></script><script src="/assets/webslab/diagnosis-v1.js?v=20261209-2" defer></script><div class="uw-qi-dock" id="uwQiDock">
         <div class="uw-qi" id="uwQi" aria-hidden="true">
 
           <button type="button" class="uw-qi__tab" id="uwQiTab" aria-expanded="false" aria-controls="uwQiPanel">
