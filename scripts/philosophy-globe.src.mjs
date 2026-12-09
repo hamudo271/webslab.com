@@ -255,13 +255,36 @@ export async function mount(root, canvas) {
   const tick2 = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), new THREE.MeshBasicMaterial({ map: tickTex(360, 12), transparent: true, opacity: .22, blending: THREE.AdditiveBlending, depthWrite: false }));
   tick2.rotation.x = -Math.PI / 2; base.add(tick2);
 
-  // ---------- 떠다니는 입자 ----------
-  const parts = [];
-  const NP = 900, ppos = new Float32Array(NP * 3);
-  for (let i = 0; i < NP; i++) { const a = rnd() * TAU, r = 1.3 + rnd() * 3.2; parts.push({ a, r, y0: rnd() * 4, sp: 1 + Math.floor(rnd() * 2) }); }
-  const partGeo = new THREE.BufferGeometry(); partGeo.setAttribute('position', new THREE.BufferAttribute(ppos, 3));
-  const partPts = new THREE.Points(partGeo, new THREE.PointsMaterial({ color: '#7fd8ff', size: 2.4, sizeAttenuation: false, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }));
-  partPts.frustumCulled = false; scene.add(partPts);
+  // ---------- 얌전한 별자리(2026-12-09 사용자 지시 — 떠다니던 입자 900개 대신. '왜 웹스랩' 배경과 같은 결) ----------
+  // 지구 뒤 먼 곳에 드문드문 놓인 점이 아주 천천히 흔들리고, 가까운 점끼리만 옅은 선으로 이어진다.
+  const SN = innerWidth < 768 ? 30 : 60;
+  const sBase = [], sPh = [];
+  // 자리는 화면 비율(0~1)로 잡아 두고 그릴 때 보이는 범위에 맞춘다 — 화면 폭이 달라도 고르게 퍼진다. 지구 뒤 점은 가림 구가 가린다.
+  for (let i = 0; i < SN; i++) { sBase.push([-.04 + rnd() * 1.08, -.04 + rnd() * 1.08, -3.6 + rnd() * 1.8]); sPh.push([rnd() * TAU, rnd() * TAU, .05 + rnd() * .08]); }
+  const sPos = new Float32Array(SN * 3);
+  const sGeo = new THREE.BufferGeometry(); sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+  const sPts = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: '#a9c4ff', size: 3.6, sizeAttenuation: false, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false }));
+  sPts.frustumCulled = false; scene.add(sPts);
+  const S_MAX = SN * 6, sLinePos = new Float32Array(S_MAX * 6), sLineCol = new Float32Array(S_MAX * 6);
+  const sLineGeo = new THREE.BufferGeometry();
+  sLineGeo.setAttribute('position', new THREE.BufferAttribute(sLinePos, 3)); sLineGeo.setAttribute('color', new THREE.BufferAttribute(sLineCol, 3));
+  const sLines = new THREE.LineSegments(sLineGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  sLines.frustumCulled = false; scene.add(sLines);
+  function drawStars(t) {
+    for (let i = 0; i < SN; i++) { const b = sBase[i], f = sPh[i]; const hh = (dist - b[2]) * TAN / (H / 2);
+      sPos[i * 3] = (b[0] * W - vcx) * hh + Math.sin(t * f[2] + f[0]) * .3; sPos[i * 3 + 1] = (vcy - b[1] * H) * hh + Math.sin(t * f[2] * .8 + f[1]) * .22; sPos[i * 3 + 2] = b[2]; }
+    const S_LINK = (dist + 2.7) * TAN * (wide ? .58 : .5);
+    let L = 0;
+    for (let i = 0; i < SN; i++) for (let j = i + 1; j < SN && L < S_MAX; j++) {
+      const dx = sPos[i * 3] - sPos[j * 3], dy = sPos[i * 3 + 1] - sPos[j * 3 + 1], dz = sPos[i * 3 + 2] - sPos[j * 3 + 2];
+      const d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d > S_LINK) continue;
+      const k = Math.pow(1 - d / S_LINK, 1.4) * .85, c = L * 6;
+      for (let q = 0; q < 3; q++) { sLinePos[c + q] = sPos[i * 3 + q]; sLinePos[c + 3 + q] = sPos[j * 3 + q]; }
+      sLineCol[c] = sLineCol[c + 3] = .45 * k; sLineCol[c + 1] = sLineCol[c + 4] = .6 * k; sLineCol[c + 2] = sLineCol[c + 5] = k; L++;
+    }
+    sLineGeo.setDrawRange(0, L * 2);
+    sGeo.attributes.position.needsUpdate = true; sLineGeo.attributes.position.needsUpdate = true; sLineGeo.attributes.color.needsUpdate = true;
+  }
 
   // ---------- HUD 패널(지구 양옆, 캔버스에 그리는 움직이는 화면) ----------
   const PW = 640, PH = 420;
@@ -344,7 +367,7 @@ export async function mount(root, canvas) {
   retLabel.append(retCoord, retKind); root.appendChild(retLabel);
 
   // ---------- 크기 · 배치 ----------
-  let W = 1, H = 1, wide = true, dist = BASE_DIST;
+  let W = 1, H = 1, wide = true, dist = BASE_DIST, vcx = 0, vcy = 0;
   function layout() {
     const rect = canvas.getBoundingClientRect();
     const nw = Math.max(1, Math.round(rect.width)), nh = Math.max(1, Math.round(rect.height));
@@ -359,7 +382,7 @@ export async function mount(root, canvas) {
     // 넓은 화면: 지구는 오른쪽 가운데 · 좁은 화면: 글 아래 가운데(섹션 아래 여백 360px 안)
     const snug = W < 1280;   // 태블릿·작은 노트북: 글과 겹치지 않게 조금 작게, 더 오른쪽으로
     const rPx = wide ? Math.min(H * 0.2915, W * (snug ? 0.175 : 0.19)) : Math.min(W * 0.37, 145);
-    const cx = wide ? W * (snug ? 0.74 : 0.7) : W * 0.5, cy = wide ? H * 0.5 : H - 175;
+    const cx = wide ? W * (snug ? 0.74 : 0.7) : W * 0.5, cy = wide ? H * 0.5 : H - 175; vcx = cx; vcy = cy;
     dist = H / (2 * TAN) / rPx;
     camera.aspect = W / H;
     camera.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H);   // updateProjectionMatrix 포함
@@ -427,8 +450,7 @@ export async function mount(root, canvas) {
     const sy = Math.cos(TAU * p * 2) * .92; scan.position.y = sy; const sr = Math.sqrt(Math.max(0, 1 - sy * sy)) * 1.01; scan.scale.set(sr, sr, 1); scan.material.opacity = .25 + .6 * sr;
     orbits.forEach((o) => { const a = TAU * p * o.k * o.dir; o.sat.position.set(Math.cos(a) * o.r, Math.sin(a) * o.r, 0); });
     tick1.rotation.z = TAU * p; tick2.rotation.z = -TAU * p * .5;
-    parts.forEach((q, i) => { const y = ((q.y0 + p * 4 * q.sp) % 4) - 2; const a = q.a + TAU * p * .25 * (q.sp % 2 ? 1 : -1); ppos[i * 3] = Math.cos(a) * q.r; ppos[i * 3 + 1] = y; ppos[i * 3 + 2] = Math.sin(a) * q.r - 1; });
-    partGeo.attributes.position.needsUpdate = true;
+    drawStars(t);
     if (wide) {
       for (let n = 0; n < panels.length; n++) {
         const o = panels[n]; o.m.position.y = o.y + Math.sin(TAU * (p + o.ph)) * .035;

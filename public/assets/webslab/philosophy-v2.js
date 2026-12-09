@@ -30,7 +30,7 @@
       return p || (p = new Promise(function (ok, no) {
         if (window.WSPhiloGlobe) return ok(window.WSPhiloGlobe);
         var s = document.createElement('script');
-        s.src = '/assets/webslab/philosophy-globe-v2.js?v=20261209-5';
+        s.src = '/assets/webslab/philosophy-globe-v2.js?v=20261209-8';
         s.async = true;
         s.onload = function () { window.WSPhiloGlobe ? ok(window.WSPhiloGlobe) : no(); };
         s.onerror = no;
