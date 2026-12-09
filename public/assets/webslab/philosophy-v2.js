@@ -23,22 +23,29 @@
   var canvas = root.querySelector('.ws-philo__bg');
   if (!canvas || !window.WebGL2RenderingContext) return;
 
-  var GLOBE_SRC = '/assets/webslab/philosophy-globe-v2.js?v=20261209-4';
+  /* three 묶음은 철학 지구본과 '왜 웹스랩' 배경이 함께 쓴다 — 한 번만 받는다 */
+  var loadThree = window.WSThreeLoad || (window.WSThreeLoad = (function () {
+    var p = null;
+    return function () {
+      return p || (p = new Promise(function (ok, no) {
+        if (window.WSPhiloGlobe) return ok(window.WSPhiloGlobe);
+        var s = document.createElement('script');
+        s.src = '/assets/webslab/philosophy-globe-v2.js?v=20261209-5';
+        s.async = true;
+        s.onload = function () { window.WSPhiloGlobe ? ok(window.WSPhiloGlobe) : no(); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      }));
+    };
+  }()));
   var booted = false;
   function boot() {
     if (booted) return;
     booted = true;
-    var s = document.createElement('script');
-    s.src = GLOBE_SRC;
-    s.async = true;
-    s.onload = function () {
-      if (!window.WSPhiloGlobe) return;
-      try {
-        var p = window.WSPhiloGlobe.mount(root, canvas);
-        if (p && p.catch) p.catch(function () {});
-      } catch (e) { /* WebGL을 못 쓰는 기기 — CSS 빛으로 둔다 */ }
-    };
-    document.head.appendChild(s);
+    loadThree().then(function (lib) {
+      var p = lib.mount(root, canvas);
+      if (p && p.catch) p.catch(function () {});
+    }).catch(function () { /* WebGL을 못 쓰는 기기 — CSS 빛으로 둔다 */ });
   }
   if ('IntersectionObserver' in window) {
     var bo = new IntersectionObserver(function (es) {

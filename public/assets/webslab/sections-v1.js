@@ -75,7 +75,7 @@
   }
 })();
 
-/* v1.2 — 검증 지표: 링 게이지 채우기 + 별처럼 이어지는 입자 캔버스 */
+/* v1.3 — 검증 지표: 링 게이지 채우기 + three.js 배경 길잡이 */
 (function () {
   'use strict';
 
@@ -98,60 +98,29 @@
     }).observe(numbers, { attributes: true, attributeFilter: ['class'] });
   }
 
-  // 입자 캔버스 — 보일 때만 그린다
-  var canvas = numbers.querySelector('.ws-numbers__stars');
-  if (!canvas || reduceMotion || !canvas.getContext) return;
-  var ctx = canvas.getContext('2d');
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);   // 1px 별·선이라 1.5배면 충분 — 그리는 픽셀 44% 감소
-  var W = 0, H = 0, pts = [], raf = null, visible = false, lastT = 0;
-  var COUNT = 70, LINK = 120;
-
-  function resize() {
-    var r = canvas.getBoundingClientRect();
-    W = r.width; H = r.height;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(COUNT * Math.min(1.4, Math.max(.5, W / 1100)));
-    pts = [];
-    for (var i = 0; i < n; i++) {
-      pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: Math.random() * 1.4 + .6, a: Math.random() * Math.PI * 2 });
-    }
-  }
-
-  function frame(t) {
-    if (t - lastT < 15) { raf = visible ? requestAnimationFrame(frame) : null; return; }   // 120Hz 화면에서도 60fps까지만
-    lastT = t;
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i];
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
-      if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
-      for (var j = i + 1; j < pts.length; j++) {
-        var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
-        if (d < LINK * LINK) {
-          ctx.strokeStyle = 'rgba(143,192,255,' + (0.22 * (1 - Math.sqrt(d) / LINK)).toFixed(3) + ')';
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-        }
-      }
-      var tw = 0.55 + 0.45 * Math.sin(t / 900 + p.a); // 반짝임
-      ctx.fillStyle = 'rgba(200,222,255,' + (0.9 * tw).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-    }
-    raf = visible ? requestAnimationFrame(frame) : null;
-  }
-
-  function start() { if (!raf) raf = requestAnimationFrame(frame); }
-
-  resize();
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
-  else window.addEventListener('resize', resize);
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) {
-      visible = e[0].isIntersecting;
-      if (visible) start();
-    }, { threshold: 0.05 }).observe(canvas);
-  } else { visible = true; start(); }
+  // 배경 — three.js 점 파도 + 별자리(2026-12-09 사용자가 준 데모. 소스 scripts/numbers-bg.src.mjs).
+  // 묶음은 섹션이 가까워졌을 때만 받는다. WebGL이 없으면 CSS 배경만 남는다.
+  var panel = numbers.querySelector('.ws-numbers__inner');
+  if (!panel || !window.WebGLRenderingContext || !('IntersectionObserver' in window)) return;
+  /* three 묶음은 철학 지구본과 '왜 웹스랩' 배경이 함께 쓴다 — 한 번만 받는다 */
+  var loadThree = window.WSThreeLoad || (window.WSThreeLoad = (function () {
+    var p = null;
+    return function () {
+      return p || (p = new Promise(function (ok, no) {
+        if (window.WSPhiloGlobe) return ok(window.WSPhiloGlobe);
+        var s = document.createElement('script');
+        s.src = '/assets/webslab/philosophy-globe-v2.js?v=20261209-5';
+        s.async = true;
+        s.onload = function () { window.WSPhiloGlobe ? ok(window.WSPhiloGlobe) : no(); };
+        s.onerror = no;
+        document.head.appendChild(s);
+      }));
+    };
+  }()));
+  var bo = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    bo.disconnect();
+    loadThree().then(function (lib) { lib.createWebsBackground(panel); }).catch(function () {});
+  }, { rootMargin: '600px' });
+  bo.observe(panel);
 })();

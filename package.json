@@ -19,7 +19,7 @@
     "db:migrate": "prisma migrate deploy",
     "sync:renewal": "node scripts/sync-renewal.mjs",
     "build:thumbnails": "python3 scripts/build_column_og.py",
-    "build:globe": "esbuild scripts/philosophy-globe.src.mjs --bundle --minify --format=iife --global-name=WSPhiloGlobe --target=es2020 --log-level=warning \"--outfile=웹스랩 리뉴얼본/assets/webslab/philosophy-globe-v2.js\""
+    "build:globe": "esbuild scripts/ws-three.src.mjs --bundle --minify --format=iife --global-name=WSPhiloGlobe --target=es2020 --log-level=warning \"--outfile=웹스랩 리뉴얼본/assets/webslab/philosophy-globe-v2.js\""
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
