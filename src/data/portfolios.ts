@@ -81,12 +81,13 @@ const allPortfolios: Portfolio[] = [
     duration: '1~3개월',
     services: ['UI/UX', '브랜드 사이트', '반응형 웹', '콘텐츠 큐레이션'],
     year: 2025,
-    modifiedAt: '2026-11-04',
+    modifiedAt: '2026-12-10',
     summary: '유튜브·숏폼 영상 마케팅 전문 브랜드 사이트',
     description:
       '유튜브·숏폼 영상의 기획·촬영·편집부터 채널 운영까지 올인원으로 제공하는 영상 마케팅 회사의 공식 브랜드 사이트. 실제 제작 사례를 전면에 배치해 전문성과 성과를 한눈에 전달하도록 구성했습니다.',
-    cover: cover('univerlab-media'),
-    fullShot: fullShot('univerlab-media'),
+    // 2026-12-10 개편된 사이트로 다시 찍었다 — 같은 파일 이름이라 캐시를 피하려고 ?v=
+    cover: `${cover('univerlab-media')}?v=20261210`,
+    fullShot: `${fullShot('univerlab-media')}?v=20261210`,
     gallery: [],
     url: 'https://univerlabmedia.co.kr',
     results: [

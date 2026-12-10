@@ -32,7 +32,7 @@
   var cases = [
     { title: 'Roland Korea', desc: '브랜드와 제품 경험을 연결한 반응형 공식 사이트', meta: '브랜드 · 신규 제작', href: '/portfolio/roland-korea/', image: '/assets/webslab/roland-korea.webp' },
     { title: '별하 스터디카페', desc: '공간의 분위기와 상담 전환을 함께 설계한 브랜드 사이트', meta: '브랜드 · 공간 경험', href: '/portfolio/byeolha-studycafe/', image: '/assets/webslab/byeolha-studycafe.webp' },
-    { title: '유니버랩 미디어', desc: '콘텐츠 탐색이 중심이 되는 미디어 브랜드 사이트', meta: '미디어 · 브랜드', href: '/portfolio/univerlab-media/', image: '/assets/webslab/univerlab-media.webp' },
+    { title: '유니버랩 미디어', desc: '콘텐츠 탐색이 중심이 되는 미디어 브랜드 사이트', meta: '미디어 · 브랜드', href: '/portfolio/univerlab-media/', image: '/assets/webslab/univerlab-media.webp?v=20261210' },
     { title: '대한잠수협회', desc: '복잡한 협회 정보를 다시 구조화한 공식 사이트', meta: '협회 · 정보 구조', href: '/portfolio/blue-ocean-guardians/', image: '/assets/webslab/blue-ocean-guardians.webp' }
   ];
 
