@@ -1,5 +1,5 @@
 // 전문 칼럼 — 리뉴얼 셸 안에 들어가는 목록 줄·상세 본문 HTML.
-// 목록은 리뉴얼 시안(column-v1)과 같은 마크업을 쓰고, 글은 정적 칼럼 + 관리자(DB) 발행글을 함께 보여준다.
+// 목록은 column-v2(2026-12-10, 홈과 같은 결 — 최근 글 판·분류 알약·검색·더 보기)의 마크업을 그리고, 글은 정적 칼럼 + 관리자(DB) 발행글을 함께 보여준다.
 
 import { escapeHtml as e } from '@/lib/site-html';
 import type { ColumnListItem } from '@/lib/column-feed';
@@ -29,12 +29,19 @@ export function isoDay(iso: string): string {
 }
 
 const dotted = (iso: string) => isoDay(iso).replace(/-/g, '.');
-const two = (n: number) => (n < 10 ? `0${n}` : String(n));
 
 const ARROW =
   '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5m0 0H7.5M15 5v7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SEARCH_ICON =
+  '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.7"/><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 
-/** 시안의 분류 탭 + 개수 + 목록(ol)을 실제 글 목록으로 다시 그린다. */
+/** 맨 위에 크게 보여 줄 최신 글 수(전체 보기에서만 — 목록에서는 이 글들을 접어 두고, 분류·검색 때는 다시 목록에 넣는다) */
+export const COLUMN_FEATURED = 3;
+
+const meta = (it: ColumnListItem) =>
+  `<span class="col-meta"><time datetime="${isoDay(it.publishedAt)}">${dotted(it.publishedAt)}</time><span>${it.readMinutes}분 분량</span></span>`;
+
+/** 분류 탭 + 검색 + 최신 글 + 목록(ol) — 2026-12-10 홈·서비스와 같은 결(옅은 회색 바탕·흰 둥근 판·Toss 팔레트)로 다시 짰다. */
 export function renderColumnList(items: ColumnListItem[]): string {
   const groups = COLUMN_GROUPS.map((g) => ({
     name: g.name,
@@ -49,20 +56,39 @@ export function renderColumnList(items: ColumnListItem[]): string {
     ),
   ].join('');
 
+  const featured = items.slice(0, COLUMN_FEATURED);
+  const feat = featured.length
+    ? `<section class="col-feat" aria-labelledby="col-feat-title">
+<h2 class="col-feat__title" id="col-feat-title">최근 올라온 글</h2>
+<ul class="col-feat__grid">${featured
+        .map(
+          (it, i) =>
+            `<li class="col-card${i === 0 ? ' col-card--lead' : ''}"><a href="/column/${encodeURIComponent(it.slug)}"><span class="col-tag">${e(it.category)}</span><strong class="col-card__title">${e(it.title)}</strong><span class="col-card__excerpt">${e(it.excerpt)}</span><span class="col-card__foot">${meta(it)}<span class="col-go">${ARROW}</span></span></a></li>`,
+        )
+        .join('')}</ul>
+</section>`
+    : '';
+
   const rows = items
     .map(
       (it, i) =>
-        `<li class="col-row" data-cat="${e(columnGroupOf(it.category))}"><a href="/column/${encodeURIComponent(it.slug)}"><span class="col-row__no">${two(i + 1)}</span><span class="col-row__body"><span class="col-row__tag">${e(it.category)}</span><strong class="col-row__title">${e(it.title)}</strong><span class="col-row__meta"><time datetime="${isoDay(it.publishedAt)}">${dotted(it.publishedAt)}</time><span>${it.readMinutes}분 분량</span></span></span><span class="col-row__go">${ARROW}</span></a></li>`,
+        `<li class="col-row" data-cat="${e(columnGroupOf(it.category))}"${i < COLUMN_FEATURED ? ' data-feat=""' : ''}><a href="/column/${encodeURIComponent(it.slug)}"><span class="col-row__body"><span class="col-tag">${e(it.category)}</span><strong class="col-row__title">${e(it.title)}</strong><span class="col-row__excerpt">${e(it.excerpt)}</span>${meta(it)}</span><span class="col-go">${ARROW}</span></a></li>`,
     )
     .join('\n');
 
-  return `<div class="col-bar">
+  return `${feat}
+<div class="col-bar">
 <ul class="col-tabs" aria-label="칼럼 분류">${tabs}</ul>
-<p class="col-count" aria-live="polite"><b>${items.length}</b>편</p>
+<div class="col-search" role="search"><label class="col-search__box">${SEARCH_ICON}<span class="col-sr">칼럼 검색</span><input type="search" placeholder="궁금한 내용을 검색해 보세요" autocomplete="off" enterkeyhint="search"></label></div>
 </div>
+<div class="col-panel">
+<p class="col-count" aria-live="polite"><span class="col-count__label">전체 글</span><b>${items.length}</b>편</p>
 <ol class="col-list">
 ${rows}
-</ol>`;
+</ol>
+<div class="col-empty" hidden><p><b>찾는 글이 없어요.</b>다른 낱말로 찾아보거나 전체 글을 둘러보세요.</p><button type="button" class="col-reset">전체 글 보기</button></div>
+<p class="col-loadmore" hidden><button type="button" class="col-loadmore__btn">더 보기<small></small></button></p>
+</div>`;
 }
 
 /** /column 원본 HTML의 목록 부분 교체 + "웹스랩 사이트에서 전체 칼럼 보기"(시안용 외부 링크) 제거 */

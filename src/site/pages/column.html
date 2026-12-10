@@ -81,7 +81,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/xpressengine/XEIcon@2.3.3/xeicon.min.css?ver=2.3.3" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/xpressengine/XEIcon@2.3.3/xeicon.min.css?ver=2.3.3"></noscript>
 <link rel="stylesheet" href="/assets/bundle/4a93875c1f8f.css">
-<link rel="stylesheet" href="/assets/bundle/7f5dad96dac0.css">
+<link rel="stylesheet" href="/assets/bundle/a19f4132a4e4.css">
 <script id="jquery-core-js" src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
 <script id="jquery-migrate-js" src="/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
 
@@ -354,12 +354,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </nav>
 
 <main class="cm-main ws-col" id="main-content" role="main">
-  <!-- 전문 칼럼 (column-v1) — 마디아디자인 문법: 테두리 알약 라벨 · 큰 검정 제목 · 글자 중심 목록 · 가는 선.
-       썸네일은 모두 같은 틀에 제목만 바뀐 그림이라 목록에서 제목과 겹쳐 보여 빼고, 글자만으로 줄을 세운다. -->
+  <!-- 전문 칼럼 (column-v2, 2026-12-10) — 홈·서비스와 같은 결: 옅은 회색 바탕, 큰 굵은 제목 + 오른쪽 설명, 최근 글 3편은 흰 둥근 판,
+       분류 알약 + 검색, 목록은 흰 판 안의 줄. 목록 자리(col-bar ~ col-list)는 서버(src/site/column.ts)가 실제 글로 다시 그린다. -->
   <section class="col">
     <div class="col__inner">
       <header class="col-head">
-        <p class="col-label">COLUMN</p>
         <h1 class="col-title">전문 칼럼</h1>
         <p class="col-lead">기업 홈페이지 <b>제작·리뉴얼</b>부터 <b>SEO·CMS</b>, <b>운영</b>까지 실무에서 바로 쓰는 이야기를 정리했어요.</p>
       </header>
@@ -384,6 +383,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <p class="col-more"><a href="https://webslab.co.kr/column" target="_blank" rel="noopener">웹스랩 사이트에서 전체 칼럼 보기<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5m0 0H7.5M15 5v7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
     </div>
   </section>
+  <script>document.querySelector('.ws-col').classList.add('col-js')</script><!-- 첫 그리기 전에 붙인다 — 최신 글과 겹치는 줄·더 보기 아래 줄을 처음부터 접어 둔다(defer 스크립트를 기다리면 펼쳤다 접히며 출렁인다) -->
 </main>
 
 
@@ -445,7 +445,7 @@ var UW_QI = {"ajax":"/wp-admin/admin-ajax.php","form_id":"507","type_default":"\
 
 
 
-<script>document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();if(e.target.closest('.main-contact-form-area'))location.href='https://webslab.co.kr/contact';},true);</script><script defer src="/assets/webslab/header-toss-v2.js?v=20261104-1"></script><script defer src="/assets/webslab/header-nav-v1.js?v=20261104-1"></script><script defer src="/assets/webslab/column-v1.js?v=20261104-1"></script>
+<script>document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();if(e.target.closest('.main-contact-form-area'))location.href='https://webslab.co.kr/contact';},true);</script><script defer src="/assets/webslab/header-toss-v2.js?v=20261104-1"></script><script defer src="/assets/webslab/header-nav-v1.js?v=20261104-1"></script><script defer src="/assets/webslab/column-v2.js?v=20261210-1"></script>
 <!-- 웹스랩 어시스턴트 v8 (quick-ai-v8)
   THESIS: 어시스턴트는 사이트 위에 떠 있는 하나의 유리 알약이고, 열면 그 알약이 자라나 시트가 된다. 어두운 챗봇 박스와 떠다니는 추천 칩 더미를 거부한다.
   OWN-WORLD: 어두운 굴절 유리(하이브랩 레퍼런스) — 배경을 눌러 어둡게 하고 가장자리에서 렌즈처럼 휘게 한 유리, 흰 글자, 토스 블루 #3182f6 하나. 시그니처는 SVG 노이즈로 일그러진 파스텔 연기 빛이 테두리를 기어가는 것과, 다섯 색이 가산 합성되는 캔버스 오브. 답변 중엔 연기·오브가 빨라지고 짙어진다.
