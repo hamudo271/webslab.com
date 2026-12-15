@@ -133,8 +133,7 @@ describe('published SEO column registry', () => {
     ['medical-website-agency', '병원 웹사이트 제작'],
     ['web-agency-guide', '웹에이전시'],
     ['homepage-vs-website', '홈페이지 웹사이트 차이'],
-    // 2026-12-07 추가 5편 (columnPosts-2026-12-07.ts)
-    ['manufacturing-website-renewal-case', '제조업 홈페이지 리뉴얼 사례'],
+    // 2026-12-07 추가 5편 (columnPosts-2026-12-07.ts) — 삼륭물산 리뉴얼 사례 글은 2026-12-15 사용자 지시로 내림(4편)
     ['website-renewal-traffic-drop', '홈페이지 리뉴얼 후 검색 유입 감소'],
     ['manufacturing-pdf-catalog', '제조업 홈페이지 제품 카탈로그 PDF'],
     ['website-server-move-email', '홈페이지 서버 이전 회사 메일'],

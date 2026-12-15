@@ -18,8 +18,8 @@ export const columnGuides: ColumnGuide[] = [
   },
   {
     question: '홈페이지를 바꾸면 검색 유입은 어떻게 될까?',
-    note: '리뉴얼 전 준비, 실제 주소 유지 사례, 오픈 뒤 진단 순서',
-    slugs: ['website-renewal-seo', 'manufacturing-website-renewal-case', 'website-renewal-traffic-drop'],
+    note: '리뉴얼 전 주소·콘텐츠 준비와 오픈 뒤 진단 순서',
+    slugs: ['website-renewal-seo', 'website-renewal-traffic-drop'],
   },
   {
     question: '제조업 제품과 기술자료는 어떻게 보여줄까?',

@@ -9,6 +9,8 @@ export const LEGACY_REDIRECTS = [
   { source: '/column/cms-strategy-for-marketing-team', destination: '/column/corporate-website-cms' },
   { source: '/column/seo-checklist-for-b2b', destination: '/column/corporate-website-seo-checklist' },
   { source: '/column/why-business-website-matters', destination: '/column' },
+  // 내린 칼럼(2026-12-15 사용자 지시) → 같은 사례의 제작사례 페이지
+  { source: '/column/manufacturing-website-renewal-case', destination: '/portfolio/samryoong' },
   // 내린 사례 → 포트폴리오 목록 (실제 사례만 남긴 뒤 빠진 주소)
   { source: '/portfolio/oecd-tax', destination: '/portfolio' },
   { source: '/portfolio/novado', destination: '/portfolio' },

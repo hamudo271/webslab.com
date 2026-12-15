@@ -977,7 +977,7 @@ export const columnPostsNov2026b: ColumnPost[] = [
         </tbody>
       </table>
       </div>
-      <p>1번의 옛 주소 목록을 뽑고 유지·연결을 정하는 방법은 <a href="/column/website-renewal-seo">리뉴얼 SEO 유지 방법</a>에, 실제로 주소를 유지한 예는 <a href="/column/manufacturing-website-renewal-case">삼륭물산 리뉴얼 사례</a>에 있습니다.</p>
+      <p>1번의 옛 주소 목록을 뽑고 유지·연결을 정하는 방법은 <a href="/column/website-renewal-seo">리뉴얼 SEO 유지 방법</a>에, 실제로 주소를 유지한 예는 <a href="/portfolio/samryoong">삼륭물산 제작 사례</a>에 있습니다.</p>
       <h2>오픈 뒤 일주일 동안 볼 것</h2>
       <table>
         <thead><tr><th>시점</th><th>확인할 것</th></tr></thead>
