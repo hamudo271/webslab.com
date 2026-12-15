@@ -484,6 +484,10 @@ const UNUSED_THEME_SCRIPTS = [
 ];
 const UNUSED_THEME_INLINE = ['uw-board-js-extra', 'uw-inquiry-js-extra'];
 
+const FIRST_VIEW_MARK = 'ws-first-view';
+const FIRST_VIEW_SCRIPT =
+  `<script id="${FIRST_VIEW_MARK}">(function(){var h=innerHeight;document.querySelectorAll('[data-animate],.cm-tit-box').forEach(function(e){if(e.getBoundingClientRect().top<h){if(e.hasAttribute('data-animate'))e.classList.add('ws-now','is-visible');if(e.classList.contains('cm-tit-box'))e.classList.add('is-animated')}})})()</script>`;
+
 export function optimizeAssets(html: string): string {
   let out = html;
   for (const id of UNUSED_WP_STYLES) out = out.replace(new RegExp(`<style id="${id}">[\\s\\S]*?</style>\\s*`, 'g'), '');
@@ -531,6 +535,12 @@ export function optimizeAssets(html: string): string {
     if (/\b(defer|async)\b|type="module"/.test(attrs)) return tag;
     return `<script${before}src="${src}"${after} defer></script>`;
   });
+  // 첫 화면에 걸친 나타나기 연출([data-animate]·제목 글자 슬라이드)은 바로 보이게(2026-12-15 — 테마 main.js·Splitting이
+  // 다른 defer 스크립트 뒤에 돌 때까지 제목이 opacity 0으로 숨어 서비스 안내 제목이 1.5~2.5초 늦게 떴다).
+  // 본문 끝 인라인 한 줄이라 defer 스크립트보다 먼저 돈다. 아래쪽 요소는 지금처럼 스크롤하면 나타난다.
+  if (/\bdata-animate=|class="cm-tit-box/.test(out) && !out.includes(FIRST_VIEW_MARK)) {
+    out = out.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${FIRST_VIEW_SCRIPT}</body>`);
+  }
   // 채용 히어로 사진은 CSS 배경이라 늦게 발견된다(가장 큰 화면 요소) — 미리 받기
   if (out.includes('class="cr-hero__photo"')) {
     out = out.replace('</head>', '<link rel="preload" as="image" href="/assets/webslab/careers-team-v2.webp" media="(min-width: 641px)" fetchpriority="high">\n' +

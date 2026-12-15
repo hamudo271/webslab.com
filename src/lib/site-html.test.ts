@@ -300,3 +300,14 @@ describe('무료 진단 칸(홈 맨 위)', () => {
     expect(section).not.toMatch(/자동 (점검|진단|분석)|AI 답변|실시간 점검/);
   });
 });
+
+describe('첫 화면 나타나기 연출(2026-12-15)', () => {
+  it('연출이 있는 페이지에는 첫 화면 즉시 표시 스크립트가 본문 끝에 한 번만 들어간다', () => {
+    for (const { name, raw } of pages) {
+      if (!/\bdata-animate=|class="cm-tit-box/.test(raw)) continue;
+      const html = produce(raw);
+      expect(html.split('id="ws-first-view"').length - 1, name).toBe(1);
+      expect(html.indexOf('id="ws-first-view"'), name).toBeGreaterThan(html.lastIndexOf('<main'));
+    }
+  });
+});

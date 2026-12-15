@@ -4,6 +4,9 @@
    - 칼럼 상세 · 약관 · 404: 칼럼 목록(column-v1)과 같은 문법 — 흰 바탕, 테두리 알약 라벨,
      큰 검정 제목, 회색 본문, 가는 선. 그림자·그라데이션 없음. */
 
+/* 첫 화면 요소는 연출 없이 바로(site-html.ts FIRST_VIEW_SCRIPT, 2026-12-15) — 아래쪽은 테마 연출 그대로 */
+[data-animate].ws-now { opacity: 1 !important; animation: none !important; transform: none !important; }
+
 :root {
   --ws-ink: #191919;
   --ws-body: #555;
