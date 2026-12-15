@@ -56,7 +56,7 @@ describe('validateColumnPosts', () => {
 describe('published SEO column registry', () => {
   const approvedKeywords = new Map([
     ['corporate-website-cost', '기업 홈페이지 제작 비용'],
-    ['website-agency-selection', '기업 홈페이지 제작 업체 선정 기준'],
+    ['website-agency-selection', '웹사이트 제작 잘하는 업체 고르는 법'],
     ['website-production-timeline', '홈페이지 제작 기간'],
     ['website-quote-comparison', '홈페이지 제작 견적서'],
     ['renewal-vs-rebuild', '신규 제작 리뉴얼 차이'],
@@ -138,6 +138,10 @@ describe('published SEO column registry', () => {
     ['manufacturing-pdf-catalog', '제조업 홈페이지 제품 카탈로그 PDF'],
     ['website-server-move-email', '홈페이지 서버 이전 회사 메일'],
     ['website-renewal-inquiry-measurement', '홈페이지 리뉴얼 성과 측정'],
+    // 2026-12-15 추가 3편 (columnPosts-2026-12-15.ts) — 업체 선택·리뉴얼 결재
+    ['corporate-website-case-studies', '기업 웹사이트 제작 사례'],
+    ['website-renewal-plan-template', '웹사이트 리뉴얼 기획안'],
+    ['website-proposal-comparison', '웹사이트 제작 제안서 비교'],
   ]);
 
   it('publishes exactly the approved keyword articles', () => {

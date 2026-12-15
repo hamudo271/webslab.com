@@ -4,6 +4,7 @@ import { columnPostsIndustry } from './columnPosts-2026-11-industry';
 import { columnPostsGuide } from './columnPosts-2026-11-23';
 import { columnPostsWebsite } from './columnPosts-2026-11-23-website';
 import { columnPostsDec2026 } from './columnPosts-2026-12-07';
+import { columnPostsDec2026b } from './columnPosts-2026-12-15';
 
 export type FaqEntry = { question: string; answer: string };
 export type HowToStep = { name: string; text: string };
@@ -40,6 +41,7 @@ const publishedAt = '2026-06-22';
 
 export const columnPosts: ColumnPost[] = [
   // 2026-11 추가분(최신 글이 앞)
+  ...columnPostsDec2026b,
   ...columnPostsDec2026,
   ...columnPostsWebsite,
   ...columnPostsGuide,
@@ -108,21 +110,29 @@ export const columnPosts: ColumnPost[] = [
   },
   {
     slug: 'website-agency-selection',
-    primaryKeyword: '기업 홈페이지 제작 업체 선정 기준',
-    title: '기업 홈페이지 제작 업체 선정 기준 10가지',
+    primaryKeyword: '웹사이트 제작 잘하는 업체 고르는 법',
+    title: '웹사이트 제작 잘하는 업체 고르는 법: 기업 홈페이지 계약 전에 확인할 10가지',
     excerpt:
-      '포트폴리오의 겉모습보다 유사 프로젝트 경험, 책임 범위, 데이터 이전, 운영 구조와 커뮤니케이션 방식을 확인해야 합니다.',
+      '웹사이트(홈페이지) 제작을 잘하는 업체는 포트폴리오의 겉모습보다 실제 사이트, 업체가 맡은 범위, 우리 회사에 적용할 수 있는 경험으로 가려집니다. 계약 전에 확인할 10가지를 정리했습니다.',
     category: '업체 선정',
     publishedAt,
-    modifiedAt: publishedAt,
+    modifiedAt: '2026-12-15',
     readMinutes: 10,
     cover: cover('website-agency-selection'),
     authorId: 'representative',
     tldr:
-      '기업 홈페이지 제작 업체는 디자인 취향만으로 고르면 안 됩니다. 문제를 정의하는 능력, 실제 담당자, 유사 사례의 깊이, SEO·데이터 이전 계획, CMS 운영성, 검수와 유지보수 조건을 같은 질문으로 비교해야 합니다.',
+      '웹사이트 제작을 잘하는 업체는 먼저 실제 사이트를 열어 보고, 그 업체가 맡은 범위를 확인하고, 우리 회사에도 적용할 수 있는지 질문해서 가립니다. 기업 홈페이지 제작 업체는 디자인 취향만으로 고르면 안 됩니다. 문제를 정의하는 능력, 실제 담당자, 유사 사례의 깊이, SEO·데이터 이전 계획, CMS 운영성, 검수와 유지보수 조건을 같은 질문으로 비교해야 합니다.',
     directAnswer:
       '좋은 홈페이지 제작 업체는 예쁜 시안을 먼저 약속하는 곳이 아니라 목표, 범위, 위험과 운영 책임을 구체적으로 설명하는 곳입니다.',
     body: `
+      <h2>먼저 세 단계로 걸러 내세요</h2>
+      <p>직접 만들지(웹사이트 빌더), 제작사에 맡길지부터 고민이라면 <a href="/column/website-builder-vs-custom">빌더와 맞춤 제작 비교</a>를 먼저 보세요. 제작사에 맡기기로 했다면 후보 업체를 아래 순서로 걸러 냅니다.</p>
+      <ol>
+        <li><b>실제 사이트를 엽니다.</b> 포트폴리오의 캡처 이미지가 아니라 사례의 실제 주소를 열어 메뉴를 누르고, 휴대폰으로도 봅니다. 지금 운영되는 사이트가 몇 곳인지도 여기서 드러납니다.</li>
+        <li><b>업체가 맡은 범위를 확인합니다.</b> 신규 제작인지 리뉴얼인지, 디자인만 했는지 관리 기능과 데이터 이전까지 했는지 묻습니다. 같은 화면이라도 맡은 범위가 다르면 경험의 깊이가 다릅니다.</li>
+        <li><b>우리 회사에 적용할 수 있는지 질문합니다.</b> “우리처럼 제품이 많은 회사라면 이 사이트의 어떤 구조를 쓰시겠어요?”처럼 물어보면, 사례를 만든 이유를 설명할 수 있는 업체인지 알 수 있습니다.</li>
+      </ol>
+      <p>사례를 어떤 기준으로 보는지는 <a href="/column/corporate-website-case-studies">기업 웹사이트 제작 사례 3가지</a>에 브랜드·제품 소개·예약형 사이트를 예로 정리했습니다.</p>
       <h2>포트폴리오에서는 결과보다 맥락을 보세요</h2>
       <p>유명 고객 로고가 많다는 사실만으로 현재 프로젝트에 적합하다고 판단하기는 어렵습니다. 비슷한 업종이나 데이터 구조를 다뤘는지, 기존 문제를 어떻게 정의했는지, 어떤 의사결정을 거쳐 결과를 만들었는지를 확인해야 합니다. 제조업 카탈로그를 만들 계획이라면 단순 기업 소개 사례보다 제품 분류, 검색, 상세 템플릿과 관리자 운영 경험이 더 중요한 증거입니다.</p>
       <h2>상담 단계에서 질문의 깊이를 확인하세요</h2>
@@ -151,7 +161,7 @@ export const columnPosts: ColumnPost[] = [
           '동일 업종 자체보다 유사한 콘텐츠 규모, 데이터 구조, 구매 과정과 운영 문제를 해결한 경험이 더 중요합니다.',
       },
     ],
-    relatedSlugs: ['corporate-website-cost', 'website-quote-comparison', 'b2b-website-structure'],
+    relatedSlugs: ['corporate-website-case-studies', 'website-proposal-comparison', 'corporate-website-cost'],
     serviceHref: '/portfolio',
     serviceLabel: 'B2B 홈페이지 제작 사례',
     ctaTitle: '비교할 수 있는 제안이 필요하신가요?',
