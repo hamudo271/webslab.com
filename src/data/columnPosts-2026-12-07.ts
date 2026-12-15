@@ -115,7 +115,7 @@ export const columnPostsDec2026: ColumnPost[] = [
       '리뉴얼 뒤 방문이 줄었다면 먼저 실제로 줄었는지, 집계가 달라졌는지를 가려야 합니다. 서치 콘솔의 검색 클릭과 GA4의 자연검색 유입을 비교해 원인을 나누는 진단표와 점검 순서를 정리했습니다.',
     category: 'SEO·마이그레이션',
     publishedAt,
-    modifiedAt: '2026-12-08',
+    modifiedAt: '2026-12-15',
     readMinutes: 8,
     cover: cover('website-renewal-traffic-drop'),
     authorId: 'representative',
@@ -164,6 +164,7 @@ export const columnPostsDec2026: ColumnPost[] = [
         <li><b>사이트맵과 수집 요청을 다시 합니다.</b> 새 주소로 된 사이트맵을 구글 서치 콘솔과 네이버 서치어드바이저에 다시 제출하고, 중요한 페이지는 수집을 요청합니다. 방법은 <a href="/column/naver-google-search-registration">네이버·구글 검색 등록 방법</a>에 있습니다.</li>
       </ol>
       <p>주소 연결과 색인 점검의 전체 절차는 <a href="/column/website-renewal-seo">리뉴얼 SEO 유지 방법</a>에 정리했습니다. 주소가 바뀐 리뉴얼은 검색엔진이 새 주소를 처리하는 동안 변동이 생길 수 있습니다. 구글은 <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=ko" rel="noopener">URL이 변경되는 사이트 이전 안내</a>에서 중간 규모 사이트는 대부분의 페이지가 옮겨지는 데 몇 주가 걸릴 수 있다고 설명합니다.</p>
+      <p>옛 주소를 지킨 실제 예로, 웹스랩이 리뉴얼한 삼륭물산은 회사정보·제품·임대사업·투자정보·공지사항 주소 5개를 리뉴얼 전과 같게 두었습니다. 인터넷 아카이브에 남은 예전 주소를 지금 열어 같은 페이지로 이어지는지 확인한 방법과 결과는 <a href="/column/manufacturing-website-renewal-case">삼륭물산 리뉴얼 사례</a>에 있습니다.</p>
       <h2>옛 주소는 정상인데 GA4만 줄었다면: 측정 점검</h2>
       <ul>
         <li><b>태그가 빠진 페이지</b> — 새 사이트의 일부 화면(게시판, 칼럼 상세, 새로 만든 랜딩 페이지)에 분석 태그가 없으면 그 페이지의 방문이 통째로 사라집니다. GA4 페이지 보고서에서 오픈 뒤 갑자기 보이지 않는 페이지를 찾습니다.</li>

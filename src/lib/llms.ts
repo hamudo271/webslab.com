@@ -11,6 +11,8 @@ export type LlmsInput = {
   brand: Brand;
   faqs: { question: string; answer: string }[];
   posts: ColumnPost[];
+  /** llms.txt 칼럼 목록 — 관리자(DB) 발행글까지 합친 전체 피드. 없으면 posts(정적 글)를 쓴다 */
+  feed?: Pick<ColumnPost, 'slug' | 'title' | 'excerpt'>[];
   cases: Portfolio[];
   /** 공지사항 글(본문은 태그를 뺀 글자) — 없으면 섹션을 뺀다 */
   notices?: { no: number; date: string; title: string; text: string }[];
@@ -115,7 +117,7 @@ export function llmsTxt(input: LlmsInput): string {
     ...faqSection(faqs, base),
     '## 전문 칼럼',
     '',
-    ...posts.map((p) => `- [${p.title}](${base}/column/${p.slug}): ${p.excerpt}`),
+    ...(input.feed ?? posts).map((p) => `- [${p.title}](${base}/column/${p.slug}): ${p.excerpt}`),
     '',
     '## 제작 사례',
     '',

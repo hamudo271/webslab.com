@@ -3,7 +3,9 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ColumnListItem } from '@/lib/column-feed';
 import { POST_CATEGORIES } from '@/data/postCategories';
-import { applyColumnList, COLUMN_GROUPS, columnGroupOf, isoDay, renderArticle } from './column';
+import { applyColumnList, COLUMN_GROUPS, columnGroupOf, isoDay, renderArticle, renderColumnGuides } from './column';
+import { columnGuides } from '@/data/columnGuides';
+import { columnPosts } from '@/data/columnPosts';
 import { representative } from '@/data/authors';
 
 const item = (slug: string, category: string, publishedAt = '2026-06-22'): ColumnListItem => ({
@@ -18,6 +20,20 @@ const item = (slug: string, category: string, publishedAt = '2026-06-22'): Colum
 });
 
 describe('칼럼 목록', () => {
+  it('상황별 추천 가이드의 글은 모두 실제 칼럼이고, 목록 맨 위에 순서대로 링크된다', () => {
+    const slugs = new Set(columnPosts.map((p) => p.slug));
+    for (const g of columnGuides) for (const s of g.slugs) expect(slugs.has(s), s).toBe(true);
+    const items = columnPosts.map((p) => item(p.slug, p.category));
+    const html = renderColumnGuides(items);
+    expect(html).toContain('상황별 추천 가이드');
+    const all = columnGuides.flatMap((g) => g.slugs);
+    const pos = all.map((s) => html.indexOf(`href="/column/${s}"`));
+    expect(pos.every((p) => p > 0)).toBe(true);
+    expect([...pos].sort((a, b) => a - b)).toEqual(pos);
+    // 목록에 없는 글은 건너뛰고, 다 없으면 섹션을 그리지 않는다
+    expect(renderColumnGuides([])).toBe('');
+  });
+
   it('모든 글 카테고리가 목록 분류 하나에 들어간다', () => {
     const grouped = COLUMN_GROUPS.flatMap((g) => g.categories);
     for (const c of POST_CATEGORIES) expect(grouped, c).toContain(c);

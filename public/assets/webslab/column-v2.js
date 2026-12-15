@@ -1,5 +1,5 @@
 /* WEBSLAB_COLUMN_V2_20261210 — 전문 칼럼 목록: 분류 알약 · 검색 · 더 보기
-   - 전체 보기(검색어 없음): 위 '최근 올라온 글' 판을 보이고, 목록에서는 그 3편(data-feat)을 접는다.
+   - 전체 보기(검색어 없음): 위 '상황별 추천 가이드'·'최근 올라온 글' 판을 보이고, 목록에서는 그 3편(data-feat)을 접는다.
    - 분류·검색 중: 위 판을 접고 목록에 모든 맞는 글을 넣는다.
    - 한 번에 12줄, '더 보기'로 12줄씩 더. 주소 #분류이름 으로 들어오면 그 분류를 연다(칼럼 본문의 분류 링크).
    글 링크는 모두 HTML에 있어 검색 로봇·스크립트 없는 환경에서도 전부 읽힌다(접기는 화면 표시만). */
@@ -13,6 +13,7 @@
   var tabs = Array.prototype.slice.call(root.querySelectorAll('.col-tabs button'));
   var rows = Array.prototype.slice.call(list.querySelectorAll('.col-row'));
   var feat = root.querySelector('.col-feat');
+  var guides = root.querySelector('.col-guides');
   var input = root.querySelector('.col-search input');
   var countB = root.querySelector('.col-count b');
   var countLabel = root.querySelector('.col-count__label');
@@ -40,6 +41,7 @@
     list.classList.add('is-live');
 
     if (feat) feat.hidden = !browsing;
+    if (guides) guides.hidden = !browsing;
     tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-cat') === state.cat ? 'true' : 'false'); });
 
     // 개수: 전체 보기는 전체 글 수, 그 밖에는 맞는 글 수

@@ -5,6 +5,7 @@ import { escapeHtml as e } from '@/lib/site-html';
 import type { ColumnListItem } from '@/lib/column-feed';
 import type { ColumnPost } from '@/data/columnPosts';
 import type { Author } from '@/data/authors';
+import { columnGuides, type ColumnGuide } from '@/data/columnGuides';
 
 /** 목록 탭 분류 — 글 카테고리(POST_CATEGORIES)를 6개 묶음으로. 시안의 분류(제작·리뉴얼 등)를 그대로 잇는다. */
 export const COLUMN_GROUPS: { name: string; categories: string[] }[] = [
@@ -41,6 +42,28 @@ export const COLUMN_FEATURED = 3;
 const meta = (it: ColumnListItem) =>
   `<span class="col-meta"><time datetime="${isoDay(it.publishedAt)}">${dotted(it.publishedAt)}</time><span>${it.readMinutes}분 분량</span></span>`;
 
+/** '상황별 추천 가이드'(2026-12-15) — 묶음마다 읽는 순서대로 글을 잇는다. 목록에 없는 슬러그는 건너뛴다. */
+export function renderColumnGuides(items: ColumnListItem[], guides: ColumnGuide[] = columnGuides): string {
+  const bySlug = new Map(items.map((it) => [it.slug, it]));
+  const cards = guides
+    .map((g) => {
+      const posts = g.slugs.map((s) => bySlug.get(s)).filter((it): it is ColumnListItem => Boolean(it));
+      if (!posts.length) return '';
+      return `<li class="col-guide"><h3 class="col-guide__q">${e(g.question)}</h3><p class="col-guide__note">${e(g.note)}</p><ol class="col-guide__steps">${posts
+        .map(
+          (it, i) =>
+            `<li><a href="/column/${encodeURIComponent(it.slug)}"><span class="col-guide__no">${i + 1}</span><span class="col-guide__title">${e(it.title)}</span><span class="col-go">${ARROW}</span></a></li>`,
+        )
+        .join('')}</ol></li>`;
+    })
+    .filter(Boolean);
+  if (!cards.length) return '';
+  return `<section class="col-guides" aria-labelledby="col-guides-title">
+<h2 class="col-feat__title" id="col-guides-title">상황별 추천 가이드</h2>
+<ul class="col-guides__grid">${cards.join('')}</ul>
+</section>`;
+}
+
 /** 분류 탭 + 검색 + 최신 글 + 목록(ol) — 2026-12-10 홈·서비스와 같은 결(옅은 회색 바탕·흰 둥근 판·Toss 팔레트)로 다시 짰다. */
 export function renderColumnList(items: ColumnListItem[]): string {
   const groups = COLUMN_GROUPS.map((g) => ({
@@ -76,7 +99,8 @@ export function renderColumnList(items: ColumnListItem[]): string {
     )
     .join('\n');
 
-  return `${feat}
+  return `${renderColumnGuides(items)}
+${feat}
 <div class="col-bar">
 <ul class="col-tabs" aria-label="칼럼 분류">${tabs}</ul>
 <div class="col-search" role="search"><label class="col-search__box">${SEARCH_ICON}<span class="col-sr">칼럼 검색</span><input type="search" placeholder="궁금한 내용을 검색해 보세요" autocomplete="off" enterkeyhint="search"></label></div>
