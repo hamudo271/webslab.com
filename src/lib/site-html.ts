@@ -234,7 +234,7 @@ export const PREVIEW_COPY: [from: string, to: string][] = [
   // 견적 문의 폼(메인 하단 · /contact)
   [
     '보내시면 웹스랩 공식 문의 페이지로 이어집니다. 예산이나 범위가 정해지지 않아도 괜찮아요.',
-    '예산이나 범위가 정해지지 않아도 괜찮아요. 남겨주시면 1영업일 안에 회신드립니다.',
+    '범위가 정해지지 않아도 괜찮아요. 남겨주시면 1영업일 안에 회신드립니다.',
   ],
   // 메인 간편문의 도크
   [
@@ -291,11 +291,11 @@ export function replacePreviewCopy(html: string): string {
   return out;
 }
 
-/** 견적 폼에서 필수가 아니어도 되는 칸 — 시안은 전부 필수(첨부파일까지)라 문의 자체를 막는다. */
+/** 견적 폼에서 필수가 아니어도 되는 칸 — 시안은 전부 필수(첨부파일까지)라 문의 자체를 막는다.
+ *  예산은 2026-12-15 사용자 지시로 필수(5구간 선택). */
 export const OPTIONAL_PROJECT_FIELDS = [
   'field_current_site',
   'field_ref_urls',
-  'field_budget',
   'field_deadline',
   'field_attachment',
 ];

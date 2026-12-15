@@ -42,7 +42,8 @@ export const projectInquirySchema = z.object({
     .array(z.string().trim().max(URL_MAX, `참고 사이트 주소: ${URL_MAX}자 이내로 입력해 주세요`))
     .max(5, '참고 사이트는 5개까지 보낼 수 있어요')
     .default([]),
-  budget: optional(300, '예산'),
+  // 2026-12-15 사용자 지시로 필수 — 화면은 5구간(300만원 미만 ~ 1000만원 이상) 선택
+  budget: required(300, '예산 구간을 선택해 주세요'),
   deadline: optional(300, '마감 예정일'),
   message: z
     .string({ message: '문의 내용을 입력해 주세요' })

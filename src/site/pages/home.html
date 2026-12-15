@@ -66,7 +66,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/xpressengine/XEIcon@2.3.3/xeicon.min.css?ver=2.3.3" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/xpressengine/XEIcon@2.3.3/xeicon.min.css?ver=2.3.3"></noscript>
 <link rel="stylesheet" href="/assets/bundle/4a93875c1f8f.css">
-<link rel="stylesheet" href="/assets/bundle/8ed39cf34b0a.css">
+<link rel="stylesheet" href="/assets/bundle/9cf54ee3f861.css">
 <script id="jquery-core-js" src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
 <script id="jquery-migrate-js" src="/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
 <link rel="https://api.w.org/" href="https://webslab.co.kr/wp-json/" />
@@ -1225,27 +1225,11 @@ window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(argumen
             
             <span class="uw-inquiry-field-error" id="uw_field_field_ref_urls_error" role="alert" aria-live="polite"></span>
         </fieldset>
-                                                                                    <fieldset class="uw-inquiry-field uw-inquiry-field--text uw-inquiry-field--field_budget uw-inquiry-field--required uw-field-group uw-field-type-text" 
-                  data-field-type="text" 
-                  data-field-id="field_budget"
-                  data-label="예산">
-            
+                                                                                    <fieldset class="uw-inquiry-field uw-inquiry-field--radio uw-inquiry-field--field_budget uw-inquiry-field--required uw-field-group uw-field-type-radio" data-field-type="radio" data-field-id="field_budget" data-label="예산">
             <div class="uw-inquiry-field-header uw-inquiry-field-header--field_budget">
-                <label class="uw-inquiry-field-label uw-inquiry-field-label--field_budget" for="uw_field_field_budget">
-                    예산 <abbr class="uw-inquiry-field-required" title="필수">*</abbr>                                    </label>
+                <span class="uw-inquiry-field-label uw-inquiry-field-label--field_budget" id="uw_field_field_budget_label">예산 <abbr class="uw-inquiry-field-required" title="필수">*</abbr></span>
             </div>
-            
-                        
-            <div class="uw-inquiry-field-control">
-                                        <input
-                            class="uw-inquiry-field-input uw-inquiry-field-text"
-                            type="text" 
-                            id="uw_field_field_budget" 
-                            name="field_budget" 
-                            placeholder="예산 (예: 300~500만원)" required
-                                                                                >
-                                    </div>
-            
+            <div class="uw-inquiry-field-control"><div class="iq-budget" role="radiogroup" aria-labelledby="uw_field_field_budget_label" aria-required="true"><label><input type="radio" name="field_budget" value="300만원 미만" required><span>300만원 미만</span></label><label><input type="radio" name="field_budget" value="300~500만원" required><span>300~500만원</span></label><label><input type="radio" name="field_budget" value="500~800만원" required><span>500~800만원</span></label><label><input type="radio" name="field_budget" value="800~1000만원" required><span>800~1000만원</span></label><label><input type="radio" name="field_budget" value="1000만원 이상" required><span>1000만원 이상</span></label></div></div>
             <span class="uw-inquiry-field-error" id="uw_field_field_budget_error" role="alert" aria-live="polite"></span>
         </fieldset>
                                                                                     <fieldset class="uw-inquiry-field uw-inquiry-field--text uw-inquiry-field--field_deadline uw-inquiry-field--required uw-field-group uw-field-type-text" 

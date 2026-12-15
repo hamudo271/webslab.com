@@ -47,6 +47,8 @@
   // 동의 체크 시 오류 표시 해제
   document.addEventListener('change', function (e) {
     var t = e.target;
+    // 예산 구간을 고르면 그 칸의 오류 표시도 지운다
+    if (t && t.name === 'field_budget' && t.checked) return setFieldError(t, '');
     if (!t || t.name !== 'privacy_agree' || !t.checked) return;
     var box = t.closest('.ws-consent');
     if (!box) return;
@@ -102,7 +104,8 @@
   /* ---------- 공통 ---------- */
 
   function value(form, name) {
-    var el = form.querySelector('[name="' + name + '"]');
+    // 같은 이름의 선택 칸(예산 구간)은 고른 것을 읽는다
+    var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('[name="' + name + '"]:not([type="radio"])');
     return el && typeof el.value === 'string' ? el.value.trim() : '';
   }
 
@@ -175,6 +178,7 @@
     ['field_name', '담당자 성함을 입력해 주세요.'],
     ['field_phone', '연락처를 입력해 주세요.'],
     ['field_email', '이메일을 입력해 주세요.'],
+    ['field_budget', '예산 구간을 선택해 주세요.'],
     ['field_message', '문의 내용을 입력해 주세요.'],
   ];
 
@@ -210,7 +214,7 @@
     PROJECT_REQUIRED.forEach(function (rule) {
       var el = form.querySelector('[name="' + rule[0] + '"]');
       if (!el) return;
-      var v = el.value.trim();
+      var v = value(form, rule[0]);
       var msg = '';
       if (!v || (rule[0] === 'field_message' && v.length < 2)) msg = rule[1];
       else if (rule[0] === 'field_email' && !EMAIL_RE.test(v)) msg = '이메일 형식이 올바르지 않아요. (예: name@company.com)';

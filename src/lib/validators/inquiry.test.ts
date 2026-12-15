@@ -19,6 +19,7 @@ describe('문의 스키마', () => {
           ['name', '홍길동 팀장'],
           ['phone', '010-1234-5678'],
           ['email', 'hong@example.com'],
+          ['budget', '300~500만원'],
           ['message', '리뉴얼 견적 부탁드립니다'],
           ['refUrls', 'https://a.com'],
           ['refUrls', ' '],
@@ -29,7 +30,8 @@ describe('문의 스키마', () => {
     expect(parsed.success).toBe(true);
     if (parsed.success && parsed.data.kind === 'project') {
       expect(parsed.data.refUrls).toEqual(['https://a.com']);
-      expect(parsed.data.budget).toBe('');
+      expect(parsed.data.budget).toBe('300~500만원');
+      expect(parsed.data.deadline).toBe('');
     }
   });
 
@@ -211,6 +213,7 @@ describe('문의 스키마 — 방문자가 실제로 적는 값(2026-12-09 점�
     ['name', '홍길동 팀장'],
     ['phone', '010-1234-5678'],
     ['email', 'hong@example.com'],
+    ['budget', '1000만원 이상'],
     ['message', '리뉴얼 견적 부탁드립니다'],
     ['privacyConsent', 'true'],
   ];
@@ -224,6 +227,12 @@ describe('문의 스키마 — 방문자가 실제로 적는 값(2026-12-09 점�
       expect(parse([['phone', phone]]).success, phone).toBe(true);
     }
     expect(parse([['phone', '전화 주세요']]).success).toBe(false);
+  });
+
+  it('예산은 필수다(2026-12-15 — 5구간 선택)', () => {
+    const r = parse([['budget', '']]);
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error.issues[0].message).toBe('예산 구간을 선택해 주세요');
   });
 
   it('메일 앞뒤 공백은 잘라 내고 받는다', () => {
