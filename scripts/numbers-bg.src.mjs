@@ -21,6 +21,7 @@ export function createWebsBackground(container, opts = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dpr = Math.min(devicePixelRatio || 1, o.maxDpr);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!o.manual });
+  renderer.debug.checkShaderErrors = false; // 켜 두면 컴파일이 끝날 때까지 메인 스레드가 기다린다(2026-12-15)
   renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x000000, 0);
   const canvas = renderer.domElement;
@@ -223,7 +224,11 @@ export function createWebsBackground(container, opts = {}) {
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf && running) raf = requestAnimationFrame(tick); }, { threshold: 0 });
   if (!o.manual) {
     if (reduce) { introStart = -1e9; step(8); running = false; }
-    else { io.observe(container); document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf && running && visible) raf = requestAnimationFrame(tick); }); }
+    else {
+      // 셰이더를 병렬로 미리 컴파일한 뒤 돌리기 시작(첫 장면에서 한꺼번에 굳지 않게). 그동안은 CSS 배경이 보인다
+      const ready = renderer.compileAsync ? renderer.compileAsync(scene, camera).catch(() => {}) : Promise.resolve();
+      ready.then(() => { if (running) io.observe(container); });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf && running && visible) raf = requestAnimationFrame(tick); }); }
   }
 
   return {

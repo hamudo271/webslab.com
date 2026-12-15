@@ -23,6 +23,9 @@ const BASE_DIST = 6.4;          // 데모의 카메라 거리 — 시차·높이
 const MAX_PIXELS = 2.0e6;       // 블룸까지 도는 버퍼 픽셀 상한
 const PANELS_PER_FRAME = 4;     // 패널 8장을 프레임마다 절반씩 다시 그린다(각 15fps)
 
+// 큰 준비 작업 사이에 한 번씩 손을 놓는다 — 한 덩어리로 돌면 스크롤이 멈칫한다(2026-12-15 측정)
+const breathe = () => new Promise((r) => setTimeout(r, 0));
+
 function loadImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -53,6 +56,8 @@ export async function mount(root, canvas) {
   };
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+  // 셰이더 오류 검사를 끈다 — 켜 두면 셰이더마다 컴파일이 끝날 때까지 메인 스레드가 기다린다(스크롤 멈칫의 주원인, 2026-12-15)
+  renderer.debug.checkShaderErrors = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 2, 0.1, 100);
@@ -80,6 +85,7 @@ export async function mount(root, canvas) {
     bgTex.needsUpdate = true;
   };
 
+  await breathe();
   // ---------- 지구 ----------
   const tilt = new THREE.Group(); tilt.rotation.set(0.38, 0, -0.12); scene.add(tilt);
   const globe = new THREE.Group(); tilt.add(globe);
@@ -170,6 +176,7 @@ export async function mount(root, canvas) {
     s.scale.set(4.2, 4.2, 1); s.position.z = -0.6; s.renderOrder = -1; scene.add(s);
   }
 
+  await breathe();
   // ---------- 도시 · 연결선 ----------
   const C = { seoul: [37.57, 126.98], tokyo: [35.68, 139.69], sing: [1.35, 103.82], sydney: [-33.87, 151.21], sf: [37.77, -122.42], ny: [40.71, -74.0], london: [51.5, -0.12], frank: [50.11, 8.68], dubai: [25.2, 55.27], mumbai: [19.07, 72.88], sao: [-23.55, -46.63], la: [34.05, -118.24], hk: [22.3, 114.17], seattle: [47.6, -122.33], paris: [48.85, 2.35], jakarta: [-6.2, 106.8], toronto: [43.65, -79.38], amster: [52.37, 4.9] };
   const routes = [['seoul', 'sf'], ['seoul', 'ny'], ['seoul', 'london'], ['seoul', 'sing'], ['seoul', 'sydney'], ['seoul', 'dubai'], ['seoul', 'tokyo'], ['seoul', 'frank'], ['tokyo', 'la'], ['hk', 'mumbai'], ['sf', 'ny'], ['ny', 'london'], ['london', 'dubai'], ['frank', 'sao'], ['sing', 'jakarta'], ['seattle', 'tokyo'], ['paris', 'toronto'], ['amster', 'mumbai'], ['sing', 'dubai'], ['la', 'sao']];
@@ -286,6 +293,7 @@ export async function mount(root, canvas) {
     sGeo.attributes.position.needsUpdate = true; sLineGeo.attributes.position.needsUpdate = true; sLineGeo.attributes.color.needsUpdate = true;
   }
 
+  await breathe();
   // ---------- HUD 패널(지구 양옆, 캔버스에 그리는 움직이는 화면) ----------
   const PW = 640, PH = 420;
   const FONT = 'Menlo, "SF Mono", Consolas, monospace';
@@ -487,6 +495,9 @@ export async function mount(root, canvas) {
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); raf = 0; shown = false; root.classList.remove('is-gl'); });
   canvas.addEventListener('webglcontextrestored', () => { lost = false; W = H = 1; kick(); });
 
+  // 셰이더는 병렬로 미리 컴파일해 둔다(KHR_parallel_shader_compile — 첫 장면에서 한꺼번에 굳지 않게)
+  await breathe();
+  if (renderer.compileAsync) { try { await renderer.compileAsync(scene, camera); } catch (e) { /* 그냥 첫 장면에서 컴파일 */ } }
   // 첫 장면은 바로 한 번 그려 둔다(관찰자 알림이 늦어도 빈 화면이 아니게)
   layout(); clock = 4; renderAt(0); reveal();
   kick();
