@@ -5,6 +5,7 @@ import { columnPostsGuide } from './columnPosts-2026-11-23';
 import { columnPostsWebsite } from './columnPosts-2026-11-23-website';
 import { columnPostsDec2026 } from './columnPosts-2026-12-07';
 import { columnPostsDec2026b } from './columnPosts-2026-12-15';
+import { columnPostsDec2026c } from './columnPosts-2026-12-16';
 
 export type FaqEntry = { question: string; answer: string };
 export type HowToStep = { name: string; text: string };
@@ -41,6 +42,7 @@ const publishedAt = '2026-06-22';
 
 export const columnPosts: ColumnPost[] = [
   // 2026-11 추가분(최신 글이 앞)
+  ...columnPostsDec2026c,
   ...columnPostsDec2026b,
   ...columnPostsDec2026,
   ...columnPostsWebsite,
@@ -116,7 +118,7 @@ export const columnPosts: ColumnPost[] = [
       '웹사이트(홈페이지) 제작을 잘하는 업체는 포트폴리오의 겉모습보다 실제 사이트, 업체가 맡은 범위, 우리 회사에 적용할 수 있는 경험으로 가려집니다. 계약 전에 확인할 10가지를 정리했습니다.',
     category: '업체 선정',
     publishedAt,
-    modifiedAt: '2026-12-15',
+    modifiedAt: '2026-12-16',
     readMinutes: 10,
     cover: cover('website-agency-selection'),
     authorId: 'representative',
@@ -133,6 +135,7 @@ export const columnPosts: ColumnPost[] = [
         <li><b>우리 회사에 적용할 수 있는지 질문합니다.</b> “우리처럼 제품이 많은 회사라면 이 사이트의 어떤 구조를 쓰시겠어요?”처럼 물어보면, 사례를 만든 이유를 설명할 수 있는 업체인지 알 수 있습니다.</li>
       </ol>
       <p>사례를 어떤 기준으로 보는지는 <a href="/column/corporate-website-case-studies">기업 웹사이트 제작 사례 3가지</a>에 브랜드·제품 소개·예약형 사이트를 예로 정리했습니다.</p>
+      <p>계약 전에 시안을 볼 수 있다면 네 번째 단계로 삼으세요. 메인 화면 한 장에서도 업체가 우리 회사의 방문자와 문의 동선을 이해했는지 드러납니다. 웹스랩은 계약 전에 메인 페이지 시안을 무료로 먼저 보여드립니다(<a href="/column/website-design-draft">홈페이지 디자인 시안 보는 법</a>).</p>
       <h2>포트폴리오에서는 결과보다 맥락을 보세요</h2>
       <p>유명 고객 로고가 많다는 사실만으로 현재 프로젝트에 적합하다고 판단하기는 어렵습니다. 비슷한 업종이나 데이터 구조를 다뤘는지, 기존 문제를 어떻게 정의했는지, 어떤 의사결정을 거쳐 결과를 만들었는지를 확인해야 합니다. 제조업 카탈로그를 만들 계획이라면 단순 기업 소개 사례보다 제품 분류, 검색, 상세 템플릿과 관리자 운영 경험이 더 중요한 증거입니다.</p>
       <h2>상담 단계에서 질문의 깊이를 확인하세요</h2>
@@ -154,6 +157,11 @@ export const columnPosts: ColumnPost[] = [
         question: '제안 시안이 마음에 들면 바로 계약해도 될까요?',
         answer:
           '시안은 중요한 판단 자료지만 수행 인력, 데이터·SEO 이전, CMS, 검수, 소스 소유권과 유지보수 조건도 함께 확인해야 합니다.',
+      },
+      {
+        question: '웹사이트 제작 잘하는 데는 어떻게 찾나요?',
+        answer:
+          '검색 순위나 광고보다 그 업체가 만든 실제 사이트를 열어 보는 것이 빠릅니다. 운영 중인 사이트를 휴대폰으로도 확인하고, 업체가 맡은 범위와 우리 회사에 적용할 방법을 물어보세요. 계약 전에 메인 시안을 보여 주는 업체라면 시안으로도 판단할 수 있습니다.',
       },
       {
         question: '유사 업종 경험이 반드시 필요한가요?',
@@ -505,7 +513,7 @@ export const columnPosts: ColumnPost[] = [
       '제조업 홈페이지(웹사이트)는 제품 분류, 사양, 인증, 적용 사례, 다운로드와 문의 흐름을 데이터 구조로 설계해야 합니다.',
     category: '제조업',
     publishedAt,
-    modifiedAt: '2026-12-07',
+    modifiedAt: '2026-12-16',
     readMinutes: 10,
     cover: cover('manufacturing-website-pages'),
     authorId: 'representative',
@@ -529,6 +537,7 @@ export const columnPosts: ColumnPost[] = [
       <h2>제조업 홈페이지 기본 페이지</h2>
       <ul><li>회사와 생산·품질 역량</li><li>제품군 목록과 검색</li><li>제품 상세와 기술 사양</li><li>산업·공정별 솔루션</li><li>적용 사례</li><li>인증과 기술 자료</li><li>대리점 또는 영업 문의</li><li>뉴스와 채용</li></ul>
       <p>SMC 코리아 카탈로그 사례처럼 제품 규모가 3,000개 이상이라면 디자인보다 분류, 템플릿과 제품 DB가 먼저입니다. 제품이 늘어나도 같은 규칙으로 운영될 수 있어야 홈페이지가 장기 자산이 됩니다.</p>
+      <p>이 구조를 맡길 업체를 고를 때 확인할 것은 <a href="/column/manufacturing-website-agency">제조업 홈페이지 제작 업체 고르는 법</a>에 따로 정리했습니다.</p>
     `,
     faqs: [
       {

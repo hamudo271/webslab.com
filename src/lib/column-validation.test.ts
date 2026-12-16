@@ -142,6 +142,9 @@ describe('published SEO column registry', () => {
     ['corporate-website-case-studies', '기업 웹사이트 제작 사례'],
     ['website-renewal-plan-template', '웹사이트 리뉴얼 기획안'],
     ['website-proposal-comparison', '웹사이트 제작 제안서 비교'],
+    // 2026-12-16 추가 2편 (columnPosts-2026-12-16.ts) — 경쟁 검색어 비교
+    ['manufacturing-website-agency', '제조업 홈페이지 제작 업체'],
+    ['website-renewal-case-studies', '웹사이트 리뉴얼 사례'],
   ]);
 
   it('publishes exactly the approved keyword articles', () => {

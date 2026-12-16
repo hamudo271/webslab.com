@@ -86,7 +86,7 @@ export const columnPostsWebsite: ColumnPost[] = [
       '기업 웹사이트는 누구에게 무엇을 보여 줄지에 따라 구성이 달라집니다. 회사소개형, 브랜드, 제품 안내, 콘텐츠, 기관·협회, 캠페인 여섯 유형과 고르는 기준을 정리했습니다.',
     category: 'B2B 전략',
     publishedAt,
-    modifiedAt: publishedAt,
+    modifiedAt: '2026-12-16',
     readMinutes: 7,
     cover: cover('corporate-website-types'),
     authorId: 'representative',
@@ -124,6 +124,18 @@ export const columnPostsWebsite: ColumnPost[] = [
         <li>나머지 유형의 요소는 메뉴 하나나 섹션 하나로 덧붙입니다.</li>
       </ol>
       <p>유형이 정해지면 메뉴와 첫 화면은 훨씬 쉽게 정해집니다. 이어서 <a href="/column/website-menu-structure">메뉴 구성하는 법</a>과 <a href="/column/website-main-page-structure">메인 페이지 구성</a>을 보시면 됩니다.</p>
+      <h2>기업 웹사이트 제작 업체에 맡길 때 확인할 것</h2>
+      <p>기업 웹사이트 제작 업체를 고를 때는 우리가 고른 유형의 사이트를 실제로 만들어 운영 중인지를 봅니다. 유형마다 업체에 확인할 것이 다릅니다.</p>
+      <div class="ws-table-scroll"><table>
+        <thead><tr><th>유형</th><th>업체에 확인할 것</th><th>참고할 글</th></tr></thead>
+        <tbody>
+          <tr><td>회사소개·B2B</td><td>제품·사양·인증을 정리한 사이트를 만든 적이 있는지, 제품을 관리자에서 직접 올릴 수 있는지</td><td><a href="/column/manufacturing-website-agency">제조업 홈페이지 제작 업체 고르는 법</a></td></tr>
+          <tr><td>브랜드·제품</td><td>신제품·영상·소식을 담당자가 직접 바꿀 수 있는지, 구매 채널로 이어지는지</td><td><a href="/column/corporate-website-case-studies">기업 웹사이트 제작 사례 3가지</a></td></tr>
+          <tr><td>예약·상담</td><td>예약·상담 버튼이 어느 화면에서든 보이는지, 업종 광고 규정을 아는지</td><td><a href="/column/hospital-website">병원 홈페이지 제작</a></td></tr>
+          <tr><td>기존 사이트 리뉴얼</td><td>기존 주소·콘텐츠를 유지하거나 옮긴 경험이 있는지</td><td><a href="/column/website-renewal-case-studies">웹사이트 리뉴얼 사례 3곳</a></td></tr>
+        </tbody>
+      </table></div>
+      <p>업체 전반을 고르는 기준은 <a href="/column/website-agency-selection">웹사이트 제작 잘하는 업체 고르는 법</a>에 정리했습니다.</p>
       <h2>상담할 때 이렇게 말하면 됩니다</h2>
       <p>“거래처 담당자가 주로 보고, 제품 사양과 인증서를 확인한 뒤 견적을 문의합니다”처럼 방문자와 행동을 한 문장으로 말하면 제작사는 유형과 범위를 바로 잡을 수 있습니다. 웹스랩은 상담 뒤에 사이트맵과 페이지 구조를 설계해 제안드리고, 계약 전에 메인 시안을 무료로 먼저 보여드립니다.</p>
     `,
@@ -132,6 +144,11 @@ export const columnPostsWebsite: ColumnPost[] = [
         question: '기업 웹사이트와 브랜드 사이트를 따로 만들어야 하나요?',
         answer:
           '회사를 찾는 사람과 제품을 찾는 사람이 뚜렷하게 다르면 나누는 편이 좋고, 겹친다면 한 사이트 안에서 메뉴로 나눠도 충분합니다. 나누면 관리할 사이트가 둘이 된다는 점도 함께 따져야 합니다.',
+      },
+      {
+        question: '기업 웹사이트 제작 업체는 어떻게 고르나요?',
+        answer:
+          '우리 회사와 같은 유형의 사이트를 만들어 지금도 운영 중인지 실제 사이트로 확인하고, 업체가 맡은 범위와 관리자에서 직접 고칠 수 있는 범위를 물어보세요. 계약 전에 시안을 볼 수 있으면 방향이 맞는지도 미리 확인할 수 있습니다.',
       },
       {
         question: '작은 회사도 유형을 정해야 하나요?',

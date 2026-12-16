@@ -29,7 +29,7 @@ export const columnGuides: ColumnGuide[] = [
   },
   {
     question: '제조업 제품과 기술자료는 어떻게 보여줄까?',
-    note: '제품 페이지 구성과 PDF 카탈로그를 웹 페이지로 옮기는 법',
-    slugs: ['manufacturing-website-pages', 'manufacturing-pdf-catalog'],
+    note: '제품 페이지 구성 → PDF 카탈로그 옮기기 → 맡길 업체 고르기',
+    slugs: ['manufacturing-website-pages', 'manufacturing-pdf-catalog', 'manufacturing-website-agency'],
   },
 ];
