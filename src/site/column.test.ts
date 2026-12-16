@@ -95,3 +95,31 @@ describe('칼럼 상세', () => {
     expect(html).not.toContain('수정 <time'); // 발행일과 같으면 수정일 생략
   });
 });
+
+describe('labelTableCells — 좁은 화면 표 카드(2026-12-16)', () => {
+  it('머리줄이 있는 표의 칸마다 칸 이름을 붙이고 ws-cards를 단다', async () => {
+    const { labelTableCells } = await import('./column');
+    const html = labelTableCells(
+      '<p>앞</p><table><thead><tr><th>항목</th><th>적을 <b>내용</b></th></tr></thead><tbody><tr><td>1. 문제</td><td>세 가지</td></tr></tbody></table>',
+    );
+    expect(html).toContain('<table class="ws-cards">');
+    expect(html).toContain('<td data-label="항목">1. 문제</td>');
+    expect(html).toContain('<td data-label="적을 내용">세 가지</td>');
+    expect(html.startsWith('<p>앞</p>')).toBe(true);
+  });
+  it('머리줄이 없는 표는 그대로 둔다', async () => {
+    const { labelTableCells } = await import('./column');
+    const html = '<table><tbody><tr><td>a</td><td>b</td></tr></tbody></table>';
+    expect(labelTableCells(html)).toBe(html);
+  });
+  it('정적 칼럼의 모든 표가 카드용 칸 이름을 받는다', async () => {
+    const { labelTableCells } = await import('./column');
+    const { columnPosts } = await import('@/data/columnPosts');
+    for (const post of columnPosts) {
+      const out = labelTableCells(post.body);
+      const tables = out.match(/<table\b[^>]*>/g) ?? [];
+      for (const t of tables) expect(t, post.slug).toContain('ws-cards');
+      expect(out, post.slug).not.toMatch(/<tbody[\s\S]*?<td(?![^>]*data-label)[^>]*>[\s\S]*?<\/tbody>/);
+    }
+  });
+});

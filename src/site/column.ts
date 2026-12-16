@@ -21,6 +21,33 @@ export function columnGroupOf(category: string): string {
   return COLUMN_GROUPS.find((g) => g.categories.includes(category))?.name ?? '제작·리뉴얼';
 }
 
+/**
+ * 본문 표에 칸 이름을 붙인다(2026-12-16 가독성). 머리줄(thead th)이 있는 표만 `ws-cards`를 달고
+ * 각 칸(td)에 `data-label="머리 글자"`를 넣는다 — 좁은 화면(≤768px)에서 ws-site.css가 표를 줄마다 카드로 세워
+ * 오른쪽 칸이 화면 밖으로 밀려 안 보이던 문제를 없앤다. 넓은 화면은 표 그대로.
+ */
+export function labelTableCells(html: string): string {
+  return html.replace(/<table\b([^>]*)>([\s\S]*?)<\/table>/gi, (whole, attrs: string, inner: string) => {
+    const head = inner.match(/<thead\b[^>]*>([\s\S]*?)<\/thead>/i)?.[1];
+    if (!head) return whole;
+    const labels = [...head.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) =>
+      e(m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()),
+    );
+    if (labels.length < 2) return whole;
+    const body = inner.replace(/<tbody\b[^>]*>[\s\S]*?<\/tbody>/gi, (tbody) =>
+      tbody.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi, (tr) => {
+        let i = 0;
+        return tr.replace(/<td\b(?![^>]*data-label)([^>]*)>/gi, (_m, rest: string) => {
+          const label = labels[i++];
+          return label ? `<td data-label="${label}"${rest}>` : `<td${rest}>`;
+        });
+      }),
+    );
+    const cls = /\bclass="/.test(attrs) ? attrs.replace(/\bclass="/, 'class="ws-cards ') : `${attrs} class="ws-cards"`;
+    return `<table${cls}>${body}</table>`;
+  });
+}
+
 const seoulDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' });
 
 /** ISO(날짜 또는 일시) → YYYY-MM-DD (한국 시간) */
@@ -205,7 +232,7 @@ ${a.faqs
 </header>
 ${a.cover ? `<figure class="ws-article__cover">${coverImg(a.cover, a.title)}</figure>` : ''}
 ${summary}
-<div class="ws-prose">${a.bodyHtml}</div>
+<div class="ws-prose">${labelTableCells(a.bodyHtml)}</div>
 ${faqs}
 <aside class="ws-article__author" aria-label="글쓴이">
 <p class="ws-article__author-name">${e(a.author.name)}<span>${e(a.author.role)}</span></p>

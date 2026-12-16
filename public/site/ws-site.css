@@ -126,26 +126,35 @@
 .ws-article__answer { color: var(--ws-ink) !important; font-weight: 600; }
 .ws-article__answer b { margin-right: 8px; color: var(--ws-blue); }
 
-/* 본문 타이포 (칼럼 본문 · 약관 공용) */
-.ws-prose { margin-top: 44px; color: #333; font-size: 17px; line-height: 1.85; letter-spacing: -.015em; word-break: keep-all; overflow-wrap: anywhere; }
+/* 본문 타이포 (칼럼 본문 · 약관 공용) — 2026-12-16 가독성 정리.
+   문단 사이(26px)를 줄 간격보다 넉넉히 벌려 문단이 덩어리로 읽히게, 소제목 위는 아래보다 3배 넓게(섹션이 끊어져 보이게),
+   목록 항목 사이도 벌렸다. 표는 회색 머리줄·둥근 틀로, 좁은 화면에서는 줄마다 카드(아래 미디어 쿼리). */
+.ws-prose { margin-top: 48px; color: #333; font-size: 17px; line-height: 1.8; letter-spacing: -.012em; word-break: keep-all; overflow-wrap: anywhere; }
 .ws-prose > :first-child { margin-top: 0; }
-.ws-prose h2 { margin: 56px 0 16px; color: var(--ws-ink); font-size: clamp(22px, 2.2vw, 26px); font-weight: 700; line-height: 1.4; letter-spacing: -.03em; }
-.ws-prose h3 { margin: 36px 0 12px; color: var(--ws-ink); font-size: 19px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; }
-.ws-prose p { margin: 0 0 18px; }
-.ws-prose ul, .ws-prose ol { margin: 0 0 22px; padding-left: 1.3em; }
+.ws-prose h2 { margin: 72px 0 20px; color: var(--ws-ink); font-size: clamp(23px, 2.3vw, 28px); font-weight: 700; line-height: 1.4; letter-spacing: -.03em; text-wrap: balance; }
+.ws-prose h3 { margin: 44px 0 12px; color: var(--ws-ink); font-size: 20px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; }
+.ws-prose h2 + h3 { margin-top: 28px; }
+.ws-prose p { margin: 0 0 26px; }
+.ws-prose ul, .ws-prose ol { margin: 0 0 30px; padding-left: 1.3em; }
 .ws-prose ul { list-style: disc; }
 .ws-prose ol { list-style: decimal; }
-.ws-prose li { margin: 6px 0; padding-left: 2px; }
-.ws-prose li::marker { color: var(--ws-gray); }
+.ws-prose li { margin: 0 0 12px; padding-left: 4px; }
+.ws-prose li:last-child { margin-bottom: 0; }
+.ws-prose li::marker { color: var(--ws-blue); font-weight: 700; }
 .ws-prose strong, .ws-prose b { color: var(--ws-ink); font-weight: 700; }
-.ws-prose a { color: var(--ws-blue); text-decoration: underline; text-underline-offset: 3px; }
-.ws-prose blockquote { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 2px solid #c8c8c8; color: var(--ws-body); }
-.ws-prose img { display: block; max-width: 100%; height: auto; margin: 28px auto; border-radius: 12px; }
-.ws-prose table { width: 100%; margin: 24px 0; border-collapse: collapse; font-size: 15px; }
-.ws-prose th, .ws-prose td { padding: 10px 12px; border-bottom: 1px solid var(--ws-line); text-align: left; vertical-align: top; }
-.ws-prose th { color: var(--ws-ink); font-weight: 700; border-bottom-color: var(--ws-ink); }
-/* 열이 많은 비교표 — 좁은 화면에서는 글자를 쪼개지 않고 옆으로 민다 */
-.ws-prose .ws-table-scroll { margin: 24px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ws-prose a { color: var(--ws-blue); text-decoration: underline; text-decoration-color: rgba(49, 130, 246, .35); text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-decoration-color .15s ease; }
+.ws-prose a:hover { text-decoration-color: currentColor; }
+.ws-prose ::selection { background: rgba(49, 130, 246, .18); }
+.ws-prose blockquote { margin: 28px 0; padding: 2px 0 2px 18px; border-left: 1px solid #c8c8c8; color: var(--ws-body); }
+.ws-prose img { display: block; max-width: 100%; height: auto; margin: 32px auto; border-radius: 12px; }
+.ws-prose table { width: 100%; margin: 32px 0; border: 1px solid var(--ws-line); border-radius: 16px; border-collapse: separate; border-spacing: 0; overflow: hidden; font-size: 15px; line-height: 1.65; font-variant-numeric: tabular-nums; }
+.ws-prose th, .ws-prose td { padding: 14px 16px; border-bottom: 1px solid var(--ws-line); text-align: left; vertical-align: top; }
+.ws-prose tr:last-child > td { border-bottom: 0; }
+.ws-prose th { background: var(--ws-fill); color: var(--ws-body); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.ws-prose td:first-child { min-width: 7.5em; color: var(--ws-ink); font-weight: 600; }
+.ws-prose th, .ws-prose td { overflow-wrap: normal; }
+/* 열이 많은 비교표 — 태블릿 폭에서는 글자를 쪼개지 않고 옆으로 민다(폰은 카드로 바뀐다) */
+.ws-prose .ws-table-scroll { margin: 32px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 16px; }
 .ws-prose .ws-table-scroll table { min-width: 720px; margin: 0; }
 .ws-prose code { padding: 2px 6px; border-radius: 6px; background: var(--ws-fill); font-size: .9em; }
 .ws-prose pre { overflow-x: auto; padding: 18px; border-radius: 12px; background: #111; color: #eee; font-size: 14px; }
@@ -204,7 +213,22 @@
 @media (max-width: 768px) {
   .ws-article, .ws-doc { padding-left: 20px; padding-right: 20px; }
   .ws-article__lead { font-size: 16.5px; }
-  .ws-prose { font-size: 16px; line-height: 1.8; }
+  .ws-prose { font-size: 16.5px; line-height: 1.8; }
+  .ws-prose h2 { margin-top: 56px; }
+  .ws-prose p { margin-bottom: 24px; }
+  /* 표 → 줄마다 카드. 칸 이름(data-label)은 column.ts labelTableCells가 붙인다 */
+  .ws-prose .ws-table-scroll { overflow: visible; border-radius: 0; }
+  .ws-prose .ws-table-scroll table.ws-cards { min-width: 0; }
+  .ws-prose table.ws-cards, .ws-prose table.ws-cards tbody, .ws-prose table.ws-cards tr, .ws-prose table.ws-cards td { display: block; width: 100%; }
+  .ws-prose table.ws-cards { border: 0; border-radius: 0; overflow: visible; }
+  .ws-prose table.ws-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ws-prose table.ws-cards tr { margin: 0 0 12px; padding: 18px 20px; border-radius: 16px; background: var(--ws-fill); }
+  .ws-prose table.ws-cards tr:last-child { margin-bottom: 0; }
+  .ws-prose table.ws-cards td { min-width: 0; padding: 0; border: 0; color: #333; font-size: 15px; line-height: 1.6; }
+  .ws-prose table.ws-cards td + td { margin-top: 12px; }
+  .ws-prose table.ws-cards td::before { content: attr(data-label); display: block; margin-bottom: 2px; color: #6b6b6b; font-size: 13px; font-weight: 600; letter-spacing: -.01em; }
+  .ws-prose table.ws-cards td:first-child { color: var(--ws-ink); font-size: 16.5px; font-weight: 700; line-height: 1.5; }
+  .ws-prose table.ws-cards td:first-child::before { display: none; }
   .ws-article__summary, .ws-article__author { padding: 20px; }
   .ws-btn { height: 48px; padding: 0 20px; font-size: 15px; }
 }
