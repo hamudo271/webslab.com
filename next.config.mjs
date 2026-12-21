@@ -20,7 +20,7 @@ const nextConfig = {
   // CSS·JS는 ?v=로 버전이 바뀌고, 이미지·폰트는 거의 바뀌지 않는다. 30일 + 만료 뒤 1주는 옛 사본을 쓰며 갱신.
   async headers() {
     const value = 'public, max-age=2592000, stale-while-revalidate=604800';
-    const cache = ['/assets/:path*', '/wp-content/:path*', '/wp-includes/:path*', '/images/:path*', '/fonts/:path*', '/og/:path*', '/site/:path*'].map(
+    const cache = ['/assets/:path*', '/images/:path*', '/fonts/:path*', '/og/:path*', '/site/:path*'].map(
       (source) => ({ source, headers: [{ key: 'Cache-Control', value }] }),
     );
     // 기본 보안 헤더(전 경로) — 화면 동작은 그대로. HSTS는 하위 도메인을 묶지 않는다(includeSubDomains 없음).
@@ -33,15 +33,25 @@ const nextConfig = {
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
-        // 스크립트·이미지·사례 뷰어 iframe에는 손대지 않는 지시어만: 남의 사이트가 우리를 iframe으로 못 덮고(frame-ancestors),
-        // 주입된 <base>로 상대 경로를 가로채지 못하고, 플러그인 객체(<object>·<embed>)를 못 띄운다.
-        { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },      ],
+      ],
     };
-    return [security, ...cache];
+    // CSP — 남의 사이트가 우리를 iframe으로 못 덮고(frame-ancestors), 주입된 <base>로 상대 경로를 가로채지 못하고,
+    // 플러그인 객체(<object>·<embed>)를 못 띄운다. 관리자(React)·API 응답용이다.
+    // 공개 페이지(HTML)는 응답마다 script-src(인라인 해시 + 허용 주소)까지 넣은 CSP를 스스로 낸다(src/site/render.ts htmlResponse).
+    // 여기서 전 경로에 걸면 같은 이름의 헤더라 그 값을 덮어쓴다 — 그래서 경로를 나눠 둔다.
+    const csp = ['/admin/:path*', '/api/:path*'].map((source) => ({
+      source,
+      headers: [{ key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" }],
+    }));
+    return [security, ...csp, ...cache];
   },
   // 예전 사이트 주소 301 (Search Console 404 정리) — 목록은 src/config/legacy-redirects.mjs
   async redirects() {
-    return LEGACY_REDIRECTS.map((r) => ({ ...r, statusCode: 301 }));
+    return [
+      ...LEGACY_REDIRECTS.map((r) => ({ ...r, statusCode: 301 })),
+      // 2026-12-21 자산 폴더 정리 전 주소(검색엔진 이미지 색인·남의 사이트 링크에 남아 있다) → 지금 위치
+      { source: '/wp-content/themes/Unwebs/assets/:kind(images|fonts)/:path*', destination: '/assets/base/:kind/:path*', statusCode: 301 },
+    ];
   },
   experimental: {
     optimizePackageImports: ['lucide-react'],

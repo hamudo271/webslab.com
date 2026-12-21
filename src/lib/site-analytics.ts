@@ -69,3 +69,20 @@ export function analyticsBodyStart(): string {
   if (!analytics.gtm.enabled) return '';
   return `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(analytics.gtm.id)}" height="0" width="0" style="display:none;visibility:hidden" title="gtm"></iframe></noscript>`;
 }
+
+/** CSP script-src에 허용할 분석 스크립트 주소 — 켜진 도구 것만. Cloudflare 웹 분석 비콘은 엣지가 넣어 주므로 항상 둔다.
+ *  네이버 애널리틱스(wcslog.js)는 ssl.pstatic.net의 보조 스크립트를 한 번 더 받는다(2026-12-21 실서버 확인). */
+export function analyticsScriptSources(): string[] {
+  const out = ['https://static.cloudflareinsights.com'];
+  if (analytics.gtm.enabled || analytics.ga4.enabled) out.push('https://*.googletagmanager.com');
+  if (analytics.naver.enabled) out.push('https://wcs.pstatic.net', 'https://ssl.pstatic.net', 'https://wcs.naver.net');
+  if (analytics.clarity.enabled) out.push('https://www.clarity.ms', 'https://*.clarity.ms');
+  if (analytics.metaPixel.enabled) out.push('https://connect.facebook.net');
+  if (analytics.kakaoPixel.enabled) out.push('https://t1.daumcdn.net');
+  return out;
+}
+
+/** 태그 관리자(GTM)는 관리 화면에서 만든 태그를 인라인 스크립트로 끼워 넣는다 — 해시 방식 CSP와 같이 쓸 수 없다. */
+export function analyticsInjectsInline(): boolean {
+  return analytics.gtm.enabled;
+}

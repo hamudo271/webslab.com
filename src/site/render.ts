@@ -15,17 +15,30 @@ import {
   webPageJsonLd,
   websiteJsonLd,
 } from '@/lib/jsonld';
-import { readMeta, readTitle, renderHeadMeta, replaceMain, toProductionHtml } from '@/lib/site-html';
-import { analyticsBodyStart, analyticsHead } from '@/lib/site-analytics';
+import { contentSecurityPolicy, readMeta, readTitle, renderHeadMeta, replaceMain, toProductionHtml } from '@/lib/site-html';
+import { analyticsBodyStart, analyticsHead, analyticsInjectsInline, analyticsScriptSources } from '@/lib/site-analytics';
 import { getSitePage, SHELL_HTML, type Crumb, type SitePage } from './registry';
 
 /** 기본 공유 이미지 (scripts/build_column_og.py가 회사소개서 표지 스타일로 생성) */
 const DEFAULT_OG = { path: siteConfig.defaultOgImage, width: 1200, height: 630 };
 
+/** 글자 쪼개기 라이브러리(Splitting)를 받는 CDN — 페이지가 쓰는 외부 스크립트는 이것과 분석 도구뿐이다 */
+const SCRIPT_CDN = 'https://cdn.jsdelivr.net';
+
 const versions = new Map<string, string>();
 const contents = new Map<string, string>();
 
+/** 운영 레이어 파일(폼 연결 JS·운영 CSS·영상 재생 JS). 원본은 src/site/layer, 내보내는 것은 그 압축본인 public/site
+ *  (scripts/build-layer.mjs — pnpm build가 먼저 돌린다). 개발 서버는 원본을 매번 새로 읽어, 고치면 바로 보인다. */
+const DEV = process.env.NODE_ENV === 'development';
 function readSiteAsset(file: string): string {
+  if (DEV) {
+    try {
+      return fs.readFileSync(path.join(process.cwd(), 'src/site/layer', file), 'utf8');
+    } catch {
+      /* 레이어 원본이 아닌 파일(public/site에만 있는 것)은 아래로 */
+    }
+  }
   let s = contents.get(file);
   if (s === undefined) {
     try {
@@ -163,6 +176,9 @@ export function htmlResponse(html: string, status = 200, edgeSeconds = 600): Res
     status,
     headers: {
       'content-type': 'text/html; charset=utf-8',
+      // 공개 페이지 전용 CSP — 이 응답에 든 인라인 스크립트의 해시와 허용한 외부 주소만 실행된다.
+      // (next.config.mjs의 기본 CSP는 관리자·API 등 나머지 경로용. 같은 헤더라 이 값이 그것을 대신한다)
+      'content-security-policy': contentSecurityPolicy(html, [SCRIPT_CDN, ...analyticsScriptSources()], analyticsInjectsInline()),
       ...(status === 200
         ? { 'cache-control': `public, max-age=0, s-maxage=${edgeSeconds}, stale-while-revalidate=86400`, 'cdn-cache-control': `max-age=${edgeSeconds}` }
         : { 'cache-control': 'no-store' }),

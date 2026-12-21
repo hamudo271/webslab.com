@@ -2,9 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { brand } from '@/config/brand';
+import crypto from 'node:crypto';
 import {
+  contentSecurityPolicy,
   extractFaqs,
   FOREIGN_TRACKING_MARKERS,
+  inlineScriptHashes,
   normalizeLinks,
   clampDescription,
   normalizePagePath,
@@ -65,7 +68,7 @@ describe('리뉴얼 페이지 운영 변환 (src/site/pages 전체)', () => {
     expect(html).not.toContain('wp-block-library-inline-css');
     expect(html).not.toContain('unpkg.com');
     // jQuery·게시판·시안 문의 스크립트는 운영에서 빠진다(URL 추가는 ws-forms.js, 파일 위젯은 main.js)
-    expect(html).not.toMatch(/jquery(?:-migrate)?\.min\.js|uw-board\.js|uw-inquiry\.js|uw-(?:board|inquiry)-js-extra/);
+    expect(html).not.toMatch(/jquery(?:-migrate)?\.min\.js|wf-board\.js|wf-inquiry\.js|wf-(?:board|inquiry)-js-extra/);
     // 아이콘 폰트는 부분집합(public/site/xeicon-sub.woff2 + ws-site.css) — jsDelivr XEIcon 링크 없음
     expect(html).not.toContain('XEIcon');
     // 한글 폰트는 가변판 사본(public/site) — 정적판(굵기 7종) 링크 없음
@@ -106,11 +109,11 @@ describe('리뉴얼 페이지 운영 변환 (src/site/pages 전체)', () => {
     const careers = produce(pages.find((p) => p.name === 'careers.html')!.raw);
     expect(careers).toMatch(/<section data-ws-live[^>]*class="mx-hero/);
     expect((careers.match(/data-ws-live/g) ?? []).length).toBeGreaterThanOrEqual(2);
-    expect(fs.readFileSync(path.join(__dirname, '../../public/site/ws-site.css'), 'utf8')).toContain('[data-ws-live]:not(.ws-on)');
+    expect(fs.readFileSync(path.join(__dirname, '../site/layer/ws-site.css'), 'utf8')).toContain('[data-ws-live]:not(.ws-on)');
   });
 
   it('아이콘 폰트 부분집합이 페이지가 쓰는 xi-* 글리프를 전부 담는다', () => {
-    const site = fs.readFileSync(path.join(__dirname, '../../public/site/ws-site.css'), 'utf8');
+    const site = fs.readFileSync(path.join(__dirname, '../site/layer/ws-site.css'), 'utf8');
     expect(site).toContain('font-family:xeicon');
     expect(fs.existsSync(path.join(__dirname, '../../public/site/xeicon-sub.woff2'))).toBe(true);
     const used = new Set<string>();
@@ -182,7 +185,7 @@ describe('리뉴얼 페이지 운영 변환 (src/site/pages 전체)', () => {
     expect(form).toContain('채용 전형 진행과 결과 안내');
     expect(form.match(/name="position"/g)).toHaveLength(4);
     expect(form).toContain('type="file"');
-    const forms = fs.readFileSync(path.join(__dirname, '../../public/site/ws-forms.js'), 'utf8');
+    const forms = fs.readFileSync(path.join(__dirname, '../site/layer/ws-forms.js'), 'utf8');
     const career = forms.slice(forms.indexOf('function submitCareer'), forms.indexOf('/* ---------- 유지보수 신청'));
     expect(career).not.toContain("track(");
     expect(career).toContain('career_apply_submit');
@@ -190,7 +193,7 @@ describe('리뉴얼 페이지 운영 변환 (src/site/pages 전체)', () => {
 
   it('메인 간편문의 모달은 실제 수집·이용 안내를 보여준다', () => {
     const html = produce(pages.find((p) => p.name === 'home.html')!.raw);
-    const modal = html.match(/<div class="uw-qi-modal__body">[\s\S]*?<\/div>/)![0];
+    const modal = html.match(/<div class="wf-qi-modal__body">[\s\S]*?<\/div>/)![0];
     expect(modal).toContain('수집 항목');
     expect(modal).toContain('이름, 연락처, 상담 분야');
   });
@@ -311,3 +314,96 @@ describe('첫 화면 나타나기 연출(2026-12-15)', () => {
     }
   });
 });
+
+// 구조 정리(2026-12-21) — 시안이 만들어진 도구(워드프레스 테마)의 흔적이 운영 HTML·내보내는 파일에 남지 않아야 한다.
+// 정리는 동기화(scripts/sync-renewal.mjs)가 하고, 여기서는 결과만 검사한다.
+describe('구조: 시안 도구의 흔적이 없다', () => {
+  const TRACE =
+    /unwebs|wp-content|wp-includes|wp-admin|wp-json|admin-ajax|wp-theme|wp-singular|wp-block|wp--preset|page-id-\d|page-template|\?ver=\d|-js-extra|(?<![A-Za-z0-9_])uw[-_A-Z]|(?<![A-Za-z0-9])UW_/i;
+
+  it.each(pages)('$name — 경로·클래스·스크립트 id·이름 머리글자', ({ raw }) => {
+    const html = produce(raw);
+    const hit = html.match(TRACE);
+    expect(hit && html.slice(Math.max(0, hit.index! - 60), hit.index! + 60)).toBeNull();
+  });
+
+  it.each(pages)('$name — 로컬 스크립트는 묶음 둘 이하(공통 + 페이지), 속성 핸들러(on…="") 없음', ({ raw }) => {
+    const html = produce(raw);
+    const local = [...html.matchAll(/<script\b[^>]*\bsrc="(\/[^"]+)"/g)].map((m) => m[1]);
+    expect(local.length).toBeGreaterThan(0);
+    expect(local.length).toBeLessThanOrEqual(2);
+    for (const src of local) {
+      expect(src).toMatch(/^\/assets\/bundle\/[0-9a-f]{12}\.js$/);
+      expect(fs.existsSync(path.join(process.cwd(), 'public', src)), src).toBe(true);
+    }
+    // 속성에 적은 스크립트는 CSP(script-src)가 막는다 — 스크립트·스타일 블록 밖에 on…=""가 없어야 한다
+    const markup = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+    expect(markup.match(/<[a-z][^>]*\son[a-z]+\s*=/i)).toBeNull();
+    expect(markup).not.toMatch(/href\s*=\s*["']?\s*javascript:/i);
+  });
+
+  it('내보내는 폴더에 시안 도구의 폴더·파일 이름이 없다', () => {
+    const pub = path.join(process.cwd(), 'public');
+    expect(fs.existsSync(path.join(pub, 'wp-content'))).toBe(false);
+    expect(fs.existsSync(path.join(pub, 'wp-includes'))).toBe(false);
+    const walk = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+    const files = walk(path.join(pub, 'assets')).concat(walk(path.join(pub, 'site')));
+    expect(files.filter((f) => /unwebs|(?<![A-Za-z0-9])uw[-_]|wp-/i.test(path.relative(pub, f)))).toEqual([]);
+    // 묶음·운영 레이어(글자 파일) 안에도 없다. three 묶음은 남의 라이브러리라 뺀다.
+    for (const f of files.filter((x) => /\.(css|js|svg)$/.test(x) && !/philosophy-globe/.test(x))) {
+      const hit = fs.readFileSync(f, 'utf8').match(/unwebs|wp-content|wp-includes|wp-admin|admin-ajax|wordpress/i);
+      expect(hit && `${path.relative(pub, f)}: ${hit[0]}`).toBeNull();
+    }
+  });
+});
+
+describe('견적 폼의 선택 칸', () => {
+  it('기존 홈페이지·참고 사이트·마감·첨부는 필수 표시와 required가 없다', () => {
+    const html = produce(pages.find((p) => p.name === 'contact.html')!.raw);
+    for (const id of ['field_current_site', 'field_ref_urls', 'field_deadline', 'field_attachment']) {
+      const block = html.match(new RegExp(`<fieldset class="wf-inquiry-field\\b[^"]*"[^>]*data-field-id="${id}"[\\s\\S]*?</fieldset>`))?.[0];
+      expect(block, id).toBeTruthy();
+      expect(block, id).not.toContain('wf-inquiry-field--required');
+      expect(block, id).not.toMatch(/\srequired(?:="")?(?=[\s>])/);
+    }
+    // 필수 칸은 그대로
+    expect(html).toMatch(/<fieldset class="wf-inquiry-field\b[^"]*wf-inquiry-field--required[^"]*"[^>]*data-field-id="field_company"/);
+  });
+});
+
+describe('CSP script-src', () => {
+  const sha = (code: string) => `'sha256-${crypto.createHash('sha256').update(code, 'utf8').digest('base64')}'`;
+  const doc =
+    '<head><script>var a=1;</script><script type="application/ld+json">{"a":1}</script>' +
+    '<script type="speculationrules">{"prefetch":[]}</script><script src="/x.js" defer></script></head><body><script id="k">go()</script></body>';
+
+  it('인라인 스크립트와 speculationrules를 해시한다(JSON-LD·외부 파일 제외)', () => {
+    expect(inlineScriptHashes(doc)).toEqual([sha('var a=1;'), sha('{"prefetch":[]}'), sha('go()')]);
+  });
+
+  it('해시 + 허용 주소만, unsafe-inline 없이. 기존 지시어(frame-ancestors 등)도 함께 낸다', () => {
+    const csp = contentSecurityPolicy(doc, ['https://cdn.example']);
+    expect(csp).toContain(`script-src 'self' 'inline-speculation-rules' ${sha('var a=1;')} ${sha('{"prefetch":[]}')} ${sha('go()')} https://cdn.example`);
+    expect(csp).not.toContain('unsafe-inline');
+    expect(csp).not.toContain('unsafe-eval');
+    expect(csp).toContain("frame-ancestors 'self'");
+    expect(csp).toContain("base-uri 'self'");
+    expect(csp).toContain("object-src 'none'");
+  });
+
+  it('태그 관리자를 쓸 때만 unsafe-inline(해시 없음)', () => {
+    const csp = contentSecurityPolicy(doc, [], true);
+    expect(csp).toContain("'unsafe-inline'");
+    expect(csp).not.toContain('sha256-');
+  });
+
+  it.each(pages)('$name — 인라인 스크립트가 모두 해시에 들어간다', ({ raw }) => {
+    const html = toProductionHtml(raw, { headStart: '<script>window.x=1</script>', headEnd: '' });
+    const csp = contentSecurityPolicy(html, []);
+    for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*\btype="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)) {
+      expect(csp).toContain(sha(m[1]));
+    }
+  });
+});
+

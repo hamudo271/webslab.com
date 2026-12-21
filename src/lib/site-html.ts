@@ -6,6 +6,7 @@
 //  - 문의 폼의 "미리보기 전용" 처리
 // 원본 폴더는 건드리지 않고 여기서 일괄 변환한다 → 원본을 다시 동기화해도 결과가 같다.
 
+import crypto from 'node:crypto';
 import { brand } from '@/config/brand';
 
 export function escapeHtml(s: string): string {
@@ -65,9 +66,7 @@ export function stripPreviewHead(html: string): string {
     .replace(/<meta\s+property="(?:og|article):[^"]*"[^>]*>\s*/gi, '')
     .replace(/<meta\s+name="twitter:[^"]*"[^>]*>\s*/gi, '')
     .replace(/<meta\s+name="(?:naver|google)-site-verification"[^>]*>\s*/gi, '')
-    .replace(/<meta\s+name="webslab-[^"]*"[^>]*>\s*/gi, '')
-    .replace(/<link\s+rel=["']https:\/\/api\.w\.org\/["'][^>]*>\s*/gi, '')
-    .replace(/<link\b[^>]*(?:wp-json|xmlrpc|oembed)[^>]*>\s*/gi, '');
+    .replace(/<meta\s+name="webslab-[^"]*"[^>]*>\s*/gi, '');
   return removeTrackingScripts(cleaned + rest);
 }
 
@@ -256,7 +255,7 @@ export const PREVIEW_COPY: [from: string, to: string][] = [
 ];
 
 /** 시안 모달 본문(미리보기 안내) → 실제 수집·이용 동의 안내 */
-const QUICK_MODAL_BODY = /<div class="uw-qi-modal__body">[\s\S]*?<\/div>/;
+const QUICK_MODAL_BODY = /<div class="wf-qi-modal__body">[\s\S]*?<\/div>/;
 const PROJECT_MODAL_BODY = /<div class="main-contact-modal-body">[\s\S]*?<\/div>/g;
 /** 유지보수 완료 안내 문단(메일 앱 안내) */
 const MX_DONE_P = /(<strong>신청이 접수되었어요<\/strong>\s*)<p>[\s\S]*?<\/p>/;
@@ -282,7 +281,7 @@ export function privacyNotice(kind: 'project' | 'quick' | 'maintenance'): string
 export function replacePreviewCopy(html: string): string {
   let out = html;
   for (const [from, to] of PREVIEW_COPY) out = out.split(from).join(to);
-  out = out.replace(QUICK_MODAL_BODY, `<div class="uw-qi-modal__body">${privacyNotice('quick')}</div>`);
+  out = out.replace(QUICK_MODAL_BODY, `<div class="wf-qi-modal__body">${privacyNotice('quick')}</div>`);
   out = out.replace(PROJECT_MODAL_BODY, `<div class="main-contact-modal-body">${privacyNotice('project')}</div>`);
   out = out.replace(
     MX_DONE_P,
@@ -309,14 +308,14 @@ const AGREE_BLOCK = /<div class="main-contact-agree">[\s\S]*?<\/button>\s*<\/div
 const AGREE_PROJECT = `<div class="main-contact-agree ws-consent">
   <label class="ws-agree"><input type="checkbox" name="privacy_agree" value="1" class="ws-agree__input" required><span class="main-contact-agree-check ws-agree__box" aria-hidden="true"><i class="xi-check"></i></span><span class="ws-agree__text"><span class="main-contact-agree-required">[필수]</span> 개인정보 수집·이용에 동의합니다</span></label>
   <button type="button" class="main-contact-agree-btn" id="cmContactAgreeBtn" aria-haspopup="dialog">내용 보기 <i class="xi-angle-right-min" aria-hidden="true"></i></button>
-  <span class="uw-inquiry-field-error ws-consent__error" role="alert" aria-live="polite"></span>
+  <span class="wf-inquiry-field-error ws-consent__error" role="alert" aria-live="polite"></span>
 </div>`;
 
 /** 동의 블록이 없는 견적 폼(시안 구조가 바뀐 경우)용 대체 */
 const CONSENT_PROJECT = `<div class="ws-consent">
   <label class="ws-agree"><input type="checkbox" name="privacy_agree" value="1" class="ws-agree__input" required><span class="ws-agree__box" aria-hidden="true"></span><span class="ws-agree__text"><em>[필수]</em> 개인정보 수집·이용에 동의합니다</span></label>
   <a class="ws-consent__link" href="/privacy-policy" target="_blank" rel="noopener">내용 보기</a>
-  <span class="uw-inquiry-field-error ws-consent__error" role="alert" aria-live="polite"></span>
+  <span class="wf-inquiry-field-error ws-consent__error" role="alert" aria-live="polite"></span>
 </div>`;
 
 const CONSENT_MAINTENANCE = `<div class="ws-consent ws-consent--mx">
@@ -328,14 +327,14 @@ const CONSENT_MAINTENANCE = `<div class="ws-consent ws-consent--mx">
 /** 문의 폼 운영화: 선택 항목 완화 + 개인정보 동의 체크 추가 */
 export function prepareForms(html: string): string {
   let out = html.replace(
-    /<fieldset class="uw-inquiry-field\b[^"]*"[^>]*data-field-id="([^"]+)"[\s\S]*?<\/fieldset>/g,
+    /<fieldset class="wf-inquiry-field\b[^"]*"[^>]*data-field-id="([^"]+)"[\s\S]*?<\/fieldset>/g,
     (block, id: string) => {
       if (!OPTIONAL_PROJECT_FIELDS.includes(id)) return block;
       return block
-        .replace(/\suw-inquiry-field--required/g, '')
+        .replace(/\swf-inquiry-field--required/g, '')
         .replace(/\srequired(?:="")?(?=[\s>])/g, '')
         .replace(
-          /<abbr class="uw-inquiry-field-required"[^>]*>\*<\/abbr>/g,
+          /<abbr class="wf-inquiry-field-required"[^>]*>\*<\/abbr>/g,
           '<span class="ws-optional">선택</span>',
         );
     },
@@ -344,7 +343,7 @@ export function prepareForms(html: string): string {
   out = out.replace(AGREE_BLOCK, AGREE_PROJECT);
   if (!out.includes('name="privacy_agree" value="1" class="ws-agree__input"')) {
     out = out.replace(
-      /(<form\b[^>]*class="uw-inquiry-form[\s\S]*?)(<div class="uw-inquiry-actions)/g,
+      /(<form\b[^>]*class="wf-inquiry-form[\s\S]*?)(<div class="wf-inquiry-actions)/g,
       (_m, before: string, actions: string) => `${before}${CONSENT_PROJECT}\n${actions}`,
     );
   }
@@ -451,16 +450,10 @@ function textOf(fragment: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// 속도 — 시안에 딸려 온 WordPress 군더더기와 렌더를 막는 스크립트 정리 (2026-11-05 Lighthouse 기준)
+// 속도 — 렌더를 막는 스크립트·폰트 정리 (2026-11-05 Lighthouse 기준)
+// 시안 도구의 군더더기(블록 편집기 스타일·jQuery·설정 조각)와 JS 묶기는 동기화(scripts/sync-renewal.mjs)가 맡는다.
 // ---------------------------------------------------------------------------
 
-/** 블록 에디터용 인라인 스타일 — 리뉴얼 페이지는 wp-block·has-* 클래스를 쓰지 않는다(페이지당 약 14KB) */
-const UNUSED_WP_STYLES = [
-  'wp-img-auto-sizes-contain-inline-css',
-  'wp-block-library-inline-css',
-  'classic-theme-styles-inline-css',
-  'global-styles-inline-css',
-];
 /** 버전 없는 unpkg 주소는 302를 한 번 거친다 — 버전을 고정한 jsDelivr(이미 preconnect)로 */
 const SPLITTING_SRC = 'https://cdn.jsdelivr.net/npm/splitting@1.1.0/dist/splitting.min.js';
 /** 파일 이름에 버전을 넣어 30일 캐시와 충돌하지 않는다(폰트를 올리면 새 이름으로) */
@@ -472,28 +465,12 @@ const FAVICON_LINKS = [
   '<link rel="icon" type="image/png" sizes="192x192" href="/site/favicon-192.png?v=2">',
   '<link rel="manifest" href="/site.webmanifest?v=2">',
 ].join('\n');
-/** 운영에서 쓰지 않는 시안 스크립트 — 전 페이지 약 45KB(gzip) + 실행 시간.
- *  jQuery(+migrate)는 아래 두 파일만 쓴다. uw-board.js는 게시판 CPT용(해당 마크업 없음),
- *  uw-inquiry.js는 WP admin-ajax 전송·파일 위젯·URL 추가인데 전송은 ws-forms.js가 가로채고,
- *  파일 위젯은 main.js([data-multifile]), URL 추가는 ws-forms.js가 맡는다. */
-const UNUSED_THEME_SCRIPTS = [
-  /\/wp-includes\/js\/jquery\/jquery\.min\.js/,
-  /\/wp-includes\/js\/jquery\/jquery-migrate\.min\.js/,
-  /\/assets\/js\/CPT\/board\/uw-board\.js/,
-  /\/assets\/js\/CPT\/inquiry\/uw-inquiry\.js/,
-];
-const UNUSED_THEME_INLINE = ['uw-board-js-extra', 'uw-inquiry-js-extra'];
-
 const FIRST_VIEW_MARK = 'ws-first-view';
 const FIRST_VIEW_SCRIPT =
   `<script id="${FIRST_VIEW_MARK}">(function(){var h=innerHeight;document.querySelectorAll('[data-animate],.cm-tit-box').forEach(function(e){if(e.getBoundingClientRect().top<h){if(e.hasAttribute('data-animate'))e.classList.add('ws-now','is-visible');if(e.classList.contains('cm-tit-box'))e.classList.add('is-animated')}})})()</script>`;
 
 export function optimizeAssets(html: string): string {
   let out = html;
-  for (const id of UNUSED_WP_STYLES) out = out.replace(new RegExp(`<style id="${id}">[\\s\\S]*?</style>\\s*`, 'g'), '');
-  for (const id of UNUSED_THEME_INLINE) out = out.replace(new RegExp(`<script id="${id}">[\\s\\S]*?</script>\\s*`, 'g'), '');
-  out = out.replace(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>\s*/g, (tag, src: string) =>
-    UNUSED_THEME_SCRIPTS.some((re) => re.test(src)) ? '' : tag);
   // 아이콘 폰트: XEIcon 전체(CSS 36KB + woff2 57KB, jsDelivr)를 사이트가 쓰는 25개 글리프만 담은
   // public/site/xeicon-sub.woff2(1.5KB) + ws-site.css 규칙으로 — 외부 요청 2개와 렌더 차단이 사라진다
   out = out
@@ -512,6 +489,14 @@ export function optimizeAssets(html: string): string {
   // 한글 웹폰트: 정적판(굵기 7종 x 한글 조각 — 첫 방문 약 600KB, 목록 CSS만 123KB) → 가변판 하나(약 330KB, CSS 14KB).
   // public/site의 사본은 family 이름만 Pretendard로 바꾼 것이라 사이트 CSS는 그대로 둔다. 비동기 로드(preload→onload)는 원본 그대로.
   out = out.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/orioncactus\/pretendard\/dist\/web\/static\/pretendard-dynamic-subset\.css/g, PRETENDARD_CSS);
+  // 비동기 CSS(preload → onload에서 stylesheet로 승격)는 속성에 적힌 스크립트라 CSP(script-src)가 막는다 —
+  // 미리받기는 그대로 두고, 바로 뒤 한 줄 스크립트가 link를 만들어 붙인다(스크립트가 넣은 스타일시트는 렌더를 막지 않는다).
+  out = out.replace(/<link rel="preload" as="style"([^>]*?)\s+onload="this\.onload=null;this\.rel='stylesheet'">/g, (_tag, attrs: string) => {
+    const href = attrs.match(/\shref="([^"]+)"/)?.[1];
+    if (!href) return `<link rel="preload" as="style"${attrs}>`;
+    const cors = /\scrossorigin\b/.test(attrs) ? "l.crossOrigin='anonymous';" : '';
+    return `<link rel="preload" as="style"${attrs}><script>(function(){var l=document.createElement('link');l.rel='stylesheet';${cors}l.href=${JSON.stringify(href)};document.head.appendChild(l)})()</script>`;
+  });
   out = out
     .replace(/src="https:\/\/unpkg\.com\/splitting\/dist\/splitting\.min\.js[^"]*"/g, `src="${SPLITTING_SRC}"`)
     .replace(/<link rel="preconnect" href="https:\/\/unpkg\.com"[^>]*>\s*/g, '')
@@ -527,8 +512,7 @@ export function optimizeAssets(html: string): string {
       .replace(/\spreload="[^"]*"/, '')
       .replace(/^<video\b/, '<video preload="none"');
   });
-  // 외부 스크립트는 전부 defer — 문서 순서대로 실행되므로 jQuery → 테마 → 리뉴얼 레이어 순서는 그대로다.
-  // 인라인 스크립트는 설정값(uwBoard·uwInquiry)만 정의해 외부 스크립트보다 먼저 돌아도 된다.
+  // 외부 스크립트는 전부 defer — 문서 순서대로 실행되므로 CDN 라이브러리 → 공통 묶음 → 페이지 묶음 순서는 그대로다.
   // 운영 head 조각(폼 연결·분석)은 이 변환 뒤에 들어가 영향을 받지 않는다.
   out = out.replace(/<script\b([^>]*)\bsrc="([^"]+)"([^>]*)><\/script>/g, (tag, before: string, src: string, after: string) => {
     const attrs = before + after;
@@ -573,4 +557,36 @@ export function toProductionHtml(raw: string, opts: ProductionOptions): string {
   html = injectBodyStart(html, opts.bodyStart ?? '');
   html = disableEmailObfuscation(html);
   return html;
+}
+
+// ---------------------------------------------------------------------------
+// 보안 — Content-Security-Policy (script-src)
+// ---------------------------------------------------------------------------
+
+/** 인라인 스크립트의 CSP 해시('sha256-…'). JSON-LD처럼 실행되지 않는 데이터 조각은 뺀다.
+ *  speculationrules는 'inline-speculation-rules' 키워드로 허용되지만, 그 키워드를 모르는 브라우저는 해시가 있어야 받아 준다. */
+export function inlineScriptHashes(html: string): string[] {
+  const out = new Set<string>();
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (/\bsrc=/i.test(m[1])) continue;
+    const type = m[1].match(/\btype=["']?([^"'\s>]+)/i)?.[1]?.toLowerCase();
+    if (type && !/^(?:text|application)\/javascript$|^module$|^speculationrules$/.test(type)) continue;
+    out.add(`'sha256-${crypto.createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
+  }
+  return [...out];
+}
+
+/**
+ * 공개 페이지용 CSP. 스크립트는 ① 우리 도메인 파일 ② 이 응답에 실제로 들어 있는 인라인 조각(해시) ③ 허용한 외부 주소만
+ * 실행된다 — 본문에 스크립트가 끼어들어도(XSS) 해시가 맞지 않아 돌지 않는다. 속성에 적는 핸들러(onclick="…")도 막힌다.
+ * allowInline: 태그 관리자(GTM)처럼 인라인 조각을 스스로 끼워 넣는 도구를 쓸 때만 — 해시 대신 'unsafe-inline'(외부 주소 제한만 남는다).
+ */
+export function contentSecurityPolicy(html: string, scriptSources: string[], allowInline = false): string {
+  const script = [
+    "'self'",
+    "'inline-speculation-rules'",
+    ...(allowInline ? ["'unsafe-inline'"] : inlineScriptHashes(html)),
+    ...scriptSources,
+  ];
+  return [`script-src ${script.join(' ')}`, "frame-ancestors 'self'", "base-uri 'self'", "object-src 'none'"].join('; ');
 }

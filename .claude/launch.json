@@ -4,13 +4,17 @@
     {
       "name": "web",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev"],
+      "runtimeArgs": [
+        "dev"
+      ],
       "port": 3000
     },
     {
       "name": "web-preview",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev"],
+      "runtimeArgs": [
+        "dev"
+      ],
       "autoPort": true
     },
     {
@@ -21,6 +25,15 @@
         "ADMIN_PASSWORD=verify-test-pass ADMIN_JWT_SECRET=verify-test-secret-verify-test-secret ADMIN_API_KEY=verify-test-api-key-verify-test-api-key pnpm dev -p 3456"
       ],
       "port": 3456
+    },
+    {
+      "name": "web-prod",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "PORT=3457 pnpm start"
+      ],
+      "port": 3457
     }
   ]
 }
