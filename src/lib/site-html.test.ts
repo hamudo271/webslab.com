@@ -358,6 +358,27 @@ describe('구조: 시안 도구의 흔적이 없다', () => {
   });
 });
 
+describe('페이지 제목(h1)', () => {
+  it('페이지마다 h1은 하나이고, 화면에서 숨기지 않는다(blind 금지)', () => {
+    for (const p of pages) {
+      const html = produce(p.raw);
+      const h1 = [...html.matchAll(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/g)];
+      expect(h1, p.name).toHaveLength(1);
+      expect(h1[0][1], p.name).not.toMatch(/\b(?:blind|sr-only|hidden)\b|display:\s*none/);
+      expect(h1[0][2].replace(/<[^>]+>/g, '').trim().length, p.name).toBeGreaterThan(1);
+    }
+  });
+
+  it("주요 페이지의 h1에 '홈페이지'와 '웹사이트'가 함께 있다", () => {
+    for (const name of ['home.html', 'service.html', 'portfolio.html', 'contact.html']) {
+      const html = produce(pages.find((p) => p.name === name)!.raw);
+      const text = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)![1].replace(/<[^>]+>/g, '');
+      expect(text, name).toContain('홈페이지');
+      expect(text, name).toContain('웹사이트');
+    }
+  });
+});
+
 describe('견적 폼의 선택 칸', () => {
   it('기존 홈페이지·참고 사이트·마감·첨부는 필수 표시와 required가 없다', () => {
     const html = produce(pages.find((p) => p.name === 'contact.html')!.raw);

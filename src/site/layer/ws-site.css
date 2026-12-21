@@ -247,3 +247,10 @@ main > div:first-of-type [data-animate], main > section:first-of-type [data-anim
 @font-face{font-family:xeicon;src:url(/site/xeicon-sub.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
 [class^=xi-],[class*=" xi-"]{font-family:xeicon!important;display:inline-block;speak:none;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .xi-angle-down-min:before{content:"\e942"}.xi-angle-left:before{content:"\e93b"}.xi-angle-left-min:before{content:"\e93c"}.xi-angle-right:before{content:"\e93e"}.xi-angle-right-min:before{content:"\e93f"}.xi-arrow-left:before{content:"\e906"}.xi-arrow-right:before{content:"\e907"}.xi-check:before{content:"\e928"}.xi-check-circle-o:before{content:"\e92c"}.xi-close:before{content:"\e921"}.xi-comment:before{content:"\e9d7"}.xi-desktop:before{content:"\eada"}.xi-external-link:before{content:"\e980"}.xi-flash:before{content:"\eb09"}.xi-heart-o:before{content:"\ea11"}.xi-home-o:before{content:"\e902"}.xi-laptop:before{content:"\eae9"}.xi-lock:before{content:"\e964"}.xi-long-arrow-right:before{content:"\e90b"}.xi-message-o:before{content:"\ea15"}.xi-mobile:before{content:"\eaed"}.xi-pause:before{content:"\ea3b"}.xi-pen:before{content:"\e9c3"}.xi-play:before{content:"\ea3e"}.xi-plus:before{content:"\e913"}.xi-puzzle:before{content:"\eb93"}.xi-tablet:before{content:"\eaf9"}
+
+/* 페이지 제목(h1) 묶음 — 작은 머리말(검색어)과 큰 제목을 한 h1 안에 둔다. 모양은 안쪽 요소의 것 그대로 */
+.ws-h1 { display: block; margin: 0; padding: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+.ws-h1 > .ws-hero__title,
+.ws-h1 > .cx-title,
+.ws-h1 > .cm-tit { display: block; }
+.ws-h1 > .cm-tit-sub { display: block; text-wrap: balance; word-break: keep-all; }
