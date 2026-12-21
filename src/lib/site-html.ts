@@ -577,15 +577,23 @@ export function inlineScriptHashes(html: string): string[] {
 }
 
 /**
- * 공개 페이지용 CSP. 스크립트는 ① 우리 도메인 파일 ② 이 응답에 실제로 들어 있는 인라인 조각(해시) ③ 허용한 외부 주소만
- * 실행된다 — 본문에 스크립트가 끼어들어도(XSS) 해시가 맞지 않아 돌지 않는다. 속성에 적는 핸들러(onclick="…")도 막힌다.
+ * 공개 페이지용 CSP. 스크립트는 ① 우리 도메인 파일 ② 인라인 조각 중 **trusted에 든 것**(해시) ③ 허용한 외부 주소만
+ * 실행된다. trusted는 레포에 있는 틀과 운영 스크립트에서 미리 뽑은 해시다 — 응답 HTML에서 그대로 뽑으면
+ * 본문(관리자 글 등 동적 내용)에 끼어든 스크립트까지 허용해 버려 XSS 방어가 되지 않는다.
+ * 속성에 적는 핸들러(onclick="…")도 막힌다.
  * allowInline: 태그 관리자(GTM)처럼 인라인 조각을 스스로 끼워 넣는 도구를 쓸 때만 — 해시 대신 'unsafe-inline'(외부 주소 제한만 남는다).
  */
-export function contentSecurityPolicy(html: string, scriptSources: string[], allowInline = false): string {
+export function contentSecurityPolicy(
+  html: string,
+  scriptSources: string[],
+  allowInline = false,
+  trusted?: ReadonlySet<string>,
+): string {
+  const hashes = inlineScriptHashes(html);
   const script = [
     "'self'",
     "'inline-speculation-rules'",
-    ...(allowInline ? ["'unsafe-inline'"] : inlineScriptHashes(html)),
+    ...(allowInline ? ["'unsafe-inline'"] : trusted ? hashes.filter((h) => trusted.has(h)) : hashes),
     ...scriptSources,
   ];
   return [`script-src ${script.join(' ')}`, "frame-ancestors 'self'", "base-uri 'self'", "object-src 'none'"].join('; ');

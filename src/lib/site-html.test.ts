@@ -392,6 +392,12 @@ describe('CSP script-src', () => {
     expect(csp).toContain("object-src 'none'");
   });
 
+  it('허용 목록을 주면 그 안의 해시만 낸다(본문에 끼어든 스크립트 제외)', () => {
+    const csp = contentSecurityPolicy(doc, [], false, new Set([sha('var a=1;')]));
+    expect(csp).toContain(sha('var a=1;'));
+    expect(csp).not.toContain(sha('go()'));
+  });
+
   it('태그 관리자를 쓸 때만 unsafe-inline(해시 없음)', () => {
     const csp = contentSecurityPolicy(doc, [], true);
     expect(csp).toContain("'unsafe-inline'");

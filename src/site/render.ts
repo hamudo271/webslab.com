@@ -15,9 +15,9 @@ import {
   webPageJsonLd,
   websiteJsonLd,
 } from '@/lib/jsonld';
-import { contentSecurityPolicy, readMeta, readTitle, renderHeadMeta, replaceMain, toProductionHtml } from '@/lib/site-html';
+import { contentSecurityPolicy, inlineScriptHashes, readMeta, readTitle, renderHeadMeta, replaceMain, toProductionHtml } from '@/lib/site-html';
 import { analyticsBodyStart, analyticsHead, analyticsInjectsInline, analyticsScriptSources } from '@/lib/site-analytics';
-import { getSitePage, SHELL_HTML, type Crumb, type SitePage } from './registry';
+import { getSitePage, SHELL_HTML, SITE_PAGES, type Crumb, type SitePage } from './registry';
 
 /** 기본 공유 이미지 (scripts/build_column_og.py가 회사소개서 표지 스타일로 생성) */
 const DEFAULT_OG = { path: siteConfig.defaultOgImage, width: 1200, height: 630 };
@@ -93,8 +93,7 @@ export function renderHtml(input: RenderInput): string {
   const ogSize = input.ogImage ? input.ogImageSize : DEFAULT_OG;
   const headStart = [
     // 폼 연결 스크립트는 테마 스크립트보다 먼저 submit을 받아야 해서 동기(인라인)
-    inlineScript('ws-forms.js'),
-    analyticsHead(),
+    headScripts(),
     renderHeadMeta({
       path: input.path,
       canonical: absoluteUrl(input.path),
@@ -168,6 +167,23 @@ export function shellHtml(input: ShellInput): string {
   return renderHtml({ ...rest, raw: replaceMain(SHELL_HTML, main, mainClass) });
 }
 
+/** head·body 맨 앞에 우리가 넣는 운영 조각(폼 연결 스크립트·분석 도구) */
+const headScripts = () => [inlineScript('ws-forms.js'), analyticsHead()].join('\n');
+
+let templateHashes: string[] | undefined;
+let trustedHashes: Set<string> | undefined;
+
+/** 실행을 허용할 인라인 스크립트의 해시 — **레포에 있는 것만**: 페이지 틀(src/site/pages)과 운영 조각.
+ *  응답 HTML에서 뽑지 않는다. 본문에 들어가는 동적 내용(관리자 글·공지 등)에 스크립트가 끼어들어도 이 목록에 없어 돌지 않는다. */
+export function trustedScriptHashes(): ReadonlySet<string> {
+  if (trustedHashes && !DEV) return trustedHashes;
+  templateHashes ??= [...SITE_PAGES.map((p) => p.html), SHELL_HTML].flatMap((raw) =>
+    inlineScriptHashes(toProductionHtml(raw, { title: '', headStart: '', headEnd: '' })),
+  );
+  trustedHashes = new Set([...templateHashes, ...inlineScriptHashes(`${headScripts()}\n${analyticsBodyStart()}`)]);
+  return trustedHashes;
+}
+
 /** 리뉴얼 페이지 HTML 응답. 본문은 빌드 시점에 정해지므로 CDN이 10분 들고 있어도 된다(배포마다 새 빌드).
  *  Cloudflare는 HTML을 기본으로 캐시하지 않는다 — 대시보드에 "HTML 캐시" Cache Rule(/admin·/api 제외)을 만들면
  *  이 헤더대로 엣지에서 바로 응답해 원서버(Railway) 왕복 ~1초가 사라진다. 브라우저는 매번 재검증(max-age=0). */
@@ -176,9 +192,14 @@ export function htmlResponse(html: string, status = 200, edgeSeconds = 600): Res
     status,
     headers: {
       'content-type': 'text/html; charset=utf-8',
-      // 공개 페이지 전용 CSP — 이 응답에 든 인라인 스크립트의 해시와 허용한 외부 주소만 실행된다.
+      // 공개 페이지 전용 CSP — 레포의 틀·운영 조각에서 온 인라인 스크립트(해시)와 허용한 외부 주소만 실행된다.
       // (next.config.mjs의 기본 CSP는 관리자·API 등 나머지 경로용. 같은 헤더라 이 값이 그것을 대신한다)
-      'content-security-policy': contentSecurityPolicy(html, [SCRIPT_CDN, ...analyticsScriptSources()], analyticsInjectsInline()),
+      'content-security-policy': contentSecurityPolicy(
+        html,
+        [SCRIPT_CDN, ...analyticsScriptSources()],
+        analyticsInjectsInline(),
+        trustedScriptHashes(),
+      ),
       ...(status === 200
         ? { 'cache-control': `public, max-age=0, s-maxage=${edgeSeconds}, stale-while-revalidate=86400`, 'cdn-cache-control': `max-age=${edgeSeconds}` }
         : { 'cache-control': 'no-store' }),
