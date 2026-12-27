@@ -269,6 +269,29 @@ const allPortfolios: Portfolio[] = [
       { label: '문의 동선', value: '수강신청 · 카카오톡 · 상담신청' },
     ],
   },
+  // 2026-12-28 추가 — 리뉴얼(사용자 확인), 기간은 미확인이라 비운다.
+  // 원사이트가 http로만 열려 https인 우리 페이지 안 프레임에 넣을 수 없다 — 상세의 뷰어는 새 탭 연결판(blocked)을 쓴다.
+  {
+    slug: 'hangil',
+    title: '한길회계법인 공식 사이트',
+    client: '한길회계법인',
+    category: '리뉴얼',
+    industry: 'BRAND',
+    services: ['UI/UX', '기업 사이트', '반응형 웹'],
+    year: 2026,
+    modifiedAt: '2026-12-28',
+    summary: '감사·자문·세무 회계법인 공식 사이트',
+    description:
+      '회계감사(Audit)·자문(Advisory)·세무(Tax) 업무를 하는 한길회계법인의 공식 사이트. 첫 화면에서 세 가지 업무로 바로 들어갈 수 있고, 대표이사 인사말과 연혁, 수행업무, 고객사, 투명성보고, 찾아오시는 길을 한 페이지에서 차례로 볼 수 있게 구성했습니다. 수행업무는 분야를 누르면 세부 업무가 펼쳐지고, 연혁은 옆으로 넘겨 보는 연표로 담았습니다. 투명성보고서는 기수별로 모아 두고, 윤리신고센터와 조직도는 별도 페이지로 나눴습니다.',
+    cover: cover('hangil'),
+    fullShot: fullShot('hangil'),
+    gallery: [],
+    url: 'http://hangilac.co.kr',
+    results: [
+      { label: '구성', value: '수행업무 · 연혁 · 고객사 · 투명성보고' },
+      { label: '업무 안내', value: 'Audit · Advisory · Tax' },
+    ],
+  },
   {
     slug: 'hwangchil-korea',
     title: '황칠코리아 기업 공식 사이트',

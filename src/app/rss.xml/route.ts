@@ -93,7 +93,10 @@ export async function GET() {
       image: { url: `${base}/images/rss-logo.png`, width: 144, height: 30 },
       copyright: `© ${brand.name}`,
       ttl: 60,
-      items: [...columnItems, ...caseItems].slice(0, MAX_ITEMS),
+      // 합친 뒤 최신순으로 정렬하고 자른다 — 정렬 없이 자르면 칼럼이 50편을 넘을 때 사례가 하나도 실리지 않는다
+      items: [...columnItems, ...caseItems]
+        .sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
+        .slice(0, MAX_ITEMS),
     });
 
     return new NextResponse(xml, {

@@ -23,6 +23,7 @@ import portfolioApkoc from './pages/portfolio--apkocdesign.html';
 import portfolioHaeunNuri from './pages/portfolio--haeun-nuri.html';
 import portfolioDrPlanners from './pages/portfolio--dr-planners.html';
 import portfolio612 from './pages/portfolio--612-academy.html';
+import portfolioHangil from './pages/portfolio--hangil.html';
 import portfolioHwangchil from './pages/portfolio--hwangchil-korea.html';
 import portfolioSamryoong from './pages/portfolio--samryoong.html';
 import portfolioSuccessInside from './pages/portfolio--success-inside.html';
@@ -77,6 +78,7 @@ const caseHtml: Record<string, string> = {
   'haeun-nuri': portfolioHaeunNuri,
   'dr-planners': portfolioDrPlanners,
   '612-academy': portfolio612,
+  hangil: portfolioHangil,
   'hwangchil-korea': portfolioHwangchil,
   samryoong: portfolioSamryoong,
   'success-inside': portfolioSuccessInside,
