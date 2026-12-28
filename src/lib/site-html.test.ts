@@ -73,7 +73,7 @@ describe('리뉴얼 페이지 운영 변환 (src/site/pages 전체)', () => {
     expect(html).not.toContain('XEIcon');
     // 한글 폰트는 가변판 사본(public/site) — 정적판(굵기 7종) 링크 없음
     expect(html).not.toContain('pretendard/dist/web/static');
-    expect(html).toContain('href="/site/pretendard-v1.3.9.css"');
+    expect(html).toContain('href="/site/pretendard-v1.3.9-core.css?v=');
     const sync = (html.match(/<script\b[^>]*\bsrc="[^"]+"[^>]*>/g) ?? [])
       .filter((tag) => !/\b(defer|async)\b|type="module"/.test(tag))
       .map((tag) => tag.match(/src="([^"]+)"/)![1]);

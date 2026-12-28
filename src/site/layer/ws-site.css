@@ -20,6 +20,51 @@
   --ws-max: clamp(1240px, 78vw, 1560px);
 }
 
+/* ───────── 메인: 화면 밖 섹션은 가까이 올 때 배치·그리기 ─────────
+   첫 화면을 그릴 때(그리고 글꼴이 도착할 때마다) 아래 섹션 2천여 요소까지 다시 배치하느라 폰에서 1초 안팎씩 멈췄다(2026-12-28).
+   --ws-cv는 그리기 전에 잡아 두는 높이(위아래 padding을 뺀 안쪽 높이 — 너비 1440·900·768·360~430에서 잰 값) — 섹션 높이가 크게 바뀌면 같이 고칠 것(스크롤 막대가 튄다).
+   섹션 밖으로 튀어나오는 장식이나 position: fixed 요소를 이 섹션들 안에 넣으면 잘린다. */
+.home :is(.ws-services, .ws-philo, .ws-cases, .ws-numbers, .ws-process, .hidden-mobile, .ws-contact, .cm-footer) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--ws-cv);
+}
+.home .ws-services { --ws-cv: 1596px; }
+.home .ws-philo { --ws-cv: 422px; }
+.home .ws-cases { --ws-cv: 729px; }
+.home .ws-numbers { --ws-cv: 653px; }
+.home .ws-process { --ws-cv: 986px; }
+.home .hidden-mobile { --ws-cv: 1276px; }
+.home .ws-contact { --ws-cv: 1779px; }
+.home .cm-footer { --ws-cv: 426px; }
+@media (max-width: 1024px) {
+  .home .ws-services { --ws-cv: 1693px; }
+  .home .ws-philo { --ws-cv: 510px; }
+  .home .ws-cases { --ws-cv: 646px; }
+  .home .ws-numbers { --ws-cv: 532px; }
+  .home .ws-process { --ws-cv: 1153px; }
+  .home .hidden-mobile { --ws-cv: 1388px; }
+  .home .ws-contact { --ws-cv: 2149px; }
+  .home .cm-footer { --ws-cv: 540px; }
+}
+@media (max-width: 768px) {
+  .home .ws-services { --ws-cv: 1684px; }
+  .home .ws-philo { --ws-cv: 290px; }
+  .home .ws-cases { --ws-cv: 637px; }
+  .home .ws-numbers { --ws-cv: 754px; }
+  .home .ws-process { --ws-cv: 1168px; }
+  .home .ws-contact { --ws-cv: 2574px; }
+  .home .cm-footer { --ws-cv: 493px; }
+}
+@media (max-width: 480px) {
+  .home .ws-services { --ws-cv: 2700px; }
+  .home .ws-philo { --ws-cv: 335px; }
+  .home .ws-cases { --ws-cv: 629px; }
+  .home .ws-numbers { --ws-cv: 750px; }
+  .home .ws-process { --ws-cv: 1950px; }
+  .home .ws-contact { --ws-cv: 2730px; }
+  .home .cm-footer { --ws-cv: 515px; }
+}
+
 /* ───────── 문의 폼 ───────── */
 
 /* 개인정보 동의 — 시안의 '항상 체크' 표시 자리에 실제 체크 칸 */

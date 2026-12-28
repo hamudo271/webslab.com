@@ -456,8 +456,9 @@ function textOf(fragment: string): string {
 
 /** 버전 없는 unpkg 주소는 302를 한 번 거친다 — 버전을 고정한 jsDelivr(이미 preconnect)로 */
 const SPLITTING_SRC = 'https://cdn.jsdelivr.net/npm/splitting@1.1.0/dist/splitting.min.js';
-/** 파일 이름에 버전을 넣어 30일 캐시와 충돌하지 않는다(폰트를 올리면 새 이름으로) */
-const PRETENDARD_CSS = '/site/pretendard-v1.3.9.css';
+/** 사이트에 나오는 글자만 담은 파일 하나(127KB)를 먼저 쓰고, 없는 글자만 jsDelivr 조각에서 받는다(2026-12-28 — 첫 방문 글꼴
+ *  조각 13개·340KB → 1개). scripts/build_font_core.py가 만들고, 다시 만들면 출력된 ?v= 로 바꾼다(정적 파일 30일 캐시). */
+const PRETENDARD_CSS = '/site/pretendard-v1.3.9-core.css?v=ed5967e7';
 /** 파비콘 묶음 — 파일은 scripts/build_column_og.py(render_icons)가 만든다. 바꾸면 ?v=를 올릴 것(정적 파일 30일 캐시). */
 const FAVICON_LINKS = [
   '<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">',
